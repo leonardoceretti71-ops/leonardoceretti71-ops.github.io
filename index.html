@@ -55,6 +55,10 @@ svg.i{width:30px;height:30px;display:block;flex:none}
 <div id="alt"><div><label for="q"><span>A che quota vai?</span><output id="qo" class="n" for="q">2.035 m</output></label><input id="q" type="range" min="1635" max="3800" step="5" value="2035"><small id="lim" class="lim"></small></div></div>
 
 <style>
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:16px}.seg button{border:0;background:none;border-radius:11px;min-height:44px;font-weight:600;padding:0 6px}.seg [aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0c1626)}
+#dgg{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 18px;padding:2px 18px 4px;-webkit-overflow-scrolling:touch}#dgg:empty{display:none}#dgg button{flex:none;border:1.5px solid var(--line);background:none;border-radius:12px;min-height:54px;padding:5px 13px;font-size:15px;line-height:1.25;font-weight:500}#dgg b{display:block;font-size:17px;font-weight:600;color:var(--blue)}#dgg [aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+#dovh{font-size:23px;line-height:1.15;margin:0 0 6px;font-weight:700}.riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 0;align-items:center;line-height:1.3}.riga>span:first-child{font-weight:600;font-size:17px}.riga small{display:block;font-weight:400;color:var(--dim)}.riga>span:nth-child(2){text-align:right;white-space:nowrap}.riga .n{font-size:26px;line-height:1.1;font-weight:700;color:var(--blue)}.riga i{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);margin-top:9px;position:relative;overflow:hidden}.riga i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--blue);border-radius:3px}
+#dovp{display:block;width:100%;min-height:46px;margin:12px 0 0;border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:600}#dovp[hidden]{display:none}
 #hours{display:flex;overflow-x:auto;gap:0;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 8px;-webkit-overflow-scrolling:touch}
 #hours button{flex:0 0 66px;scroll-snap-align:start;background:none;border:0;border-radius:12px;padding:10px 2px;display:grid;justify-items:center;gap:5px;font-size:15px;line-height:1.2}
 #hours button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--blue)}
@@ -62,6 +66,7 @@ svg.i{width:30px;height:30px;display:block;flex:none}
 #eps{display:grid;gap:22px}.ep h3{font-size:22px;line-height:1.15;margin:0 0 4px}.ep .cm{font-size:40px;line-height:1;font-weight:700;color:var(--blue);white-space:nowrap}.ep .cm small{font-size:18px}
 .ep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}.ep p{margin:0;grid-column:1/-1}.ep .rng{text-align:right;font-size:14px}
 </style>
+<section class="band" id="dove" hidden><h2>Dove c'è neve</h2><div class="seg" id="dseg" role="group" aria-label="Cosa vuoi vedere"><button data-v="arrivo">In arrivo</button><button data-v="caduta">Caduta</button><button data-v="terra">A terra</button></div><div id="dgg"></div><h3 id="dovh"></h3><p id="dovt"></p><div id="dovl"></div><button id="dovp" hidden></button><p class="dim" style="margin-top:14px"><small id="dovs"></small></p><p style="margin:0">Vai fuori pista? Neve nuova e vento fanno le valanghe. Guarda prima il <a href="https://bollettini.aineva.it/bulletin/latest">bollettino valanghe ufficiale</a>.</p></section>
 <section class="band"><h2>Quando nevica</h2><div id="eps"><p class="dim">In attesa dei dati.</p></div></section>
 <section class="band"><h2>Ora per ora</h2><div id="hours"></div><small class="dim">Tocca un'ora: la montagna in alto e la colonna d'aria più sotto si spostano su quell'ora.</small></section>
 
@@ -110,6 +115,7 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 <li>Trasforma l'acqua in centimetri secondo il freddo: circa 0,8 cm per mm a 0 °C, 1,4 a −10 °C.</li>
 <li>Nei posti con una centralina ufficiale toglie l'errore abituale di ogni modello, misurato negli ultimi 20 giorni. Vale per la temperatura mostrata, non per decidere neve o pioggia.</li>
 <li>Ogni giorno impara da sola: congela la previsione, il giorno dopo la confronta con i termometri, poi ricalcola errori e pesi. Un cambiamento entra solo se sui giorni passati sbaglia meno di prima. Un termometro nuovo entra dopo almeno 21 giorni di misure.</li>
+<li>In "Dove c'è neve", caduta e a terra sono misure dei nivometri ufficiali, non stime. I salti impossibili del sensore e gli aumenti sotto i 3 cm non vengono contati. "Da polvere", "umida" o "ventata" sono una regola dell'app: dipendono da temperatura e raffiche previste mentre nevica.</li>
 <li>Ripete il conto per ogni modello. "7 su 9" è un conteggio vero, non una percentuale stimata. Per la temperatura pesa di più chi ha sbagliato meno negli ultimi 70 giorni; per la neve i modelli con maglia da 1 a 3 km pesano il doppio.</li>
 <li>L'affidabilità combina quanti modelli vedono la neve e quanto manca: oltre i 4 giorni non è mai alta. Questa scala è una scelta dell'app, non uno standard.</li></ul></details>
 <details><summary>Come segue le nuvole</summary><ul>
@@ -122,7 +128,7 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 <li>Il satellite copre Europa, Africa e Medio Oriente. I modelli più dettagliati coprono le Alpi e l'Europa; altrove restano quelli mondiali.</li>
 <li>Alcuni modelli sono parenti (la famiglia ICON): se sbagliano, possono sbagliare insieme.</li>
 <li>Non è un bollettino valanghe. Prima di uscire in fuoripista o scialpinismo guarda <a href="https://bollettini.aineva.it">bollettini.aineva.it</a>.</li></ul></details>
-<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Misure: Centro Funzionale Valle d'Aosta (CC BY 4.0), elaborate. Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer. Versione 7, 26 dicembre 2026.</small></p></section>
+<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Misure: Centro Funzionale Valle d'Aosta (CC BY 4.0), elaborate. Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer. Versione 8, 26 dicembre 2026.</small></p></section>
 
 <style>
 dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;margin:0 auto auto;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:0 0 18px 18px}dialog::backdrop{background:#081428b3}
@@ -550,6 +556,40 @@ function drawSky() {
 const setPlay = v => { playing = v; $('pp').setAttribute('d', v ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1.500 14 8 3 14.500z'); }; setPlay(playing);
 let hold = 0; setInterval(() => { if (!playing || !frames.length || document.hidden) return; if (fi === frames.length - 1 && hold++ < 4) return; hold = 0; fi = (fi + 1) % frames.length; drawSky(); }, PRE ? 420 : 260);
 
+// ---------- DOVE C'È NEVE ----------
+// registro/neve.json: nivometri ufficiali, ogni 4 ore. registro/arrivo.json: la nostra previsione per tutti i posti, due volte al giorno
+let NEVE = null, ARR = null, FALSI = {}, vista = null, gio = null, tutti = false, righe = [];
+const roma = o => { const f = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', ...o }); return t => f.format(new Date(t)); }, isoR = t => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date(t)), fra = d => Math.round((Date.parse(d) - Date.parse(isoR(Date.now()))) / 864e5);
+const nomeG = (d, corto) => { const L = fra(d); return L === 0 ? 'oggi' : L === 1 ? 'domani' : L === -1 ? 'ieri' : roma({ weekday: corto ? 'short' : 'long', day: 'numeric' })(d + 'T12:00Z'); };
+const tipo = g => g.pio >= 1 && g.pio > g.cm ? 'mista a pioggia' : g.T === null || g.cm < 1 ? '' : g.raf >= 50 ? 'ventata' : g.T > -1.5 ? 'umida e pesante' : g.T <= -5 ? 'leggera, da polvere' : 'fresca';
+const attesa = L => { const f = FALSI[L > 3 ? 5 : Math.max(1, L)]?.falsi, s = num(f) ? ` A questa distanza, su 100 giorni dati per piovosi o nevosi ${nf(f)} sono rimasti asciutti.` : ''; return L > 3 ? `Mancano ${L} giorni: presto per prenotare.${s} Ricontrolla ${nomeG(isoR(Date.now() + (L - 2) * 864e5))}.` : L > 1 ? `Mancano ${L} giorni: puoi fare un piano, ma ricontrolla la sera prima.${s}` : s.trim(); };
+function dove() {
+  const arr = ARR && Date.now() - Date.parse(ARR.calcolata) < 36 * 36e5 ? ARR : null, nev = NEVE && Date.now() - Date.parse(NEVE.aggiornato) < 24 * 36e5 ? NEVE : null; $('dove').hidden = !(arr || nev) || !!PRE; if ($('dove').hidden) return;
+  const G = arr ? [...new Set(arr.posti.flatMap(p => Object.keys(p.g)))].filter(d => fra(d) > 0).sort() : [], top = Object.fromEntries(G.map(d => [d, Math.max(...arr.posti.map(p => p.g[d]?.cm ?? 0))]));
+  if (!vista || (vista === 'arrivo' ? !G.length : !nev)) vista = G.length ? 'arrivo' : 'terra'; if (!G.includes(gio)) gio = G.find(d => top[d] >= 3) || G[0];
+  for (const b of $('dseg').children) { b.setAttribute('aria-pressed', b.dataset.v === vista); b.disabled = b.dataset.v === 'arrivo' ? !G.length : !nev; }
+  $('dgg').innerHTML = vista === 'arrivo' ? G.map(d => `<button data-d="${d}" aria-pressed="${d === gio}">${cap(nomeG(d, 1))}<b class="n">${top[d] < .5 ? '0' : cmT(top[d])} cm</b></button>`).join('') : '';
+  let h, t, s; const quando = nev ? `le ${nev.ultima[1]} di ${nomeG(nev.ultima[0])}` : '';
+  if (vista === 'arrivo') {
+    righe = arr.posti.filter(p => p.g[gio] && (p.g[gio].cm >= .5 || p.g[gio].a >= 3)).map(p => { const g = p.g[gio]; return { p, v: g.cm, big: g.cm < .5 ? '0' : cmT(g.cm), sm: `da ${g.da < .5 ? '0' : cmT(g.da)} a ${g.a < .5 ? '0' : cmT(g.a)}`, note: [nf(p.q) + ' m', tipo(g), `${g.si} modelli su ${g.su}`].filter(Boolean).join(', ') }; }).sort((a, b) => b.v - a.v || b.p.g[gio].a - a.p.g[gio].a);
+    const u = righe[0], dopo = G.find(d => d > gio && top[d] >= 1); h = u && u.v >= 1 ? `${cap(nomeG(gio))}: più neve a ${u.p.n}` : `${cap(nomeG(gio))}: niente neve, o quasi`; t = u && u.v >= 1 ? attesa(fra(gio)) : dopo ? `La prossima neve probabile è ${nomeG(dopo)}.` : 'Nessuna neve probabile nei prossimi giorni.';
+    s = `Previsione dell'app calcolata alle ${roma({ hour: '2-digit', minute: '2-digit' })(ARR.calcolata)} di ${nomeG(isoR(ARR.calcolata))} per ${arr.posti.length} posti fra Valle d'Aosta e Piemonte. Il numero grande è il valore centrale, sotto il modello più basso e il più alto.`;
+  } else if (vista === 'caduta') {
+    righe = nev.posti.filter(p => p.f24 || p.f72).map(p => ({ p, v: p.f24 || 0, big: nf(p.f24 || 0), sm: num(p.f72) ? `${nf(p.f72)} in 3 giorni` : '', note: `${nf(p.q)} m${num(p.T) ? `, ora ${nf(p.T, 1)}°` : ''}` })).sort((a, b) => b.v - a.v || (b.p.f72 || 0) - (a.p.f72 || 0));
+    const n = nev.posti.filter(p => num(p.f24)).length, u = righe[0]; h = u?.v ? `Ultime 24 ore: più neve a ${u.p.n}` : 'Ultime 24 ore: nessuna neve nuova'; t = `${u?.v ? 'Misurata' : 'Hanno controllato'} ${u?.v ? 'da' : ''} ${n} misuratori ufficiali fino al${quando.startsWith('le 1 ') ? "l'una" + quando.slice(4) : quando}. Sotto i 3 cm non la conto, perché può essere un errore del sensore.`.replace('  ', ' ').replace('fino alle ', 'fino alle ');
+    s = "Misure vere della Valle d'Aosta, non stime e non dichiarate dagli impianti. In Piemonte non ho ancora misuratori da leggere.";
+  } else {
+    righe = nev.posti.filter(p => p.h > 0).map(p => ({ p, v: p.h, big: nf(p.h), sm: '', note: `${nf(p.q)} m${num(p.T) ? `, ora ${nf(p.T, 1)}°` : ''}` })).sort((a, b) => b.v - a.v);
+    h = 'Neve a terra, misurata'; t = `Da ${nev.posti.length} misuratori ufficiali, al${quando}. È la neve in quel punto preciso, non quella battuta sulle piste.`; s = "Misure vere della Valle d'Aosta, non stime e non dichiarate dagli impianti. In Piemonte non ho ancora misuratori da leggere.";
+  }
+  $('dovh').textContent = h; $('dovt').textContent = t; $('dovs').textContent = s; const m = Math.max(1, ...righe.map(r => r.v)), vedi = tutti ? righe : righe.slice(0, 6);
+  $('dovl').innerHTML = vedi.map((r, j) => `<button class="riga" data-j="${j}"><span>${esc(r.p.n)}<small>${esc(r.note)}</small></span><span><b class="n">${r.big} cm</b><small>${r.sm}</small></span><i style="--w:${Math.round(100 * r.v / m)}%"></i></button>`).join('');
+  $('dovp').hidden = righe.length <= 6; $('dovp').textContent = tutti ? 'Mostra solo i primi 6' : `Mostra tutti e ${righe.length}`;
+}
+$('dseg').onclick = e => { const b = e.target.closest('button'); if (b) { vista = b.dataset.v; tutti = false; dove(); } };
+$('dgg').onclick = e => { const b = e.target.closest('button'); if (b) { const x = $('dgg').scrollLeft; gio = b.dataset.d; tutti = false; dove(); $('dgg').scrollLeft = x; } };
+$('dovp').onclick = () => { tutti = !tutti; dove(); }; $('dovl').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { p } = righe[+b.dataset.j]; go({ name: p.n, lat: p.lat, lon: p.lon, elev: p.elev ?? p.q, alt: p.q, tz: 'Europe/Rome' }); };
+const leggiNeve = () => { if (PRE) return; for (const [f, k] of [['neve', v => NEVE = v], ['arrivo', v => ARR = v]]) fetch(`registro/${f}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j?.posti) { k(j); dove(); } }).catch(() => {}); };
 // ---------- CONTROLLO DI OGNI GIORNO ----------
 let DIA = null; // registro/diario.json: previsione congelata il giorno prima contro termometri ufficiali
 const gm = d => d.split('-').reverse().slice(0, 2).map(Number).join('/');
@@ -566,7 +606,7 @@ if (!PRE) fetch('registro/diario.json', { cache: 'no-cache' }).then(r => r.ok ? 
 // ---------- PAGELLA ----------
 async function pagella() {
   const v = PRE ? PRE.voto : await fetch('registro/voto.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null); if (!v?.T) return;
-  PESI = v.pesi || {}; VER = v.correzioni?.posti || []; if (models.length) recompute();
+  FALSI = v.P || {}; dove(); PESI = v.pesi || {}; VER = v.correzioni?.posti || []; if (models.length) recompute();
   const g = d => d.split('-').reverse().slice(0, 2).map(Number).join('/');
   $('pagt').textContent = `Previsioni passate contro ${v.centraline} centraline ufficiali della Valle d'Aosta, dal ${g(v.dal)} al ${g(v.al)}. Sono misure vere, aggiornate ogni giorno.`;
   $('pagb').innerHTML = [1, 2, 3, 5].filter(L => v.T[L]).map(L => `<tr><td>${L} ${L === 1 ? 'giorno' : 'giorni'}</td><td><b class="n">${nf(v.T[L].err, 1)}°</b></td><td>${nf(v.T[L].entro2)}%</td><td>${nf(v.P[L].viste)}%</td><td>${nf(v.P[L].falsi)}%</td></tr>`).join('');
@@ -575,7 +615,7 @@ async function pagella() {
     $('pagl').innerHTML = k.posti.filter(p => p.q >= 1000).map(p => `<tr><td>${esc(p.n)}<small>${nf(p.q)} m</small></td><td>${nf(p.prima, 1)}°</td><td><b class="n">${nf(p.c ? p.dopo : p.prima, 1)}°</b></td></tr>`).join(''); }
   $('pag').hidden = false;
 }
-pagella();
+pagella(); leggiNeve();
 // Prova di casa: la tua misura contro le previsioni archiviate per questa stessa ora
 const showCasa = () => { const l = (mem.get('casa') || []).filter(c => c.p === place.name); if (!l.length) return ''; const m = L => { const e = l.map(c => c.f[L]).map((x, i) => num(x) ? Math.abs(x - l[i].m) : null).filter(num); return e.length ? nf(e.reduce((a, b) => a + b, 0) / e.length, 1) + '°' : '–'; }; return `<p class="dim">${place.name === '' ? '' : esc(place.name)}: ${l.length} ${l.length === 1 ? 'prova' : 'prove'}. Errore medio a 1 giorno ${m(1)}, a 3 giorni ${m(3)}, a 5 giorni ${m(5)}. Ne servono almeno 20 per dire qualcosa.</p>`; };
 $('casa').onsubmit = async e => {
@@ -635,9 +675,9 @@ $('s').oninput = () => { if (PRE) return; clearTimeout(sT); const v = typed(); i
 $('sf').onsubmit = e => { e.preventDefault(); $('s').blur(); if (PRE) return; clearTimeout(sT); if (typed().length > 1) find(typed(), true); };
 // posto nuovo: via subito tutti i numeri di quello vecchio
 function wipe() { $('ver').hidden = true; $('casar').innerHTML = showCasa(); H = []; models = []; sel = 0; frames = []; track = null; $('msg').textContent = ''; for (const i of ['now', 'hours', 'days', 'col']) $(i).innerHTML = ''; $('eps').innerHTML = '<p class="dim">In attesa dei dati.</p>'; for (const i of ['tL', 'tZ', 'tM']) $(i).hidden = true; $('colh').textContent = "La colonna d'aria"; $('ft').textContent = '--:--'; $('cv').getContext('2d').clearRect(0, 0, 640, 640); $('qo').textContent = nf(alt) + ' m'; if (num(place.elev)) { scaleTo(place.elev); $('q').value = alt; } drawMountain(); }
-const go = p => { place = p; alt = Math.max(0, Math.round(p.elev ?? 1000)); if (p.name !== 'La mia posizione') mem.set('rec', [p, ...(mem.get('rec') || []).filter(r => r.name !== p.name)].slice(0, 5)); open = null; mem.set('place', p); mem.set('alt', alt); $('dlg').close(); scrollTo(0, 0); wipe(); $('head').textContent = 'Leggo i modelli…'; $('sub').textContent = 'Venti, temperature e nuvole in arrivo dai centri meteo.'; load(); loadSky().catch(skyFail); };
+const go = p => { place = p; alt = Math.max(0, Math.round(p.alt ?? p.elev ?? 1000)); if (p.name !== 'La mia posizione') mem.set('rec', [p, ...(mem.get('rec') || []).filter(r => r.name !== p.name)].slice(0, 5)); open = null; mem.set('place', p); mem.set('alt', alt); $('dlg').close(); scrollTo(0, 0); wipe(); $('head').textContent = 'Leggo i modelli…'; $('sub').textContent = 'Venti, temperature e nuvole in arrivo dai centri meteo.'; load(); loadSky().catch(skyFail); };
 $('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.osm) return wide(typed()); if (b.dataset.tip) { $('s').value = tips[+b.dataset.tip]; return find(typed(), true); } const p = found[+b.dataset.p]; if (PRE) return $('dlg').close(); if (!p.geo) return go(p); b.lastChild.textContent = 'Cerco…'; navigator.geolocation ? navigator.geolocation.getCurrentPosition(g => go({ name: 'La mia posizione', lat: +g.coords.latitude.toFixed(3), lon: +g.coords.longitude.toFixed(3), elev: null }), () => b.lastChild.textContent = 'Permesso negato', { timeout: 15000 }) : b.lastChild.textContent = 'Non disponibile'; };
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRE && stamp && Date.now() / 1000 - stamp > 1800) { load(); loadSky().catch(skyFail); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRE && stamp && Date.now() / 1000 - stamp > 1800) { leggiNeve(); load(); loadSky().catch(skyFail); } });
 drawMountain(); load().catch(e => { $('msg').textContent = 'Qualcosa è andato storto nella lettura dei dati: ' + e.message; }); loadSky().catch(skyFail);
 }
 

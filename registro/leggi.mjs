@@ -13,6 +13,18 @@ const DUBBIE = new Set(['2430|45.77|6.95']);
 export const uniche = C => { const out = []; for (const e of Object.entries(C).sort((a, b) => !!b[1].neve - !!a[1].neve)) if (!DUBBIE.has(e[0]) && (e[1].neve || !out.some(o => vicina(o[1], e[1])))) out.push(e); return out; };
 // massima, minima e ore 14 di un giorno, solo se ci sono almeno 20 ore misurate
 export function giorno(o) { const T = o?.T?.filter(x => x != null) || []; return T.length < 20 ? null : { Tmax: Math.max(...T), Tmin: Math.min(...T), Th14: o.T[14] }; }
+// Neve al suolo senza salti del sensore: mediana mobile su 5 ore, al primo e all'ultimo bordo solo se almeno 3 misure
+const med = a => { const v = a.filter(x => x != null).sort((x, y) => x - y); return v.length < 3 ? null : v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2; };
+// un salto di oltre 12 cm in un'ora non è neve che cade: si scarta, a meno che resti per 6 ore (allora è il nuovo livello)
+const puliti = H => { let u = null, k = 0, via = 0; return H.map((x, i) => { if (x == null) return null; if (u != null && Math.abs(x - u) > 12 * (i - k) && via < 6) { via++; return null; } u = x; k = i; via = 0; return x; }); };
+export const liscia = G => { const H = puliti(G); return H.map((_, i) => med(H.slice(Math.max(0, i - 2), i + 3))); };
+// Neve nuova in una finestra: quanto è salita la neve al suolo sopra il livello di partenza, contando solo le salite avvenute col freddo (aria sotto +2,5 °C).
+// Sotto i 3 cm è rumore del sensore e vale 0. null = misure insufficienti
+export function fresca(H, T = []) {
+  const S = liscia(H), ok = S.map((x, i) => [x, i]).filter(p => p[0] != null); if (ok.length < H.length * .75 || ok[0][1] > 5) return null;
+  let base = ok[0][0], su = 0, best = 0; for (let k = 1; k < ok.length; k++) { const [x, i] = ok[k], t = T.slice(Math.max(0, i - 3), i + 2).filter(v => v != null), freddo = !t.length || Math.min(...t) <= 2.5; if (x - ok[k - 1][0] > 12 * (i - ok[k - 1][1])) base += x - ok[k - 1][0]; else if (!freddo) { if (x > base + su) base = x - su; } else su = Math.max(su, x - base); best = su; }
+  return best < 3 ? 0 : Math.round(best);
+}
 const iso = d => d.toISOString().slice(0, 10);
 // Temperature: ultime 6 ore. L'indice in prima pagina e i riquadri hanno lo stesso ordine
 export function temperature(t) {

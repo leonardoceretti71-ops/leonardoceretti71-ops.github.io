@@ -1,7 +1,7 @@
 name: registro
 # Ogni 4 ore salva le misure ufficiali e le confronta con la previsione congelata; ogni giorno congela la previsione nuova e rifà pagella e correzioni
 on:
-  schedule: [{ cron: '25 1,5,9,13,17,21 * * *' }, { cron: '40 10 * * *' }, { cron: '10 12 * * *' }]
+  schedule: [{ cron: '25 1,5,9,13,17,21 * * *' }, { cron: '40 10 * * *' }, { cron: '40 16 * * *' }, { cron: '10 12 * * *' }]
   workflow_dispatch:
   push: { branches: [main], paths: ['registro/*.mjs', 'registro/fisica.cjs', '.github/workflows/registro.yml'] }
 permissions: { contents: write }
@@ -24,9 +24,11 @@ jobs:
           node registro/misure.mjs /tmp/m
       - name: controllo della previsione
         if: always()
-        run: node registro/diario.mjs
-      - name: congela la previsione di oggi
-        if: github.event_name != 'schedule' || github.event.schedule == '40 10 * * *'
+        run: |
+          node registro/diario.mjs
+          node registro/neve.mjs
+      - name: previsione di tutti i posti
+        if: github.event_name != 'schedule' || github.event.schedule == '40 10 * * *' || github.event.schedule == '40 16 * * *'
         continue-on-error: true
         run: node registro/previsioni.mjs
       - name: pagella e correzioni

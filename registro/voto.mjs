@@ -1,7 +1,7 @@
 // Pagella di Quota Neve: ogni giorno confronta cosa era stato previsto 1, 2, 3 e 5 giorni prima
 // con cosa hanno misurato le centraline ufficiali della Valle d'Aosta negli ultimi 70 giorni.
 // Misure: Centro Funzionale Valle d'Aosta (CC BY 4.0). Previsioni archiviate: Open-Meteo (CC BY 4.0).
-import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs'; import { vicina, nome, giorno, uniche } from './leggi.mjs';
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs'; import { vicina, nome, giorno, uniche, fresca } from './leggi.mjs';
 const dir = new URL('.', import.meta.url).pathname, LD = [1, 2, 3, 5];
 const NAME = { italia_meteo_arpae_icon_2i: 'italia_meteo_arpae_icon_2i', meteoswiss_icon_seamless: 'meteoswiss_icon_seamless', dwd_icon_d2: 'icon_d2', meteofrance_arome_france: 'meteofrance_arome_france', dwd_icon_eu: 'icon_eu', meteofrance_arpege_europe: 'meteofrance_arpege_europe', ecmwf_ifs025: 'ecmwf_ifs025', ukmo_seamless: 'ukmo_global_deterministic_10km', ncep_gfs_seamless: 'gfs_global', cmc_gem_seamless: 'gem_global' };
 const FINE = new Set(['italia_meteo_arpae_icon_2i', 'meteoswiss_icon_seamless', 'icon_d2', 'meteofrance_arome_france']);
@@ -56,8 +56,8 @@ export function corrections(S, F, pesi) {
 }
 // Neve: quanto è cresciuta la neve al suolo in un giorno contro quanta ne era prevista 1, 3 e 5 giorni prima
 export function snow(read, days) {
-  const C = read('centraline.json') || {}, R = { dal: '2026-12-26', confronti: 0, nevicate: 0, err: {}, viste: {}, falsi: {} }, med = a => { const v = a.filter(x => x != null).sort((x, y) => x - y); return v.length ? v[v.length >> 1] : null; };
-  for (const L of [1, 3, 5]) { const e = []; let hit = 0, miss = 0, no = 0; for (const d of days) { const p = read(`previsioni/${new Date(Date.parse(d) - L * 864e5).toISOString().slice(0, 10)}.json`), o = read(`ore/${d}.json`); if (!p || !o) continue; for (const id in p.posti) { const H = o[id]?.H; if (!H || H.filter(x => x != null).length < 20) continue; const f = p.posti[id][d]; if (!f) continue; const run = H.map((_, h) => med(H.slice(Math.max(0, h - 1), h + 2))), fresh = Math.max(0, Math.max(...run.filter(x => x != null)) - med(H.slice(0, 3))); if (L === 1) R.confronti++; const real = fresh >= 3, said = f.cm >= 2; if (real && L === 1) R.nevicate++; if (real) { said ? hit++ : miss++; e.push(Math.abs(f.cm - fresh)); } else if (said) no++; } } if (e.length >= 5) { R.err[L] = r1(mean(e)); R.viste[L] = Math.round(100 * hit / (hit + miss)); R.falsi[L] = Math.round(100 * no / Math.max(1, hit + no)); } }
+  const C = read('centraline.json') || {}, R = { dal: '2026-12-26', confronti: 0, nevicate: 0, err: {}, viste: {}, falsi: {} };
+  for (const L of [1, 3, 5]) { const e = []; let hit = 0, miss = 0, no = 0; for (const d of days) { const p = read(`previsioni/${new Date(Date.parse(d) - L * 864e5).toISOString().slice(0, 10)}.json`), o = read(`ore/${d}.json`); if (!p || !o) continue; for (const id in p.posti) { const H = o[id]?.H; if (!H || H.filter(x => x != null).length < 20) continue; const f = p.posti[id][d]; if (!f) continue; const fresh = fresca(H, o[id].T); if (fresh == null) continue; if (L === 1) R.confronti++; const real = fresh >= 3, said = f.cm >= 2; if (real && L === 1) R.nevicate++; if (real) { said ? hit++ : miss++; e.push(Math.abs(f.cm - fresh)); } else if (said) no++; } } if (e.length >= 5) { R.err[L] = r1(mean(e)); R.viste[L] = Math.round(100 * hit / (hit + miss)); R.falsi[L] = Math.round(100 * no / Math.max(1, hit + no)); } }
   return R;
 }
 function wmed(p) { p = p.filter(q => q[0] != null && isFinite(q[0]) && q[1] > 0).sort((a, b) => a[0] - b[0]); if (p.length < 2) return null; const t = p.reduce((s, q) => s + q[1], 0) / 2; let c = 0; for (let k = 0; k < p.length; k++) { c += p[k][1]; if (Math.abs(c - t) < 1e-9 && p[k + 1]) return (p[k][0] + p[k + 1][0]) / 2; if (c > t) return p[k][0]; } return p.at(-1)[0]; }
