@@ -11,3 +11,4 @@ v24.24.0
 curl: (28) Connection timed out after 60002 milliseconds
 bollettino_giornalieri 000 0
 I/O Error: Couldn't open file 'bollettino_giornalieri.pdf': No such file or directory.
+bollettino_giornalieri 200 287326
