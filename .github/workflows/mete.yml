@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push: { branches: [main], paths: ['registro/mete.mjs'] }
 permissions: { contents: write }
-concurrency: registro
+concurrency: mete
 jobs:
   mete:
     runs-on: ubuntu-latest
