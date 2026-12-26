@@ -50,7 +50,7 @@ svg.i{width:30px;height:30px;display:block;flex:none}
   <div class="say"><p id="pname">Sestriere</p><h1 id="head">Leggo i modelli…</h1><p id="sub">Venti, temperature e nuvole in arrivo dai centri meteo.</p><div class="now" id="now"></div></div>
   <div class="tag" id="tZ" hidden></div><div class="tag" id="tL" hidden></div><div class="tag" id="tM" hidden></div>
 </header>
-<div id="alt"><div><label for="q"><span>A che quota vai?</span><output id="qo" class="n" for="q">2.035 m</output></label><input id="q" type="range" min="200" max="3800" step="25" value="2035"></div></div>
+<div id="alt"><div><label for="q"><span>A che quota vai?</span><output id="qo" class="n" for="q">2.035 m</output></label><input id="q" type="range" min="200" max="3800" step="5" value="2035"></div></div>
 
 <style>
 #hours{display:flex;overflow-x:auto;gap:0;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 8px;-webkit-overflow-scrolling:touch}
@@ -296,7 +296,7 @@ const MODELS = [
   { id: 'ukmo_global_deterministic_10km', name: 'UKMO Regno Unito', km: 10, hours: 168, prof: 1 },
   { id: 'gfs_global', name: 'GFS Stati Uniti', km: 13, hours: 192, prof: 1 },
   { id: 'gem_global', name: 'GEM Canada', km: 15, hours: 192, prof: 1 }];
-const PLACES = [['Sestriere', 44.958, 6.879, 2035], ['Bardonecchia', 45.078, 6.703, 1312], ["Sauze d'Oulx", 45.027, 6.859, 1509], ['Claviere', 44.939, 6.749, 1760], ['Prali', 44.889, 7.049, 1455], ['Balme', 45.302, 7.217, 1432], ['Ceresole Reale', 45.433, 7.232, 1620], ['Limone Piemonte', 44.201, 7.577, 1009], ['Prato Nevoso', 44.252, 7.782, 1480], ['Alagna Valsesia', 45.853, 7.937, 1191], ['Gressoney-La-Trinité', 45.829, 7.824, 1624], ['Breuil-Cervinia', 45.934, 7.631, 2050], ['Cogne', 45.608, 7.355, 1534], ['Courmayeur', 45.797, 6.969, 1224], ['La Thuile', 45.716, 6.951, 1441], ['Livigno', 46.538, 10.135, 1816], ["Cortina d'Ampezzo", 46.54, 12.136, 1224]].map(([name, lat, lon, elev]) => ({ name, lat, lon, elev }));
+const PLACES = [['Sestriere', 44.958, 6.879, 2035], ['Bardonecchia', 45.078, 6.703, 1312], ["Sauze d'Oulx", 45.027, 6.859, 1509], ['Claviere', 44.939, 6.749, 1760], ['Prali', 44.889, 7.049, 1455], ['Balme', 45.302, 7.217, 1432], ['Ceresole Reale', 45.433, 7.232, 1620], ['Limone Piemonte', 44.201, 7.577, 1009], ['Prato Nevoso', 44.252, 7.782, 1480], ['Alagna Valsesia', 45.853, 7.937, 1191], ['Gressoney-La-Trinité', 45.829, 7.824, 1624], ['Breuil-Cervinia', 45.934, 7.631, 2050], ['Cogne', 45.608, 7.355, 1534], ['Courmayeur', 45.797, 6.969, 1224], ['La Thuile', 45.716, 6.951, 1441], ['Livigno', 46.538, 10.135, 1816], ["Cortina d'Ampezzo", 46.54, 12.136, 1224]].map(([name, lat, lon, elev]) => ({ name, lat, lon, elev, tz: 'Europe/Rome' }));
 // Open-Meteo sta rinominando i modelli: se un nome non è accettato si prova il successivo
 const ALIAS = { icon_d2: ['dwd_icon_d2', 'icon_d2'], icon_eu: ['dwd_icon_eu', 'icon_eu'], meteofrance_arome_france: ['meteofrance_arome_france', 'meteofrance_arome_france0025'], ukmo_global_deterministic_10km: ['ukmo_seamless', 'ukmo_global_deterministic_10km'], gfs_global: ['ncep_gfs_seamless', 'gfs_seamless', 'gfs_global'], gem_global: ['cmc_gem_seamless', 'gem_seamless', 'gem_global'], ecmwf_ifs025: ['ecmwf_ifs025', 'ecmwf_ifs'] };
 const SURF = ['temperature_2m', 'relative_humidity_2m', 'precipitation', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'freezing_level_height', 'is_day'];
