@@ -19,12 +19,16 @@ export function stations(text) {
   return S;
 }
 const fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }), loc = t => { const s = fmt.format(new Date(t * 1000)); return [s.slice(0, 10), +s.slice(11, 13)]; };
+async function ask(u, n = 4) { // riprova: a volte il collegamento cade fra una richiesta e l'altra
+  for (let k = 1; ; k++) try { const q = await fetch(u, { headers: { connection: 'close' }, signal: AbortSignal.timeout(90000) }), j = await q.json(); if (!q.ok || j.error) throw Error(j.reason || q.status); return j; }
+    catch (e) { if (k === n) throw e; console.log('  riprovo', e.message); await new Promise(r => setTimeout(r, 8000 * k)); }
+}
 async function past(S) {
   const vars = [...LD.map(d => 'temperature_2m_previous_day' + d), ...LD.map(d => 'precipitation_previous_day' + d), 'wind_speed_10m_previous_day1', 'wind_gusts_10m_previous_day1'], F = {};
   for (const m in NAME) {
     const u = `https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${S.map(s => s.lat)}&longitude=${S.map(s => s.lon)}&elevation=${S.map(s => s.elev)}&models=${m}&hourly=${vars}&past_days=71&forecast_days=1&timeformat=unixtime&timezone=Europe%2FRome`;
     try {
-      const q = await fetch(u, { signal: AbortSignal.timeout(90000) }), j = await q.json(); if (!q.ok || j.error) throw Error(j.reason || q.status);
+      const j = await ask(u);
       const time = (Array.isArray(j) ? j[0] : j).hourly.time, now = time.map(loc), prev = time.map(t => loc(t - 1));
       F[NAME[m]] = (Array.isArray(j) ? j : [j]).map(o => { const D = {}, O = {};
         for (const v of vars) (o.hourly[v] || []).forEach((x, i) => { if (x == null) return; const k = { t: 'T', p: 'P', w: v.startsWith('wind_s') ? 'W' : 'G' }[v[0]] + v.at(-1), [d, h] = k[0] === 'P' ? prev[i] : now[i]; ((D[d] ??= {})[k] ??= []).push([h, x]); });
@@ -57,7 +61,7 @@ export function grade(S, F) {
 }
 if (process.argv[1]?.endsWith('voto.mjs')) {
   const S = stations(readFileSync(process.argv[2], 'utf8')); if (S.length < 20) throw Error('bollettino illeggibile: ' + S.length + ' centraline');
-  const F = await past(S); if (Object.keys(F).length < 6) throw Error('troppi modelli mancanti, tengo la pagella precedente');
+  const F = await past(S); if (Object.keys(F).length < Object.keys(NAME).length) throw Error('mancano modelli (' + Object.keys(F).length + '), tengo la pagella precedente');
   const v = { aggiornato: new Date().toISOString().slice(0, 16) + 'Z', ...grade(S, F) }; writeFileSync(dir + 'voto.json', JSON.stringify(v, null, 1));
   const c = dir + 'storico.csv'; if (!existsSync(c)) appendFileSync(c, 'giorno,errore_1g,errore_2g,errore_3g,errore_5g,viste_1g,falsi_1g,viste_3g,falsi_3g\n');
   if (!readFileSync(c, 'utf8').includes('\n' + v.al + ',')) appendFileSync(c, [v.al, ...LD.map(L => v.T[L].pesiNuovi), v.P[1].viste, v.P[1].falsi, v.P[3].viste, v.P[3].falsi].join(',') + '\n');
