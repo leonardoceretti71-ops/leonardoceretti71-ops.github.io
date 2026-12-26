@@ -27,6 +27,7 @@ jobs:
         run: |
           node registro/diario.mjs
           node registro/neve.mjs
+          node registro/webcam.mjs || echo "webcam non controllate"
       - name: previsione di tutti i posti
         if: github.event_name != 'schedule' || github.event.schedule == '40 10 * * *' || github.event.schedule == '40 16 * * *'
         continue-on-error: true

@@ -16,11 +16,14 @@ const day = t => new Date((t + 3600) * 1000).toISOString().slice(0, 10), ore = t
 const perGiorno = H => { const G = {}; for (const h of H) (G[day(h.t)] ??= []).push(h); for (const d in G) if (G[d].length < 20) delete G[d]; return G; };
 L.forEach(([k, c], i) => {
   const ms = M.filter(m => raw[m[0]]).map(([id, km, prof]) => P.readModel({ id, km, prof }, raw[id][i])).filter(m => m.h.precipitation.some(x => x != null)), fix = c.pie ? null : VOTO.correzioni?.posti.find(p => p.c && vicina(p, c))?.c;
-  const G = perGiorno(P.compute(ms, c.q, c.alt ?? c.q, now, 168, fix)), G0 = fix ? perGiorno(P.compute(ms, c.q, c.q, now)) : G, o = {}, a = {};
+  const H0 = P.compute(ms, c.q, c.alt ?? c.q, now), G = fix ? perGiorno(P.compute(ms, c.q, c.q, now, 168, fix)) : perGiorno(H0), G0 = fix ? perGiorno(H0) : G, o = {}, a = {};
   for (const d in G) {
     const t = P.totals(G[d]), T = G[d].map(h => h.T), T0 = G0[d].map(h => h.T), neve = G0[d].filter(h => h.cm >= .05), tot = neve.reduce((s, h) => s + h.cm, 0), raf = Math.max(...G0[d].map(h => h.gust ?? 0));
     o[d] = { cm: r1(t.med), da: r1(t.min), a: r1(t.max), si: t.yes, su: t.n, min: r1(Math.min(...T)), max: r1(Math.max(...T)), ...(fix ? { min0: r1(Math.min(...T0)), max0: r1(Math.max(...T0)) } : {}) };
     a[d] = { cm: o[d].cm, da: o[d].da, a: o[d].a, si: t.yes, su: t.n, pio: r1(t.rain), T: tot > .3 ? r1(neve.reduce((s, h) => s + h.T * h.cm, 0) / tot) : null, raf: Math.round(raf), sole: G[d].filter(h => ore(h.t) >= 9 && ore(h.t) < 16 && /sereno|poco/.test(h.icon)).length };
+    // per "Dove vado?": neve caduta nelle 48 ore prima delle 9 di quel giorno, poi com'è la giornata dalle 9 alle 16
+    const nove = Date.parse(d + 'T08:00Z') / 1000, prima = H0.filter(h => h.t >= nove - 172800 && h.t < nove), pista = G0[d].filter(h => ore(h.t) >= 9 && ore(h.t) < 16); if (prima.length < 6 || !pista.length) continue;
+    const f = P.totals(prima), z = P.totals(pista); Object.assign(a[d], { fr: r1(f.med), fda: r1(f.min), fa: r1(f.max), gi: r1(z.med), vg: Math.round(Math.max(...pista.map(h => h.gust ?? 0))), pp: r1(z.rain + P.totals(prima.slice(-24)).rain), t12: r1(G[d].find(h => ore(h.t) === 12)?.T ?? 0) });
   }
   if (!c.pie) R[k] = o; if (c.pie || (c.neve && c.q >= 1000)) A.push({ n: c.pie ? c.n : nome(c.n), q: c.alt ?? c.q, lat: c.lat, lon: c.lon, elev: c.q, ...(c.pie ? { pie: 1 } : {}), g: a });
 });
