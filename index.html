@@ -205,7 +205,7 @@ function compute(models, elev, alt, now, hours = 168) {
     const t = start + j * 3600, live = models.map(m => ({ m, i: (t - m.t0) / 3600 })).filter(o => o.i >= 0 && o.i < o.m.n);
     const P = blendProfile(live.map(o => o.m.prof[o.i]).filter(p => p.length)), R = [];
     for (const { m, i } of live) {
-      const g = k => m.h[k]?.[i], mm = m.h.precipitation?.[i + 1] ?? null, T2 = g('temperature_2m'), rh2 = g('relative_humidity_2m');
+      const g = k => m.h[k]?.[i], p1 = m.h.precipitation?.[i + 1], mm = num(p1) ? Math.max(0, p1) : null, T2 = g('temperature_2m'), rh2 = g('relative_humidity_2m');
       if (!num(mm) || !num(T2)) continue; // la pioggia di un'ora è scritta alla fine di quell'ora
       const own = m.prof[i].length > 3, p = own ? m.prof[i] : P; let T = T2, Tw = num(rh2) ? wetBulb(T2, rh2, 1013 * Math.exp(-elev / 8000)) : T2 - 1;
       if (p.length && k2 < 1) { const a = air(p); T = T * k2 + atZ(a, 'T', alt) * (1 - k2); Tw = Tw * k2 + atZ(a, 'Tw', alt) * (1 - k2); }
