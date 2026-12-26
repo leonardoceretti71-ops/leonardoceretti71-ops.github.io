@@ -110,7 +110,7 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 <li>Il satellite copre Europa, Africa e Medio Oriente. I modelli più dettagliati coprono le Alpi e l'Europa; altrove restano quelli mondiali.</li>
 <li>Alcuni modelli sono parenti (la famiglia ICON): se sbagliano, possono sbagliare insieme.</li>
 <li>Non è un bollettino valanghe. Prima di uscire in fuoripista o scialpinismo guarda <a href="https://bollettini.aineva.it">bollettini.aineva.it</a>.</li></ul></details>
-<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer. Versione 3, 26 dicembre 2026.</small></p></section>
+<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer. Versione 4, 26 dicembre 2026.</small></p></section>
 
 <style>
 dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;margin:0 auto auto;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:0 0 18px 18px}dialog::backdrop{background:#081428b3}
@@ -334,7 +334,7 @@ async function getModel(M) {
   const known = mem.get('ids') || {}, names = known[M.id] ? [known[M.id]] : ALIAS[M.id] || [M.id]; let last;
   for (const id of names) {
   const u = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}${num(place.elev) ? '&elevation=' + Math.round(place.elev) : ''}&models=${id}&hourly=${hourly}&forecast_days=8&timeformat=unixtime&timezone=auto`;
-    const r = await fetch(u), j = await r.json(); if (r.ok && !j.error) { if (names.length > 1) mem.set('ids', { ...mem.get('ids'), [M.id]: id }); return j; }
+    const r = await fetch(u, { signal: AbortSignal.timeout?.(12000) }), j = await r.json(); if (r.ok && !j.error) { if (names.length > 1) mem.set('ids', { ...mem.get('ids'), [M.id]: id }); return j; }
     last = Error(j.reason || 'errore ' + r.status); if (r.status === 429) break;
   }
   if (known[M.id]) { const k = mem.get('ids') || {}; delete k[M.id]; mem.set('ids', k); } throw last;
@@ -563,7 +563,9 @@ async function wide(v) { const me = ++ask; $('res').innerHTML = '<p>Cerco…</p>
 let sT = 0; const typed = () => $('s').value.trim();
 $('s').oninput = () => { if (PRE) return; clearTimeout(sT); const v = typed(); if (v.length < 2) { ask++; return home(); } sT = setTimeout(() => find(v), 250); };
 $('sf').onsubmit = e => { e.preventDefault(); $('s').blur(); if (PRE) return; clearTimeout(sT); if (typed().length > 1) find(typed(), true); };
-const go = p => { place = p; alt = Math.max(0, Math.round(p.elev ?? 1000)); if (p.name !== 'La mia posizione') mem.set('rec', [p, ...(mem.get('rec') || []).filter(r => r.name !== p.name)].slice(0, 5)); open = null; mem.set('place', p); mem.set('alt', alt); $('dlg').close(); scrollTo(0, 0); $('head').textContent = 'Leggo i modelli…'; $('sub').textContent = p.name; load(); loadSky().catch(skyFail); };
+// posto nuovo: via subito tutti i numeri di quello vecchio
+function wipe() { H = []; models = []; sel = 0; frames = []; track = null; $('msg').textContent = ''; for (const i of ['now', 'hours', 'days', 'col']) $(i).innerHTML = ''; $('eps').innerHTML = '<p class="dim">In attesa dei dati.</p>'; for (const i of ['tL', 'tZ', 'tM']) $(i).hidden = true; $('colh').textContent = "La colonna d'aria"; $('ft').textContent = '--:--'; $('cv').getContext('2d').clearRect(0, 0, 640, 640); $('qo').textContent = nf(alt) + ' m'; if (num(place.elev)) { scaleTo(place.elev); $('q').value = alt; } drawMountain(); }
+const go = p => { place = p; alt = Math.max(0, Math.round(p.elev ?? 1000)); if (p.name !== 'La mia posizione') mem.set('rec', [p, ...(mem.get('rec') || []).filter(r => r.name !== p.name)].slice(0, 5)); open = null; mem.set('place', p); mem.set('alt', alt); $('dlg').close(); scrollTo(0, 0); wipe(); $('head').textContent = 'Leggo i modelli…'; $('sub').textContent = 'Venti, temperature e nuvole in arrivo dai centri meteo.'; load(); loadSky().catch(skyFail); };
 $('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.osm) return wide(typed()); if (b.dataset.tip) { $('s').value = tips[+b.dataset.tip]; return find(typed(), true); } const p = found[+b.dataset.p]; if (PRE) return $('dlg').close(); if (!p.geo) return go(p); b.lastChild.textContent = 'Cerco…'; navigator.geolocation ? navigator.geolocation.getCurrentPosition(g => go({ name: 'La mia posizione', lat: +g.coords.latitude.toFixed(3), lon: +g.coords.longitude.toFixed(3), elev: null }), () => b.lastChild.textContent = 'Permesso negato', { timeout: 15000 }) : b.lastChild.textContent = 'Non disponibile'; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRE && stamp && Date.now() / 1000 - stamp > 1800) { load(); loadSky().catch(skyFail); } });
 drawMountain(); load().catch(e => { $('msg').textContent = 'Qualcosa è andato storto nella lettura dei dati: ' + e.message; }); loadSky().catch(skyFail);
