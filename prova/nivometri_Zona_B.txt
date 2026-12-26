@@ -1,0 +1,388 @@
+                                DETTAGLIO DATI STAZIONI ULTIME ORE
+                                      26 dicembre 2026 - 16:19
+
+
+
+Dati Nivometrici Zona B - Indice stazioni
+Le stazioni sono presentate in ordine crescente per quota:
+Gressoney-Saint-Jean - Bieltschocke - Quota 1370 m s.l.m.
+Champorcher - Petit-Mont-Blanc - Quota 1640 m s.l.m.
+Gressoney-la-Trinité - Eselbode - Quota 1642 m s.l.m.
+Gressoney-Saint-Jean - Weissmatten - Quota 2038 m s.l.m.
+Ayas - Alpe Aventine - Quota 2080 m s.l.m.
+Champorcher - Rifugio Dondena - Quota 2181 m s.l.m.
+Fénis - Lavodilec - Quota 2250 m s.l.m.
+Gressoney-Saint-Jean - lago di Seebna - Quota 2270 m s.l.m.
+
+
+
+Informazioni
+Nel documento, oltre ai dati di altezza neve, sono pubblicati dati di temperatura, velocità e direzione del vento, utili per
+una analisi nivologica.
+Tabella ultime 24 ore: si riportano i dati di temperatura e altezza neve al suolo relativi alle ultime 24 ore a partire
+dall’ultimo dato disponibile.
+Grafico dell’altezza neve: si riporta il grafico dell’altezza neve registrata dal nivometro a cadenza semioraria relativo
+alle ultime 96 ore. I dati sono espressi in cm.
+Grafico della temperatura: si riporta il grafico del dato di temperatura, a cadenza semioraria, relativo alle ultime 96
+ore. I dati sono espressi in gradi centigradi.
+Grafico della direzione e della velocità del vento: si riporta il grafico della direzione e velocità del vento, per le
+stazioni in cui è presente lo strumento di misura. La velocità è espressa in m/s e la direzione di provenienza in gradi Nord.
+
+   Il territorio regionale è suddiviso in quattro zone distinte per caratteristiche climatiche e di innevamento. alcune
+stazioni sono posizionate sul confine tra due zone. Per le valli situate a margine di una zona è consigliabile consultare
+anche i dati della zona adiacente.
+
+
+Nota
+I dati riportati sono pubblicati in tempo reale e pertanto non si può escludere la presenza saltuaria di valori anomali. Per
+approfondimenti contattare il Centro Funzionale regionale 0165 272650.
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                                              Pagina 1 di 9
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:19
+
+
+
+Gressoney-Saint-Jean - Bieltschocke
+Quota: 1370 m s.l.m.
+Coordinate WGS84: latitudine 45.7674; longitudine 7.83305.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        12.9    1.0
+   25 - 18:00        14.7    0.0
+   25 - 19:00        10.5
+   25 - 20:00        6.9     1.0
+   25 - 21:00        5.9     1.0
+   25 - 22:00        5.0     0.0
+   25 - 23:00        3.9     1.0
+   26 - 00:00        3.8     0.0
+   26 - 01:00        3.7     0.0
+   26 - 02:00        3.7     1.0
+   26 - 03:00        3.1     0.0
+   26 - 04:00        2.5
+   26 - 05:00        1.5
+   26 - 06:00        1.4     0.0
+   26 - 07:00        1.1     0.0
+   26 - 08:00        1.4     0.0
+   26 - 09:00        0.4     0.0
+   26 - 10:00        4.1     1.0
+   26 - 11:00        8.9     0.0
+   26 - 12:00        11.7    0.0
+   26 - 13:00        11.1
+   26 - 14:00        6.7
+   26 - 15:00        5.6     0.0
+   26 - 16:00        3.0     1.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 2 di 9
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:19
+
+
+
+Champorcher - Petit-Mont-Blanc
+Quota: 1640 m s.l.m.
+Coordinate WGS84: latitudine 45.6247; longitudine 7.60947.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        13.9    3.0
+   25 - 18:00        14.1    3.0
+   25 - 19:00        13.5    2.0
+   25 - 20:00        12.5    3.0
+   25 - 21:00        11.9    3.0
+   25 - 22:00        12.4    3.0
+   25 - 23:00        12.1    3.0
+   26 - 00:00        9.1     2.0
+   26 - 01:00        8.6     2.0
+   26 - 02:00        8.4     3.0
+   26 - 03:00        9.4     3.0
+   26 - 04:00        9.0     2.0
+   26 - 05:00        8.1     3.0
+   26 - 06:00        8.2     3.0
+   26 - 07:00        7.8     2.0
+   26 - 08:00        7.8     3.0
+   26 - 09:00        9.0     2.0
+   26 - 10:00        9.8     4.0
+   26 - 11:00        14.2    2.0
+   26 - 12:00        14.0    0.0
+   26 - 13:00        13.9    1.0
+   26 - 14:00        14.3    0.0
+   26 - 15:00        15.1    2.0
+   26 - 16:00        10.2    2.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 3 di 9
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:19
+
+
+
+Gressoney-la-Trinité - Eselbode
+Quota: 1642 m s.l.m.
+Coordinate WGS84: latitudine 45.8306; longitudine 7.82587.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        13.8    13.0
+   25 - 18:00        13.5    13.0
+   25 - 19:00        13.4    12.0
+   25 - 20:00        13.3    10.0
+   25 - 21:00        8.8     10.0
+   25 - 22:00        7.7     9.0
+   25 - 23:00        7.6     9.0
+   26 - 00:00        5.7     10.0
+   26 - 01:00        5.2     10.0
+   26 - 02:00        5.5     9.0
+   26 - 03:00        5.3     10.0
+   26 - 04:00        4.3     10.0
+   26 - 05:00        5.1     11.0
+   26 - 06:00        4.5     10.0
+   26 - 07:00        5.1     9.0
+   26 - 08:00        4.7     10.0
+   26 - 09:00        5.0     10.0
+   26 - 10:00        6.3     9.0
+   26 - 11:00        6.6     9.0
+   26 - 12:00        9.2     8.0
+   26 - 13:00        11.3    10.0
+   26 - 14:00        12.5    10.0
+   26 - 15:00        8.5     8.0
+   26 - 16:00        5.8     10.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 4 di 9
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:19
+
+
+
+Gressoney-Saint-Jean - Weissmatten
+Quota: 2038 m s.l.m.
+Coordinate WGS84: latitudine 45.7484; longitudine 7.82505.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        11.1    43.0
+   25 - 18:00        10.7    45.0
+   25 - 19:00        10.5    43.0
+   25 - 20:00        10.3    44.0
+   25 - 21:00        9.3     45.0
+   25 - 22:00        8.9     43.0
+   25 - 23:00        8.9     44.0
+   26 - 00:00        8.1     44.0
+   26 - 01:00        8.0     45.0
+   26 - 02:00        7.9     44.0
+   26 - 03:00        8.1     43.0
+   26 - 04:00        8.0     43.0
+   26 - 05:00        7.7     43.0
+   26 - 06:00        7.9     42.0
+   26 - 07:00        7.8     42.0
+   26 - 08:00        8.9     42.0
+   26 - 09:00        9.1     43.0
+   26 - 10:00        10.3    41.0
+   26 - 11:00        10.2    42.0
+   26 - 12:00        10.2    44.0
+   26 - 13:00        9.8     43.0
+   26 - 14:00        10.8    43.0
+   26 - 15:00        11.0    43.0
+   26 - 16:00        10.2    41.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 5 di 9
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:19
+
+
+
+Ayas - Alpe Aventine
+Quota: 2080 m s.l.m.
+Coordinate WGS84: latitudine 45.874; longitudine 7.71923.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        8.8     10.0
+   25 - 18:00        8.5     8.0
+   25 - 19:00        8.5     6.0
+   25 - 20:00        8.8     9.0
+   25 - 21:00        8.3     9.0
+   25 - 22:00        8.9     9.0
+   25 - 23:00        10.3    9.0
+   26 - 00:00        8.1     8.0
+   26 - 01:00        7.6     8.0
+   26 - 02:00        6.3     10.0
+   26 - 03:00        5.8     9.0
+   26 - 04:00        4.8     9.0
+   26 - 05:00        5.1     7.0
+   26 - 06:00        4.8     7.0
+   26 - 07:00        7.0     7.0
+   26 - 08:00        6.1     7.0
+   26 - 09:00        6.1     6.0
+   26 - 10:00        9.2     2.0
+   26 - 11:00        10.5    6.0
+   26 - 12:00        11.7    3.0
+   26 - 13:00        12.1    9.0
+   26 - 14:00        11.4    7.0
+   26 - 15:00        9.4     7.0
+   26 - 16:00        9.1     7.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 6 di 9
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:19
+
+
+
+Champorcher - Rifugio Dondena
+Quota: 2181 m s.l.m.
+Coordinate WGS84: latitudine 45.6123; longitudine 7.55184.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        8.9     2.0
+   25 - 18:00        8.9     3.0
+   25 - 19:00        8.2     3.0
+   25 - 20:00        8.1     4.0
+   25 - 21:00        8.1     3.0
+   25 - 22:00        8.1     4.0
+   25 - 23:00        9.3     3.0
+   26 - 00:00        10.1    3.0
+   26 - 01:00        10.1    3.0
+   26 - 02:00        9.9     3.0
+   26 - 03:00        4.7     3.0
+   26 - 04:00        4.9     2.0
+   26 - 05:00        3.1     2.0
+   26 - 06:00        4.5     2.0
+   26 - 07:00        5.6     2.0
+   26 - 08:00        6.1     2.0
+   26 - 09:00        5.7     2.0
+   26 - 10:00        7.0     0.0
+   26 - 11:00        8.2     2.0
+   26 - 12:00        6.3     1.0
+   26 - 13:00        8.9     1.0
+   26 - 14:00        9.1     2.0
+   26 - 15:00        7.9     1.0
+   26 - 16:00        6.2     2.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 7 di 9
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:19
+
+
+
+Fénis - Lavodilec
+Quota: 2250 m s.l.m.
+Coordinate WGS84: latitudine 45.6448; longitudine 7.48514.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        8.4     33.0
+   25 - 18:00        8.7     33.0
+   25 - 19:00        7.6     34.0
+   25 - 20:00        7.6     33.0
+   25 - 21:00        7.1     33.0
+   25 - 22:00        8.4     33.0
+   25 - 23:00        8.6     34.0
+   26 - 00:00        6.8     33.0
+   26 - 01:00        7.2     34.0
+   26 - 02:00        7.1     33.0
+   26 - 03:00        7.3     33.0
+   26 - 04:00        7.0     33.0
+   26 - 05:00        7.5     33.0
+   26 - 06:00        6.5     33.0
+   26 - 07:00        6.4     33.0
+   26 - 08:00        7.3     33.0
+   26 - 09:00        7.9     32.0
+   26 - 10:00        8.3     32.0
+   26 - 11:00        9.9     31.0
+   26 - 12:00        9.6     32.0
+   26 - 13:00        10.3    33.0
+   26 - 14:00        8.5     33.0
+   26 - 15:00        9.4     33.0
+   26 - 16:00        8.4     32.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 8 di 9
+                             DETTAGLIO DATI STAZIONI ULTIME ORE
+                                   26 dicembre 2026 - 16:19
+
+
+
+Gressoney-Saint-Jean - lago di Seebna
+Quota: 2270 m s.l.m.
+Coordinate WGS84: latitudine 45.741; longitudine 7.90497.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)   H(cm)
+   25 - 17:00
+   25 - 18:00
+   25 - 19:00
+   25 - 20:00
+   25 - 21:00
+   25 - 22:00
+   25 - 23:00
+   26 - 00:00
+   26 - 01:00
+   26 - 02:00
+   26 - 03:00
+   26 - 04:00
+   26 - 05:00
+   26 - 06:00
+   26 - 07:00
+   26 - 08:00
+   26 - 09:00
+   26 - 10:00
+   26 - 11:00
+   26 - 12:00
+   26 - 13:00
+   26 - 14:00
+   26 - 15:00
+   26 - 16:00
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                  Pagina 9 di 9
+

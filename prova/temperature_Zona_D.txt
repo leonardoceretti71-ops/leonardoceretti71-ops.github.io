@@ -1,0 +1,404 @@
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:22
+
+
+
+TEMPERATURE
+Zona D
+Courmayeur-LexBlanche - Quota 2162 m s.l.m.
+La Thuile-Gr.Tête - Quota 2430 m s.l.m.
+Pré-Saint-Didier – Mont Crammont - Quota m s.l.m.
+Pré-S.Didier-Plan Praz - Quota 2177 m s.l.m.
+La Thuile-Villaret - Quota 1488 m s.l.m.
+Courmayeur-Dolonne - Quota 1200 m s.l.m.
+Courmayeur-M.Saxe - Quota 2110 m s.l.m.
+Pré-S.Didier-Gare - Quota 1000 m s.l.m.
+Morgex-Lavancher - Quota 2842 m s.l.m.
+Courmayeur-Ferrachet - Quota 2290 m s.l.m.
+Morgex-Capoluogo - Quota 938 m s.l.m.
+Valgrisenche-Menthieu - Quota 1859 m s.l.m.
+Courmayeur-PréBard - Quota 2040 m s.l.m.
+S.Rhémy-M.Botzalet - Quota 2500 m s.l.m.
+S.Rhémy-G.S.Bernardo - Quota 2360 m s.l.m.
+S.Rhémy-Crévacol - Quota 2018 m s.l.m.
+S.Oyen-Moulin - Quota 1310 m s.l.m.
+Ollomont-By - Quota 2017 m s.l.m.
+Valpelline-Chosoz - Quota 1029 m s.l.m.
+Bionaz-Place Moulin - Quota 1979 m s.l.m.
+Valtournenche-Gr.Murailles - Quota 2566 m s.l.m.
+Valtournenche-Breuil - Quota 1998 m s.l.m.
+Valtournenche-L.Goillet - Quota 2541 m s.l.m.
+Valtournenche-C.Bianche - Quota 3100 m s.l.m.
+
+Informazioni
+Tabella ultime 6 ore: si riporta valore della temperatura misurata, espressa in °C.
+Grafico: si riporta l’andamento del dato semiorario della temperatura nelle ultime 72 ore.
+
+
+
+
+  Nota: I dati riportati sono pubblicati in tempo reale e pertanto non si può escludere la presenza saltuaria di valori anomali.
+Per approfondimenti contattare il Centro Funzionale regionale 0165 272650.
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                                                              Pagina 1 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:22
+
+
+
+  COURMAYEUR-                                                        Quota: 2162m s.l.m.
+  LEXBLANCHE                                         Coordinate WGS84: latitudine 45.7664;
+                                                                      longitudine 6.83826
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      5.8
+   11:00                      7.3
+   12:00                      8.5
+   13:00                      8.7
+   14:00                      9.3
+   15:00                      10.1
+                                                                     Quota: 2430m s.l.m.
+  LA THUILE-GR.TÊTE                                  Coordinate WGS84: latitudine 45.6837;
+                                                                      longitudine 6.91591
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      9.0
+   11:00                      8.9
+   12:00                      8.9
+   13:00                      8.1
+   14:00                      9.2
+   15:00                      7.8
+
+  PRÉ-SAINT-DIDIER – MONT                                                 Quota: m s.l.m.
+                                                     Coordinate WGS84: latitudine 45.7651;
+  CRAMMONT                                                            longitudine 6.94915
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.8
+   11:00                      9.8
+   12:00                      10.9
+   13:00                      9.5
+   14:00                      8.9
+   15:00                      8.3
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 2 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:22
+
+
+
+                                                                     Quota: 2177m s.l.m.
+  PRÉ-S.DIDIER-PLAN PRAZ                             Coordinate WGS84: latitudine 45.7547;
+                                                                      longitudine 6.95213
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      9.6
+   11:00                      10.5
+   12:00                      10.5
+   13:00                      11.1
+   14:00                      10.6
+   15:00                      9.9
+
+                                                                     Quota: 1488m s.l.m.
+  LA THUILE-VILLARET                                 Coordinate WGS84: latitudine 45.7095;
+                                                                      longitudine 6.95609
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      1.9
+   11:00                      7.2
+   12:00                      9.0
+   13:00                      9.3
+   14:00                      7.4
+   15:00                      4.4
+
+                                                                     Quota: 1200m s.l.m.
+  COURMAYEUR-DOLONNE                                 Coordinate WGS84: latitudine 45.7945;
+                                                                      longitudine 6.96642
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.1
+   11:00                      11.4
+   12:00                      13.7
+   13:00                      12.1
+   14:00                      8.2
+   15:00                      6.6
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 3 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:22
+
+
+
+                                                                     Quota: 2110m s.l.m.
+  COURMAYEUR-M.SAXE                                   Coordinate WGS84: latitudine 45.817;
+                                                                      longitudine 6.98204
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.3
+   11:00                      8.7
+   12:00                      10.5
+   13:00                      10.5
+   14:00                      10.6
+   15:00                      11.1
+
+                                                                     Quota: 1000m s.l.m.
+  PRÉ-S.DIDIER-GARE                                  Coordinate WGS84: latitudine 45.7635;
+                                                                      longitudine 6.98998
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      3.3
+   11:00                      4.7
+   12:00                      4.4
+   13:00                      4.4
+   14:00                      4.7
+   15:00                      4.0
+
+                                                                     Quota: 2842m s.l.m.
+  MORGEX-LAVANCHER                                   Coordinate WGS84: latitudine 45.7952;
+                                                                      longitudine 7.02014
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      6.1
+   11:00                      6.8
+   12:00                      7.6
+   13:00                      8.3
+   14:00                      8.3
+   15:00                      7.2
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 4 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:22
+
+
+
+                                                                     Quota: 2290m s.l.m.
+  COURMAYEUR-FERRACHET                               Coordinate WGS84: latitudine 45.8668;
+                                                                      longitudine 7.02754
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.9
+   11:00                      9.3
+   12:00                      11.8
+   13:00                      12.8
+   14:00                      11.9
+   15:00                      11.9
+
+                                                                      Quota: 938m s.l.m.
+  MORGEX-CAPOLUOGO                                   Coordinate WGS84: latitudine 45.7584;
+                                                                      longitudine 7.03848
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.8
+   11:00                      9.5
+   12:00                      10.1
+   13:00                      9.1
+   14:00                      6.9
+   15:00                      5.7
+
+                                                                     Quota: 1859m s.l.m.
+  VALGRISENCHE-MENTHIEU                              Coordinate WGS84: latitudine 45.6137;
+                                                                       longitudine 7.0525
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.9
+   11:00                      10.8
+   12:00                      11.9
+   13:00                      12.2
+   14:00                      11.8
+   15:00                      10.1
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 5 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:22
+
+
+
+                                                                     Quota: 2040m s.l.m.
+  COURMAYEUR-PRÉBARD                                 Coordinate WGS84: latitudine 45.8843;
+                                                                      longitudine 7.06523
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.3
+   11:00                      8.1
+   12:00                      9.4
+   13:00                      9.3
+   14:00                      9.6
+   15:00                      9.5
+
+                                                                     Quota: 2500m s.l.m.
+  S.RHÉMY-M.BOTZALET                                 Coordinate WGS84: latitudine 45.8414;
+                                                                      longitudine 7.14905
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.4
+   11:00                      8.5
+   12:00                      8.2
+   13:00                      8.1
+   14:00                      8.5
+   15:00                      7.9
+
+                                                                     Quota: 2360m s.l.m.
+  S.RHÉMY-G.S.BERNARDO                               Coordinate WGS84: latitudine 45.8695;
+                                                                      longitudine 7.15363
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.6
+   11:00                      8.5
+   12:00                      8.7
+   13:00                      8.5
+   14:00                      10.0
+   15:00                      9.9
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 6 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:22
+
+
+
+                                                                     Quota: 2018m s.l.m.
+  S.RHÉMY-CRÉVACOL                                   Coordinate WGS84: latitudine 45.8291;
+                                                                      longitudine 7.15589
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.8
+   11:00                      10.9
+   12:00                      10.5
+   13:00                      10.7
+   14:00                      10.5
+   15:00                      9.6
+
+                                                                     Quota: 1310m s.l.m.
+  S.OYEN-MOULIN                                      Coordinate WGS84: latitudine 45.8209;
+                                                                      longitudine 7.20871
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      3.9
+   11:00                      3.7
+   12:00                      4.1
+   13:00                      4.5
+   14:00                      4.7
+   15:00                      4.8
+
+                                                                     Quota: 2017m s.l.m.
+  OLLOMONT-BY                                        Coordinate WGS84: latitudine 45.8814;
+                                                                      longitudine 7.30066
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.7
+   11:00                      8.8
+   12:00                      9.4
+   13:00                      10.2
+   14:00                      10.2
+   15:00                      9.2
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 7 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:22
+
+
+
+                                                                     Quota: 1029m s.l.m.
+  VALPELLINE-CHOSOZ                                  Coordinate WGS84: latitudine 45.8269;
+                                                                      longitudine 7.33963
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.3
+   11:00                      9.0
+   12:00                      9.9
+   13:00                      10.9
+   14:00                      10.2
+   15:00                      9.9
+
+                                                                     Quota: 1979m s.l.m.
+  BIONAZ-PLACE MOULIN                                Coordinate WGS84: latitudine 45.8997;
+                                                                      longitudine 7.49137
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.1
+   11:00                      7.4
+   12:00                      8.3
+   13:00                      8.2
+   14:00                      7.6
+   15:00                      8.9
+
+  VALTOURNENCHE-                                                     Quota: 2566m s.l.m.
+  GR.MURAILLES                                       Coordinate WGS84: latitudine 45.9295;
+                                                                      longitudine 7.60298
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.7
+   11:00                      8.9
+   12:00                      9.8
+   13:00                      10.1
+   14:00                      9.4
+   15:00                      8.0
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 8 di 9
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:22
+
+
+
+                                                                    Quota: 1998m s.l.m.
+  VALTOURNENCHE-BREUIL                              Coordinate WGS84: latitudine 45.9314;
+                                                                     longitudine 7.62623
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      3.3
+   11:00                      5.7
+   12:00                      8.0
+   13:00                      8.8
+   14:00                      9.3
+   15:00                      8.0
+
+  VALTOURNENCHE-                                                    Quota: 2541m s.l.m.
+  L.GOILLET                                         Coordinate WGS84: latitudine 45.9313;
+                                                                     longitudine 7.66271
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      5.3
+   11:00                      8.0
+   12:00                      8.0
+   13:00                      7.6
+   14:00                      7.6
+   15:00                      7.2
+
+  VALTOURNENCHE-                                                    Quota: 3100m s.l.m.
+  C.BIANCHE                                         Coordinate WGS84: latitudine 45.9182;
+                                                                     longitudine 7.69146
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      4.6
+   11:00                      4.9
+   12:00                      4.6
+   13:00                      5.3
+   14:00                      5.0
+   15:00                      5.5
+
+
+
+©Centro Funzionale Valle d’Aosta                                                            Pagina 9 di 9
+

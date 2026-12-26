@@ -1,0 +1,235 @@
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:21
+
+
+
+TEMPERATURE
+Zona C
+Rhêmes-Notre-Dame – Alpe de Fond - Quota 2285 m s.l.m.
+RhêmesND-Chaudanne - Quota 1794 m s.l.m.
+RhêmesND-Chanavey - Quota 1690 m s.l.m.
+RhêmesSG-Feleumaz - Quota 2362 m s.l.m.
+RhêmesSG-Capoluogo - Quota 1179 m s.l.m.
+Valsavarenche-Orvieille - Quota 2170 m s.l.m.
+Valsavarenche-Pont - Quota 1951 m s.l.m.
+Valsavarenche-EauxRousses - Quota 1651 m s.l.m.
+Aymavilles-Vieyes - Quota 1139 m s.l.m.
+Gressan-Pila - Quota 2280 m s.l.m.
+Cogne-Valnontey - Quota 1682 m s.l.m.
+Cogne-GrandCrot - Quota 2279 m s.l.m.
+Cogne-Lillaz - Quota 1613 m s.l.m.
+
+Informazioni
+Tabella ultime 6 ore: si riporta valore della temperatura misurata, espressa in °C.
+Grafico: si riporta l’andamento del dato semiorario della temperatura nelle ultime 72 ore.
+
+
+
+
+  Nota: I dati riportati sono pubblicati in tempo reale e pertanto non si può escludere la presenza saltuaria di valori anomali.
+Per approfondimenti contattare il Centro Funzionale regionale 0165 272650.
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                                                              Pagina 1 di 6
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:21
+
+
+
+
+  RHÊMES-NOTRE-DAME –                                                Quota: 2285m s.l.m.
+                                                     Coordinate WGS84: latitudine 45.5144;
+  ALPE DE FOND                                                        longitudine 7.08444
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      6.2
+   11:00                      6.9
+   12:00                      8.1
+   13:00                      8.4
+   14:00                      7.8
+   15:00                      8.4
+                                                                     Quota: 1794m s.l.m.
+  RHÊMESND-CHAUDANNE                                 Coordinate WGS84: latitudine 45.5604;
+                                                                      longitudine 7.11374
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      0.4
+   11:00                      1.7
+   12:00                      5.6
+   13:00                      6.2
+   14:00                      6.5
+   15:00                      4.4
+                                                                     Quota: 1690m s.l.m.
+  RHÊMESND-CHANAVEY                                  Coordinate WGS84: latitudine 45.5788;
+                                                                      longitudine 7.12338
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      -1.6
+   11:00                      2.0
+   12:00                      7.2
+   13:00                      9.1
+   14:00                      9.1
+   15:00                      5.2
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 2 di 6
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:21
+
+
+
+                                                                     Quota: 2362m s.l.m.
+  RHÊMESSG-FELEUMAZ                                  Coordinate WGS84: latitudine 45.6078;
+                                                                      longitudine 7.12436
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      9.8
+   11:00                      10.3
+   12:00                      11.1
+   13:00                      10.2
+   14:00                      8.6
+   15:00                      8.9
+
+                                                                     Quota: 1179m s.l.m.
+  RHÊMESSG-CAPOLUOGO                                 Coordinate WGS84: latitudine 45.6497;
+                                                                      longitudine 7.15259
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      5.2
+   11:00                      5.7
+   12:00                      8.2
+   13:00                      10.5
+   14:00                      10.9
+   15:00                      6.7
+
+  VALSAVARENCHE-                                                     Quota: 2170m s.l.m.
+  ORVIEILLE                                          Coordinate WGS84: latitudine 45.5799;
+                                                                      longitudine 7.19196
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.2
+   11:00                      9.1
+   12:00                      10.0
+   13:00                      11.0
+   14:00                      7.8
+   15:00                      7.8
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 3 di 6
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:21
+
+
+
+                                                                     Quota: 1951m s.l.m.
+  VALSAVARENCHE-PONT                                 Coordinate WGS84: latitudine 45.5268;
+                                                                      longitudine 7.20093
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      4.8
+   11:00                      8.6
+   12:00                      10.3
+   13:00                      8.1
+   14:00                      5.7
+   15:00                      4.8
+
+  VALSAVARENCHE-                                                     Quota: 1651m s.l.m.
+  EAUXROUSSES                                        Coordinate WGS84: latitudine 45.5668;
+                                                                      longitudine 7.20835
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      3.7
+   11:00                      7.2
+   12:00                      7.0
+   13:00                      5.6
+   14:00                      2.7
+   15:00                      2.9
+
+                                                                     Quota: 1139m s.l.m.
+  AYMAVILLES-VIEYES                                  Coordinate WGS84: latitudine 45.6497;
+                                                                       longitudine 7.2508
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.5
+   11:00                      8.0
+   12:00                      8.6
+   13:00                      8.5
+   14:00                      8.6
+   15:00                      8.8
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 4 di 6
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:21
+
+
+
+                                                                     Quota: 2280m s.l.m.
+  GRESSAN-PILA                                       Coordinate WGS84: latitudine 45.6643;
+                                                                      longitudine 7.30885
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      9.7
+   11:00                      10.1
+   12:00                      10.8
+   13:00                      10.1
+   14:00                      8.7
+   15:00                      8.9
+
+                                                                     Quota: 1682m s.l.m.
+  COGNE-VALNONTEY                                    Coordinate WGS84: latitudine 45.5855;
+                                                                      longitudine 7.33708
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      2.0
+   11:00                      2.7
+   12:00                      7.7
+   13:00                      9.7
+   14:00                      10.9
+   15:00                      6.8
+
+                                                                     Quota: 2279m s.l.m.
+  COGNE-GRANDCROT                                     Coordinate WGS84: latitudine 45.588;
+                                                                      longitudine 7.36744
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00
+   11:00
+   12:00
+   13:00
+   14:00
+   15:00
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 5 di 6
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:21
+
+
+
+                                                                    Quota: 1613m s.l.m.
+  COGNE-LILLAZ                                      Coordinate WGS84: latitudine 45.5951;
+                                                                     longitudine 7.39184
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      0.8
+   11:00                      3.5
+   12:00                      8.9
+   13:00                      8.8
+   14:00                      5.9
+   15:00                      3.7
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                            Pagina 6 di 6
+

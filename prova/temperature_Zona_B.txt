@@ -1,0 +1,394 @@
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:20
+
+
+
+TEMPERATURE
+Zona B
+Fénis-Lavodilec - Quota 2250 m s.l.m.
+Champorcher-Dondena - Quota 2181 m s.l.m.
+Champorcher-Chardonney - Quota 1430 m s.l.m.
+Champorcher-Petit-M.Blanc - Quota 1640 m s.l.m.
+Champdepraz-Chevrère - Quota 1260 m s.l.m.
+Champdepraz-Dora - Quota 370 m s.l.m.
+Pontboset-Fournier - Quota 1087 m s.l.m.
+Verrès-Capoluogo - Quota 375 m s.l.m.
+Brusson-Tchampats - Quota 1288 m s.l.m.
+Ayas-A.Aventine - Quota 2045 m s.l.m.
+Ayas-Champoluc - Quota 1566 m s.l.m.
+Hône - Ayasse - Quota 367 m s.l.m.
+Bard-Albard - Quota 662 m s.l.m.
+Brusson – Arp-Palasinaz - Quota 2427 m s.l.m.
+GressoneyLT-A.Courtlys - Quota 1992 m s.l.m.
+GressoneyLT-D Ejola - Quota 1837 m s.l.m.
+GressoneySJ-Weissmatten - Quota 2038 m s.l.m.
+GressoneyLT-Eselbode - Quota 1642 m s.l.m.
+GressoneySJ-Bieltschocke - Quota 1370 m s.l.m.
+Gressoney-LT-Diga Gabiet - Quota 2373 m s.l.m.
+Issime-Capoluogo - Quota 960 m s.l.m.
+Lillianes-Granges - Quota 1256 m s.l.m.
+GressoneySJ-Loo - Quota 2270 m s.l.m.
+
+Informazioni
+Tabella ultime 6 ore: si riporta valore della temperatura misurata, espressa in °C.
+Grafico: si riporta l’andamento del dato semiorario della temperatura nelle ultime 72 ore.
+
+
+
+
+  Nota: I dati riportati sono pubblicati in tempo reale e pertanto non si può escludere la presenza saltuaria di valori anomali.
+Per approfondimenti contattare il Centro Funzionale regionale 0165 272650.
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                                                              Pagina 1 di 9
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:20
+
+
+
+                                                                    Quota: 2250m s.l.m.
+  FÉNIS-LAVODILEC                                   Coordinate WGS84: latitudine 45.6448;
+                                                                     longitudine 7.48514
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      9.2
+   11:00                      9.8
+   12:00                      9.8
+   13:00                      9.5
+   14:00                      8.8
+   15:00                      8.6
+
+                                                                    Quota: 2181m s.l.m.
+  CHAMPORCHER-DONDENA                               Coordinate WGS84: latitudine 45.6123;
+                                                                     longitudine 7.55184
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.1
+   11:00                      7.0
+   12:00                      7.8
+   13:00                      9.6
+   14:00                      8.5
+   15:00                      7.1
+
+  CHAMPORCHER-                                                      Quota: 1430m s.l.m.
+  CHARDONNEY                                        Coordinate WGS84: latitudine 45.6206;
+                                                                     longitudine 7.60875
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      4.3
+   11:00                      4.8
+   12:00                      5.1
+   13:00                      4.8
+   14:00                      5.0
+   15:00                      5.0
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                            Pagina 2 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:20
+
+
+
+  CHAMPORCHER-PETIT-                                                 Quota: 1640m s.l.m.
+  M.BLANC                                            Coordinate WGS84: latitudine 45.6247;
+                                                                      longitudine 7.60947
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      11.6
+   11:00                      13.6
+   12:00                      14.4
+   13:00                      14.1
+   14:00                      14.5
+   15:00                      12.1
+
+                                                                     Quota: 1260m s.l.m.
+  CHAMPDEPRAZ-CHEVRÈRE                               Coordinate WGS84: latitudine 45.6835;
+                                                                      longitudine 7.61357
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      10.8
+   11:00                      11.4
+   12:00                      11.0
+   13:00                      10.6
+   14:00                      10.2
+   15:00                      8.6
+
+                                                                      Quota: 370m s.l.m.
+  CHAMPDEPRAZ-DORA                                   Coordinate WGS84: latitudine 45.6818;
+                                                                      longitudine 7.67371
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.9
+   11:00                      9.2
+   12:00                      10.2
+   13:00                      11.0
+   14:00                      9.5
+   15:00                      9.6
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 3 di 9
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:20
+
+
+
+                                                                    Quota: 1087m s.l.m.
+  PONTBOSET-FOURNIER                                Coordinate WGS84: latitudine 45.6046;
+                                                                     longitudine 7.67989
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.2
+   11:00                      7.2
+   12:00                      7.4
+   13:00                      6.8
+   14:00                      6.2
+   15:00                      5.5
+
+                                                                     Quota: 375m s.l.m.
+  VERRÈS-CAPOLUOGO                                  Coordinate WGS84: latitudine 45.6651;
+                                                                      longitudine 7.6861
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      6.5
+   11:00                      8.2
+   12:00                      9.7
+   13:00                      9.5
+   14:00                      8.9
+   15:00                      9.7
+
+                                                                    Quota: 1288m s.l.m.
+  BRUSSON-TCHAMPATS                                 Coordinate WGS84: latitudine 45.7622;
+                                                                     longitudine 7.71803
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      8.8
+   11:00                      7.6
+   12:00                      5.2
+   13:00                      4.9
+   14:00                      4.2
+   15:00                      3.2
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                            Pagina 4 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:20
+
+
+
+                                                                     Quota: 2045m s.l.m.
+  AYAS-A.AVENTINE                                    Coordinate WGS84: latitudine 45.8742;
+                                                                      longitudine 7.71959
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      10.2
+   11:00                      11.0
+   12:00                      11.9
+   13:00                      12.0
+   14:00                      10.9
+   15:00                      9.3
+
+                                                                     Quota: 1566m s.l.m.
+  AYAS-CHAMPOLUC                                     Coordinate WGS84: latitudine 45.8368;
+                                                                      longitudine 7.72821
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      0.8
+   11:00                      2.8
+   12:00                      5.8
+   13:00                      9.1
+   14:00                      11.0
+   15:00                      8.2
+
+                                                                      Quota: 367m s.l.m.
+  HÔNE - AYASSE                                      Coordinate WGS84: latitudine 45.6117;
+                                                                      longitudine 7.73277
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      4.7
+   11:00                      5.8
+   12:00                      6.7
+   13:00                      6.9
+   14:00                      7.0
+   15:00                      6.8
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 5 di 9
+                                    DETTAGLIO DATI STAZIONI ULTIME ORE
+                                          26 dicembre 2026 - 16:20
+
+
+
+                                                                     Quota: 662m s.l.m.
+  BARD-ALBARD                                        Coordinate WGS84: latitudine 45.615;
+                                                                     longitudine 7.74982
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.0
+   11:00                      8.8
+   12:00                      9.3
+   13:00                      8.9
+   14:00                      8.2
+   15:00                      7.4
+
+  BRUSSON –                                                         Quota: 2427m s.l.m.
+  ARP-PALASINAZ                                     Coordinate WGS84: latitudine 45.7858;
+                                                                     longitudine 7.76776
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      7.1
+   11:00                      7.3
+   12:00                      7.3
+   13:00                      7.8
+   14:00                      8.8
+   15:00                      7.5
+
+  GRESSONEYLT-                                                      Quota: 1992m s.l.m.
+  A.COURTLYS                                        Coordinate WGS84: latitudine 45.8683;
+                                                                     longitudine 7.80761
+               Ultime 6 ore                                Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00
+   11:00
+   12:00
+   13:00
+   14:00
+   15:00
+
+
+
+©Centro Funzionale Valle d’Aosta                                                            Pagina 6 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:20
+
+
+
+                                                                     Quota: 1837m s.l.m.
+  GRESSONEYLT-D EJOLA                                Coordinate WGS84: latitudine 45.8561;
+                                                                      longitudine 7.81496
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      6.2
+   11:00                      7.6
+   12:00                      8.2
+   13:00                      9.9
+   14:00                      8.5
+   15:00                      6.2
+
+  GRESSONEYSJ-                                                       Quota: 2038m s.l.m.
+  WEISSMATTEN                                        Coordinate WGS84: latitudine 45.7484;
+                                                                      longitudine 7.82505
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      10.4
+   11:00                      10.2
+   12:00                      10.3
+   13:00                      10.3
+   14:00                      10.8
+   15:00                      10.5
+
+                                                                     Quota: 1642m s.l.m.
+  GRESSONEYLT-ESELBODE                               Coordinate WGS84: latitudine 45.8306;
+                                                                      longitudine 7.82587
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      6.3
+   11:00                      7.6
+   12:00                      9.4
+   13:00                      11.5
+   14:00                      11.1
+   15:00                      7.1
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 7 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:20
+
+
+
+  GRESSONEYSJ-                                                       Quota: 1370m s.l.m.
+  BIELTSCHOCKE                                       Coordinate WGS84: latitudine 45.7674;
+                                                                      longitudine 7.83305
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      6.5
+   11:00                      10.4
+   12:00                      12.1
+   13:00                      10.0
+   14:00                      6.3
+   15:00                      4.3
+
+  GRESSONEY-LT-DIGA                                                  Quota: 2373m s.l.m.
+  GABIET                                             Coordinate WGS84: latitudine 45.8456;
+                                                                       longitudine 7.8478
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      5.7
+   11:00                      6.8
+   12:00                      7.7
+   13:00                      7.7
+   14:00                      7.7
+   15:00                      7.2
+                                                                      Quota: 960m s.l.m.
+  ISSIME-CAPOLUOGO                                   Coordinate WGS84: latitudine 45.6873;
+                                                                      longitudine 7.85621
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      2.8
+   11:00                      5.8
+   12:00                      7.5
+   13:00                      8.8
+   14:00                      6.9
+   15:00                      5.6
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 8 di 9
+                                     DETTAGLIO DATI STAZIONI ULTIME ORE
+                                           26 dicembre 2026 - 16:20
+
+
+
+                                                                     Quota: 1256m s.l.m.
+  LILLIANES-GRANGES                                  Coordinate WGS84: latitudine 45.6283;
+                                                                      longitudine 7.85695
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00                      10.6
+   11:00                      10.5
+   12:00                      11.1
+   13:00                      10.9
+   14:00                      9.3
+   15:00                      7.4
+
+
+
+
+                                                                     Quota: 2270m s.l.m.
+  GRESSONEYSJ-LOO                                     Coordinate WGS84: latitudine 45.741;
+                                                                      longitudine 7.90497
+               Ultime 6 ore                                 Andamento ultime 72 ore
+Ora (locale)         Temperatura(°C)
+   10:00
+   11:00
+   12:00
+   13:00
+   14:00
+   15:00
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                             Pagina 9 di 9
+

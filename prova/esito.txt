@@ -1,0 +1,10 @@
+bollettino_giornalieri 200 287326
+temperature_Zona_A 200 533697
+temperature_Zona_B 200 600779
+temperature_Zona_C 200 404084
+temperature_Zona_D 200 621579
+nivometri_Zona_A 200 613374
+nivometri_Zona_B 200 871688
+nivometri_Zona_C 200 750738
+nivometri_Zona_D 200 1998753
+v24.24.0

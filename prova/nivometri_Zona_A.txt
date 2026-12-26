@@ -1,0 +1,231 @@
+                                DETTAGLIO DATI STAZIONI ULTIME ORE
+                                      26 dicembre 2026 - 16:18
+
+
+
+Dati Nivometrici Zona A - Indice stazioni
+Le stazioni sono presentate in ordine crescente per quota:
+Saint-Christophe - Aeroporto - Quota 545 m s.l.m.
+Valtournenche - Maen - Quota 1310 m s.l.m.
+Nus - Saint-Barthélemy - Osservatorio - Quota 1675 m s.l.m.
+Chamois - Lac de Lou - Quota 2020 m s.l.m.
+Saint-Pierre - Becca-France - Quota 2300 m s.l.m.
+
+
+
+Informazioni
+Nel documento, oltre ai dati di altezza neve, sono pubblicati dati di temperatura, velocità e direzione del vento, utili per
+una analisi nivologica.
+Tabella ultime 24 ore: si riportano i dati di temperatura e altezza neve al suolo relativi alle ultime 24 ore a partire
+dall’ultimo dato disponibile.
+Grafico dell’altezza neve: si riporta il grafico dell’altezza neve registrata dal nivometro a cadenza semioraria relativo
+alle ultime 96 ore. I dati sono espressi in cm.
+Grafico della temperatura: si riporta il grafico del dato di temperatura, a cadenza semioraria, relativo alle ultime 96
+ore. I dati sono espressi in gradi centigradi.
+Grafico della direzione e della velocità del vento: si riporta il grafico della direzione e velocità del vento, per le
+stazioni in cui è presente lo strumento di misura. La velocità è espressa in m/s e la direzione di provenienza in gradi Nord.
+
+   Il territorio regionale è suddiviso in quattro zone distinte per caratteristiche climatiche e di innevamento. alcune
+stazioni sono posizionate sul confine tra due zone. Per le valli situate a margine di una zona è consigliabile consultare
+anche i dati della zona adiacente.
+
+
+Nota
+I dati riportati sono pubblicati in tempo reale e pertanto non si può escludere la presenza saltuaria di valori anomali. Per
+approfondimenti contattare il Centro Funzionale regionale 0165 272650.
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                                                              Pagina 1 di 6
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:18
+
+
+
+Saint-Christophe - Aeroporto
+Quota: 545 m s.l.m.
+Coordinate WGS84: latitudine 45.7393; longitudine 7.36344.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        20.8
+   25 - 18:00        19.8
+   25 - 19:00        18.4
+   25 - 20:00        19.6
+   25 - 21:00        19.0
+   25 - 22:00        19.4
+   25 - 23:00        17.1
+   26 - 00:00        16.3
+   26 - 01:00        10.0
+   26 - 02:00        7.5
+   26 - 03:00        6.9
+   26 - 04:00        5.5
+   26 - 05:00        3.6
+   26 - 06:00        3.1
+   26 - 07:00        2.1
+   26 - 08:00        1.8
+   26 - 09:00        2.2
+   26 - 10:00        1.7
+   26 - 11:00        2.8
+   26 - 12:00        2.4
+   26 - 13:00        4.2
+   26 - 14:00        7.8
+   26 - 15:00        8.2
+   26 - 16:00        5.2
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 2 di 6
+                              DETTAGLIO DATI STAZIONI ULTIME ORE
+                                    26 dicembre 2026 - 16:18
+
+
+
+Valtournenche - Maen
+Quota: 1310 m s.l.m.
+Coordinate WGS84: latitudine 45.8626; longitudine 7.61112.
+
+
+   Ultime 24 ore (ora locale)
+   Giorno-Ora        T(◦ C)
+    25 - 17:00        10.3
+    25 - 18:00        8.5
+    25 - 19:00        10.8
+    25 - 20:00        10.1
+    25 - 21:00        9.9
+    25 - 22:00        6.0
+    25 - 23:00        5.8
+    26 - 00:00        6.7
+    26 - 01:00        5.8
+    26 - 02:00        3.8
+    26 - 03:00        3.4
+    26 - 04:00        2.6
+    26 - 05:00        2.9
+    26 - 06:00        3.6
+    26 - 07:00        2.8
+    26 - 08:00        3.8
+    26 - 09:00        4.0
+    26 - 10:00        3.3
+    26 - 11:00        2.7
+    26 - 12:00        5.2
+    26 - 13:00        10.9
+    26 - 14:00        12.4
+    26 - 15:00        10.2
+    26 - 16:00        5.3
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                   Pagina 3 di 6
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:18
+
+
+
+Nus - Saint-Barthélemy - Osservatorio
+Quota: 1675 m s.l.m.
+Coordinate WGS84: latitudine 45.79; longitudine 7.47806.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        12.4    1.0
+   25 - 18:00        13.4    1.0
+   25 - 19:00        13.1    2.0
+   25 - 20:00        12.1    2.0
+   25 - 21:00        10.3    1.0
+   25 - 22:00        10.8    1.0
+   25 - 23:00        10.6    1.0
+   26 - 00:00        10.9    1.0
+   26 - 01:00        10.3    1.0
+   26 - 02:00        10.6    1.0
+   26 - 03:00        9.4     1.0
+   26 - 04:00        8.4     1.0
+   26 - 05:00        7.7     1.0
+   26 - 06:00        7.6     1.0
+   26 - 07:00        7.0     1.0
+   26 - 08:00        7.3     1.0
+   26 - 09:00        8.2     1.0
+   26 - 10:00        10.2    1.0
+   26 - 11:00        11.5    1.0
+   26 - 12:00        12.5    1.0
+   26 - 13:00        12.4    1.0
+   26 - 14:00        13.7    1.0
+   26 - 15:00        13.4    1.0
+   26 - 16:00        12.3    1.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 4 di 6
+                               DETTAGLIO DATI STAZIONI ULTIME ORE
+                                     26 dicembre 2026 - 16:18
+
+
+
+Chamois - Lac de Lou
+Quota: 2020 m s.l.m.
+Coordinate WGS84: latitudine 45.8446; longitudine 7.62275.
+
+
+   Ultime 24 ore (ora locale)
+  Giorno-Ora     T(◦ C)     H(cm)
+   25 - 17:00        9.8     3.0
+   25 - 18:00        8.8     6.0
+   25 - 19:00        8.6     4.0
+   25 - 20:00        8.7     2.0
+   25 - 21:00        7.1     4.0
+   25 - 22:00        6.2     2.0
+   25 - 23:00        9.4     3.0
+   26 - 00:00        6.3     1.0
+   26 - 01:00        9.7     3.0
+   26 - 02:00        10.4    2.0
+   26 - 03:00        6.7     3.0
+   26 - 04:00        3.1     2.0
+   26 - 05:00        3.2     2.0
+   26 - 06:00        2.1     2.0
+   26 - 07:00        1.9     2.0
+   26 - 08:00        2.1     2.0
+   26 - 09:00        2.9     0.0
+   26 - 10:00        7.9     3.0
+   26 - 11:00        10.0    2.0
+   26 - 12:00        10.9    2.0
+   26 - 13:00        11.1    5.0
+   26 - 14:00        11.2    7.0
+   26 - 15:00        11.1    8.0
+   26 - 16:00        9.8     6.0
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                    Pagina 5 di 6
+                             DETTAGLIO DATI STAZIONI ULTIME ORE
+                                   26 dicembre 2026 - 16:18
+
+
+
+Saint-Pierre - Becca-France
+Quota: 2300 m s.l.m.
+Coordinate WGS84: latitudine 45.7524; longitudine 7.19682.
+
+
+
+
+  Torna all’indice
+
+
+
+
+©Centro Funzionale Valle d’Aosta                                  Pagina 6 di 6
+
