@@ -1,7 +1,7 @@
 // Pagella di Quota Neve: ogni giorno confronta cosa era stato previsto 1, 2, 3 e 5 giorni prima
 // con cosa hanno misurato le centraline ufficiali della Valle d'Aosta negli ultimi 70 giorni.
 // Misure: Centro Funzionale Valle d'Aosta (CC BY 4.0). Previsioni archiviate: Open-Meteo (CC BY 4.0).
-import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs'; import { vicina, nome, giorno, uniche } from './leggi.mjs';
 const dir = new URL('.', import.meta.url).pathname, LD = [1, 2, 3, 5];
 const NAME = { italia_meteo_arpae_icon_2i: 'italia_meteo_arpae_icon_2i', meteoswiss_icon_seamless: 'meteoswiss_icon_seamless', dwd_icon_d2: 'icon_d2', meteofrance_arome_france: 'meteofrance_arome_france', dwd_icon_eu: 'icon_eu', meteofrance_arpege_europe: 'meteofrance_arpege_europe', ecmwf_ifs025: 'ecmwf_ifs025', ukmo_seamless: 'ukmo_global_deterministic_10km', ncep_gfs_seamless: 'gfs_global', cmc_gem_seamless: 'gem_global' };
 const FINE = new Set(['italia_meteo_arpae_icon_2i', 'meteoswiss_icon_seamless', 'icon_d2', 'meteofrance_arome_france']);
@@ -24,10 +24,10 @@ export async function ask(u, n = 4) { // riprova: a volte il collegamento cade f
   for (let k = 1; ; k++) try { const q = await fetch(u, { headers: { connection: 'close' }, signal: AbortSignal.timeout(90000) }), j = await q.json(); if (!q.ok || j.error) throw Error(j.reason || q.status); return j; }
     catch (e) { if (k === n) throw e; console.log('  riprovo', e.message); await new Promise(r => setTimeout(r, 8000 * k)); }
 }
-async function past(S) {
+async function past(S, giorni = 71, pausa = 22000) {
   const vars = [...LD.map(d => 'temperature_2m_previous_day' + d), ...LD.map(d => 'precipitation_previous_day' + d), 'wind_speed_10m_previous_day1', 'wind_gusts_10m_previous_day1'], F = {};
   for (const m in NAME) {
-    const u = `https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${S.map(s => s.lat)}&longitude=${S.map(s => s.lon)}&elevation=${S.map(s => s.elev)}&models=${m}&hourly=${vars}&past_days=71&forecast_days=1&timeformat=unixtime&timezone=Europe%2FRome`;
+    const u = `https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${S.map(s => s.lat)}&longitude=${S.map(s => s.lon)}&elevation=${S.map(s => s.elev)}&models=${m}&hourly=${vars}&past_days=${giorni}&forecast_days=1&timeformat=unixtime&timezone=Europe%2FRome`;
     try {
       const j = await ask(u);
       const time = (Array.isArray(j) ? j[0] : j).hourly.time, now = time.map(loc), prev = time.map(t => loc(t - 1));
@@ -37,7 +37,7 @@ async function past(S) {
         return O; });
       console.log(m, 'ok');
     } catch (e) { console.log(m, 'non disponibile:', e.message); }
-    await new Promise(r => setTimeout(r, 22000)); // sotto il limite di richieste al minuto
+    await new Promise(r => setTimeout(r, pausa)); // sotto il limite di richieste al minuto
   }
   return F;
 }
@@ -46,12 +46,12 @@ export function corrections(S, F, pesi) {
   const ids = Object.keys(F), days = [...new Set(S.flatMap(s => Object.keys(s.d)))].sort(), N = days.length, tot = { p: [], d: [] };
   const out = S.map((s, i) => {
     const bias = (m, k, L, to) => { const e = []; for (let j = Math.max(0, to - GG); j < to; j++) { const o = s.d[days[j]]?.[k], f = F[m][i]?.[days[j]]?.[k + L]; if (o != null && f != null) e.push(f - o); } return e.length >= 8 ? .8 * mean(e) : null; };
-    const P = [], D = [];
-    for (const L of [1, 2, 3]) for (const k of ['Tmax', 'Tmin']) for (let j = 30; j < N; j++) { const o = s.d[days[j]]?.[k]; if (o == null) continue; const a = [], b = []; for (const m of ids) { const f = F[m][i]?.[days[j]]?.[k + L]; if (f == null) continue; const w = pesi[m]?.[L] || 0; a.push([f, w]); b.push([f - (bias(m, k, L, j - L) ?? 0), w]); } const x = wmed(a), y = wmed(b); if (x == null || y == null) continue; P.push(Math.abs(x - o)); D.push(Math.abs(y - o)); }
-    tot.p.push(...P); tot.d.push(...D); const c = {};
+    const P = [], D = [], avuti = days.filter(d => s.d[d]).length, via = days.findIndex(d => s.d[d]) + 11;
+    for (const L of [1, 2, 3]) for (const k of ['Tmax', 'Tmin']) for (let j = via; j < N; j++) { const o = s.d[days[j]]?.[k]; if (o == null) continue; const a = [], b = []; for (const m of ids) { const f = F[m][i]?.[days[j]]?.[k + L]; if (f == null) continue; const w = pesi[m]?.[L] || 0; a.push([f, w]); b.push([f - (bias(m, k, L, j - L) ?? 0), w]); } const x = wmed(a), y = wmed(b); if (x == null || y == null) continue; P.push(Math.abs(x - o)); D.push(Math.abs(y - o)); }
+    if (P.length < 20) return null; tot.p.push(...P); tot.d.push(...D); const c = {};
     for (const m of ids) for (const L of LD) { const x = bias(m, 'Tmax', L, N), y = bias(m, 'Tmin', L, N); if (x != null && y != null) (c[m] ??= {})[L] = [r1(x), r1(y)]; }
-    return { n: s.name.replace(' - ', ', '), q: s.elev, lat: s.lat, lon: s.lon, prove: P.length, prima: r1(mean(P)), dopo: r1(mean(D)), ...(mean(D) < mean(P) ? { c } : {}) };
-  });
+    return { n: nome(s.name), q: s.elev, giorni: avuti, lat: s.lat, lon: s.lon, prove: P.length, prima: r1(mean(P)), dopo: r1(mean(D)), ...(mean(D) < mean(P) ? { c } : {}) };
+  }).filter(Boolean);
   return { giorni: GG, prima: r2(mean(tot.p)), dopo: r2(mean(tot.d)), posti: out.sort((a, b) => a.n.localeCompare(b.n, 'it')) };
 }
 // Neve: quanto è cresciuta la neve al suolo in un giorno contro quanta ne era prevista 1, 3 e 5 giorni prima
@@ -77,13 +77,19 @@ export function grade(S, F) {
     P[L] = { viste: Math.round(100 * h / (h + miss)), falsi: Math.round(100 * no / (h + no)), quantita: Math.round(100 * sf / so), n: h + miss };
   }
   const g = [[], []]; each('Vmax', 1, (o, f) => { const a = wmed(ids.map(m => [f(m), FINE.has(m) ? 2 : 1])); if (a != null && o >= 15) { g[0].push(o * 3.6); g[1].push(a * 3.6); } });
-  return { dal: days[0], al: days.at(-1), giorni: days.length, centraline: S.length, T, P, raffiche: { n: g[0].length, misurate: Math.round(mean(g[0]) || 0), previste: Math.round(mean(g[1]) || 0) }, pesi: weights(() => true) };
+  // i pesi imparati si usano solo dove, su giorni non usati per impararli, battono quelli di partenza
+  const pesi = weights(() => true); for (const L of LD) { T[L].imparati = T[L].pesiNuovi < T[L].pesiVecchi; if (!T[L].imparati) { T[L].err = r1(T[L].pesiVecchi); for (const m of ids) if (pesi[m]?.[L]) pesi[m][L] = FINE.has(m) ? 1 : .5; } }
+  return { dal: days[0], al: days.at(-1), giorni: days.length, centraline: S.length, T, P, raffiche: { n: g[0].length, misurate: Math.round(mean(g[0]) || 0), previste: Math.round(mean(g[1]) || 0) }, pesi };
 }
 if (process.argv[1]?.endsWith('voto.mjs')) {
   const S = stations(readFileSync(process.argv[2], 'utf8')); if (S.length < 20) throw Error('bollettino illeggibile: ' + S.length + ' centraline');
   const F = await past(S); if (Object.keys(F).length < Object.keys(NAME).length) throw Error('mancano modelli (' + Object.keys(F).length + '), tengo la pagella precedente');
+  // centraline nuove: entrano da sole quando hanno almeno 21 giorni di misure ora per ora
+  const read0 = f => existsSync(dir + f) ? JSON.parse(readFileSync(dir + f, 'utf8')) : null, C = read0('centraline.json') || {}, dd = Array.from({ length: 71 }, (_, k) => new Date(Date.now() - (71 - k) * 864e5).toISOString().slice(0, 10)), O = Object.fromEntries(dd.map(d => [d, read0(`ore/${d}.json`)]));
+  const E = uniche(C).filter(([, c]) => !S.some(s => vicina({ q: s.elev, lat: s.lat, lon: s.lon }, c))).map(([id, c]) => ({ name: c.n, elev: c.q, lat: c.lat, lon: c.lon, d: Object.fromEntries(dd.map(d => [d, giorno(O[d]?.[id])]).filter(x => x[1])) })).filter(s => Object.keys(s.d).length >= 21);
+  const X = E.length ? await past(E, Math.min(40, Math.max(...E.map(s => Object.keys(s.d).length)) + 2), 40000) : {}; console.log('centraline nuove con abbastanza giorni:', E.length);
   const g = grade(S, F), read = f => existsSync(dir + f) ? JSON.parse(readFileSync(dir + f, 'utf8')) : null, tutti = Array.from({ length: 180 }, (_, k) => new Date(Date.now() - (k + 1) * 864e5).toISOString().slice(0, 10));
-  const v = { aggiornato: new Date().toISOString().slice(0, 16) + 'Z', ...g, neve: snow(read, tutti), correzioni: corrections(S, F, g.pesi) }; writeFileSync(dir + 'voto.json', JSON.stringify(v));
+  const v = { aggiornato: new Date().toISOString().slice(0, 16) + 'Z', ...g, neve: snow(read, tutti), correzioni: corrections(S.concat(E), Object.fromEntries(Object.keys(F).map(m => [m, F[m].concat(X[m] || E.map(() => ({})))])), g.pesi) }; writeFileSync(dir + 'voto.json', JSON.stringify(v));
   const c = dir + 'storico.csv'; if (!existsSync(c)) appendFileSync(c, 'giorno,errore_1g,errore_2g,errore_3g,errore_5g,viste_1g,falsi_1g,viste_3g,falsi_3g\n');
   if (!readFileSync(c, 'utf8').includes('\n' + v.al + ',')) appendFileSync(c, [v.al, ...LD.map(L => v.T[L].pesiNuovi), v.P[1].viste, v.P[1].falsi, v.P[3].viste, v.P[3].falsi].join(',') + '\n');
 }

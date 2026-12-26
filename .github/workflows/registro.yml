@@ -1,7 +1,7 @@
 name: registro
-# Ogni 4 ore salva le misure ufficiali; una volta al giorno rifà la pagella e congela la previsione di neve
+# Ogni 4 ore salva le misure ufficiali e le confronta con la previsione congelata; ogni giorno congela la previsione nuova e rifà pagella e correzioni
 on:
-  schedule: [{ cron: '25 1,5,9,13,17,21 * * *' }, { cron: '40 10 * * *' }]
+  schedule: [{ cron: '25 1,5,9,13,17,21 * * *' }, { cron: '40 10 * * *' }, { cron: '10 12 * * *' }]
   workflow_dispatch:
   push: { branches: [main], paths: ['registro/*.mjs', 'registro/fisica.cjs', '.github/workflows/registro.yml'] }
 permissions: { contents: write }
@@ -9,7 +9,7 @@ concurrency: registro
 jobs:
   registro:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env: { UA: 'QuotaNeve-registro (leonardoceretti71-ops.github.io)', B: 'http://cf.regione.vda.it/allegati/bollettini/dettaglio' }
     steps:
       - uses: actions/checkout@v4
@@ -22,10 +22,16 @@ jobs:
             sleep 2
           done; done
           node registro/misure.mjs /tmp/m
-      - name: pagella e previsione congelata
-        if: github.event.schedule != '25 1,5,9,13,17,21 * * *'
+      - name: controllo della previsione
+        if: always()
+        run: node registro/diario.mjs
+      - name: congela la previsione di oggi
+        if: github.event_name != 'schedule' || github.event.schedule == '40 10 * * *'
+        continue-on-error: true
+        run: node registro/previsioni.mjs
+      - name: pagella e correzioni
+        if: github.event_name != 'schedule' || github.event.schedule == '10 12 * * *'
         run: |
-          node registro/previsioni.mjs || echo "previsione non congelata"
           curl -fsSL --retry 3 -m 90 -A "$UA" -o /tmp/b.pdf $B/bollettino_giornalieri.pdf && pdftotext -layout /tmp/b.pdf /tmp/b.txt
           node registro/voto.mjs /tmp/b.txt
       - name: salva
