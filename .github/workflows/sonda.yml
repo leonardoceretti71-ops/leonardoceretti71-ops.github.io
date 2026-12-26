@@ -1,0 +1,4 @@
+name: sonda
+on: { workflow_dispatch: , push: { branches: [main], paths: ['strumenti/sonda.mjs'] } }
+permissions: { contents: read }
+jobs: { sonda: { runs-on: ubuntu-latest, timeout-minutes: 8, steps: [ { uses: actions/checkout@v4 }, { run: node strumenti/sonda.mjs } ] } }
