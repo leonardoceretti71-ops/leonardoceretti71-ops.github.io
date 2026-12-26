@@ -1,0 +1,29 @@
+name: prova
+on: { push: { branches: [prova], paths: ['.github/workflows/prova.yml'] } }
+permissions: { contents: write }
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: scarica misure ufficiali e previsioni
+        run: |
+          cd prova
+          B=http://cf.regione.vda.it/allegati/bollettini/dettaglio
+          for f in bollettino_giornalieri temperature_Zona_A temperature_Zona_B temperature_Zona_C temperature_Zona_D nivometri_Zona_A nivometri_Zona_B nivometri_Zona_C nivometri_Zona_D; do
+            curl -sSL -m 60 -A "QuotaNeve-registro (leonardoceretti71-ops.github.io)" -o $f.pdf -w "$f %{http_code} %{size_download}\n" $B/$f.pdf >> esito.txt 2>&1 || true
+            pdftotext -layout $f.pdf $f.txt 2>> esito.txt || true
+            sleep 2
+          done
+          rm -f *.pdf
+          node --version >> esito.txt
+          curl -sS -m 60 "https://cf.regione.vda.it/robots.txt" -o robots.txt || true
+          for m in italia_meteo_arpae_icon_2i meteoswiss_icon_seamless dwd_icon_d2 icon_d2 dwd_icon_eu meteofrance_arome_france meteofrance_arpege_europe ecmwf_ifs025 ukmo_seamless ukmo_global_deterministic_10km ncep_gfs_seamless gfs_global cmc_gem_seamless gem_global; do
+            curl -sS -m 40 "https://api.open-meteo.com/v1/forecast?latitude=45.62376&longitude=7.62151&elevation=1419&models=$m&hourly=temperature_2m,precipitation,freezing_level_height,temperature_850hPa,relative_humidity_850hPa,geopotential_height_850hPa,temperature_700hPa,geopotential_height_700hPa,wind_speed_700hPa,cloud_cover_700hPa&forecast_hours=3&timeformat=unixtime&timezone=auto" -o om_$m.json || true
+          done
+      - name: salva i file
+        run: |
+          git config user.name "registro" && git config user.email "actions@users.noreply.github.com"
+          git add prova && git commit -qm "prova: dati grezzi" && git push
