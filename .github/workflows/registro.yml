@@ -3,7 +3,7 @@ name: registro
 on:
   schedule: [{ cron: '25 1,5,9,13,17,21 * * *' }, { cron: '40 10 * * *' }, { cron: '40 16 * * *' }, { cron: '10 12 * * *' }]
   workflow_dispatch:
-  push: { branches: [main], paths: ['registro/*.mjs', 'registro/fisica.cjs', '.github/workflows/registro.yml'] }
+  push: { branches: [main], paths: ['registro/*.mjs', '!registro/mete.mjs', 'registro/fisica.cjs', '.github/workflows/registro.yml'] }
 permissions: { contents: write }
 concurrency: registro
 jobs:
