@@ -92,13 +92,20 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 <section class="band"><h2 id="colh">La colonna d'aria</h2><p>Un fiocco attraversa tutti questi strati. Il punto blu segna dove arriverebbe come neve: conta il <b>bulbo umido</b>, cioè la temperatura dell'aria raffreddata dal fiocco che evapora.</p>
 <table class="col"><thead><tr><th>Quota</th><th>Aria</th><th>Bulbo um.</th><th>Umid.</th><th>Vento km/h</th></tr></thead><tbody id="col"></tbody></table><p id="nocol" hidden>La fonte di riserva dà solo i valori al suolo, non gli strati in quota. La quota neve qui è stimata con un gradiente medio: è meno precisa del solito.</p></section>
 
+<style>
+#pag table{width:100%;border-collapse:collapse}#pag th{font-weight:500;color:var(--dim);font-size:14px;text-align:right;padding:4px 0 8px;line-height:1.25}#pag td{border-top:1px solid var(--line);padding:11px 0;text-align:right;white-space:nowrap}#pag :is(th,td):first-child{text-align:left}#pag :is(th,td)+:is(th,td){padding-left:9px}#pag td b{font-size:21px;font-weight:600}
+#casa{display:flex;gap:10px;margin:14px 0 6px;flex-wrap:wrap}#casa input{width:130px;height:48px;font-size:18px;border-radius:12px;border:1.5px solid var(--dim);background:var(--bg);padding:0 14px}#casa button{height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:600;padding:0 20px}#casar{margin-top:12px}#casar li{margin-bottom:6px}
+</style>
+<section class="band" id="pag" hidden><h2>Quanto ha sbagliato davvero</h2><p id="pagt"></p><table><thead><tr><th>Quanto prima</th><th>Errore medio</th><th>Entro 2°</th><th>Piogge e nevi<br>viste</th><th>Falsi<br>allarmi</th></tr></thead><tbody id="pagb"></tbody></table><p id="pagv" style="margin-top:14px"></p></section>
+<section class="band" id="casas"><h2>Fai la prova dove vivi</h2><p>Cerca il tuo paese qui sopra, leggi un termometro all'ombra, ad almeno un metro e mezzo da terra e lontano dai muri, e scrivi cosa segna adesso. L'app va a riprendere cosa era stato previsto per quest'ora 1, 3 e 5 giorni fa.</p>
+<form id="casa"><input id="mis" type="text" inputmode="text" placeholder="es. 4,5" autocomplete="off" aria-label="Temperatura misurata in gradi"><button>Confronta</button></form><div id="casar" aria-live="polite"></div></section>
 <section class="band"><h2>Quanto fidarsi</h2>
 <p>Una temperatura ti sembra strana? Confrontala con i termometri ufficiali in montagna: <a href="https://www.arpa.piemonte.it/temi/meteo">Arpa Piemonte</a>, <a href="https://cf.regione.vda.it/it/mappa-dati-stazioni-periferiche">Valle d'Aosta</a>. L'app calcola la temperatura dell'aria: al sole o in una conca il termometro può segnare qualche grado in più o in meno.</p>
 <details><summary>Come nasce la previsione</summary><ul>
 <li>L'app scarica i calcoli grezzi di più centri meteo indipendenti: temperatura, umidità, vento e nuvole a otto altezze, dalla pianura a 5.500 m.</li>
 <li>Per ogni ora calcola da sola il bulbo umido a ogni altezza e trova la quota neve: dove vale +1 °C metà di ciò che cade è neve, a 0 °C circa il 90%.</li>
 <li>Trasforma l'acqua in centimetri secondo il freddo: circa 0,8 cm per mm a 0 °C, 1,4 a −10 °C.</li>
-<li>Ripete il conto per ogni modello. "7 su 9" è un conteggio vero, non una percentuale stimata. I modelli con maglia da 1 a 3 km pesano il doppio nel valore centrale.</li>
+<li>Ripete il conto per ogni modello. "7 su 9" è un conteggio vero, non una percentuale stimata. Per la temperatura pesa di più chi ha sbagliato meno negli ultimi 70 giorni; per la neve i modelli con maglia da 1 a 3 km pesano il doppio.</li>
 <li>L'affidabilità combina quanti modelli vedono la neve e quanto manca: oltre i 4 giorni non è mai alta. Questa scala è una scelta dell'app, non uno standard.</li></ul></details>
 <details><summary>Come segue le nuvole</summary><ul>
 <li>Confronta le foto del satellite, toglie il terreno fermo e cerca lo spostamento che fa combaciare meglio il disegno delle nuvole. Se il disegno non combacia, lo dice.</li>
@@ -110,7 +117,7 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 <li>Il satellite copre Europa, Africa e Medio Oriente. I modelli più dettagliati coprono le Alpi e l'Europa; altrove restano quelli mondiali.</li>
 <li>Alcuni modelli sono parenti (la famiglia ICON): se sbagliano, possono sbagliare insieme.</li>
 <li>Non è un bollettino valanghe. Prima di uscire in fuoripista o scialpinismo guarda <a href="https://bollettini.aineva.it">bollettini.aineva.it</a>.</li></ul></details>
-<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer. Versione 4, 26 dicembre 2026.</small></p></section>
+<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Misure: Centro Funzionale Valle d'Aosta (CC BY 4.0), elaborate. Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer. Versione 5, 26 dicembre 2026.</small></p></section>
 
 <style>
 dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;margin:0 auto auto;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:0 0 18px 18px}dialog::backdrop{background:#081428b3}
@@ -186,6 +193,10 @@ function blendProfile(list) {
   }
   return out.sort((a, b) => a.z - b.z);
 }
+// Pesi per la temperatura imparati dalla pagella (registro/voto.json), per giorni di anticipo
+let PESI = {};
+const ahead = j => j < 36 ? 1 : j < 60 ? 2 : j < 96 ? 3 : 5;
+function tw(id, w, j) { const p = PESI[id]; if (!p) return Object.keys(PESI).length ? .05 : w; for (const L of [ahead(j), 3, 2, 1, 5]) if (p[L]) return p[L]; return .05; }
 // Il cuore: per ogni ora e ogni modello decide quanta neve cade alla quota scelta
 function compute(models, elev, alt, now, hours = 168) {
   // i piani di pressione sotto il terreno non sono aria vera: i modelli li riempiono con una formula
@@ -202,13 +213,14 @@ function compute(models, elev, alt, now, hours = 168) {
       let line = p.length ? crossing(p, 'Tw', 1) : null, zero = p.length ? crossing(p, 'T', 0) : g('freezing_level_height');
       if (!p.length) { line = Math.max(0, elev + (Tw - 1) / .0055); zero ??= Math.max(0, elev + T / .0065); T += (elev - alt) * .0065; Tw += (elev - alt) * .0055; }
       const f = snowFrac(Tw);
-      R.push({ id: m.id, w: m.w, mm, T, Tw, f, cm: mm * f * cmPerMm(T), rain: mm * (1 - f), line, zero,
+      R.push({ id: m.id, w: m.w, wt: tw(m.id, m.w, j), mm, T, Tw, f, cm: mm * f * cmPerMm(T), rain: mm * (1 - f), line, zero,
         low: g('cloud_cover_low'), mid: g('cloud_cover_mid'), high: g('cloud_cover_high'), wind: g('wind_speed_10m'), dir: g('wind_direction_10m'), gust: g('wind_gusts_10m'), day: g('is_day') });
     }
     if (!R.length) continue;
     const med = k => wMedian(R.map(r => [r[k], r.w])), avg = k => wMean(R.map(r => [r[k], r.w]));
     const o = { t, R, P, n: R.length, snowN: R.filter(r => r.cm >= .1).length, wetN: R.filter(r => r.mm >= .1).length };
-    for (const k of ['T', 'Tw', 'line', 'zero', 'low', 'mid', 'high', 'wind', 'gust']) o[k] = med(k);
+    for (const k of ['T', 'Tw']) o[k] = wMedian(R.map(r => [r[k], r.wt]));
+    for (const k of ['line', 'zero', 'low', 'mid', 'high', 'wind', 'gust']) o[k] = med(k);
     for (const k of ['cm', 'rain', 'mm']) o[k] = avg(k);
     o.Tlo = Math.min(...R.map(r => r.T)); o.Thi = Math.max(...R.map(r => r.T));
     o.day = (R.find(r => num(r.day))?.day ?? 1) === 1; o.icon = sky(o); H.push(o);
@@ -520,6 +532,29 @@ function drawSky() {
 const setPlay = v => { playing = v; $('pp').setAttribute('d', v ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1.500 14 8 3 14.500z'); }; setPlay(playing);
 let hold = 0; setInterval(() => { if (!playing || !frames.length || document.hidden) return; if (fi === frames.length - 1 && hold++ < 4) return; hold = 0; fi = (fi + 1) % frames.length; drawSky(); }, PRE ? 420 : 260);
 
+// ---------- PAGELLA ----------
+async function pagella() {
+  const v = PRE ? PRE.voto : await fetch('registro/voto.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null); if (!v?.T) return;
+  PESI = v.pesi || {}; if (models.length) recompute();
+  const g = d => d.split('-').reverse().slice(0, 2).map(Number).join('/');
+  $('pagt').textContent = `Previsioni passate contro ${v.centraline} centraline ufficiali della Valle d'Aosta, dal ${g(v.dal)} al ${g(v.al)}. Sono misure vere, aggiornate ogni giorno.`;
+  $('pagb').innerHTML = [1, 2, 3, 5].filter(L => v.T[L]).map(L => `<tr><td>${L} ${L === 1 ? 'giorno' : 'giorni'}</td><td><b class="n">${nf(v.T[L].err, 1)}°</b></td><td>${nf(v.T[L].entro2)}%</td><td>${nf(v.P[L].viste)}%</td><td>${nf(v.P[L].falsi)}%</td></tr>`).join('');
+  $('pagv').textContent = `Per capire se è buono: chi dicesse sempre "domani come oggi" sbaglierebbe di ${nf(v.T[1].comeOggi, 1)}°.${v.raffiche.n > 20 ? ` Punto debole: le raffiche forti. Misurate ${nf(v.raffiche.misurate)} km/h in media, previste ${nf(v.raffiche.previste)}.` : ''} I centimetri di neve non sono ancora verificati: qui si contano solo i giorni con almeno 1 mm caduto.`;
+  $('pag').hidden = false;
+}
+pagella();
+// Prova di casa: la tua misura contro le previsioni archiviate per questa stessa ora
+const showCasa = () => { const l = (mem.get('casa') || []).filter(c => c.p === place.name); if (!l.length) return ''; const m = L => { const e = l.map(c => c.f[L]).map((x, i) => num(x) ? Math.abs(x - l[i].m) : null).filter(num); return e.length ? nf(e.reduce((a, b) => a + b, 0) / e.length, 1) + '°' : '–'; }; return `<p class="dim">${place.name === '' ? '' : esc(place.name)}: ${l.length} ${l.length === 1 ? 'prova' : 'prove'}. Errore medio a 1 giorno ${m(1)}, a 3 giorni ${m(3)}, a 5 giorni ${m(5)}. Ne servono almeno 20 per dire qualcosa.</p>`; };
+$('casa').onsubmit = async e => {
+  e.preventDefault(); $('mis').blur(); const m = parseFloat($('mis').value.replace(',', '.').replace(/[^\d.+-]/g, '')), out = $('casar'); if (!num(m) || m < -40 || m > 50) { out.innerHTML = '<p>Scrivi solo il numero dei gradi, per esempio 4,5 oppure -2.</p>'; return; }
+  if (PRE) { out.innerHTML = '<p>Funziona solo nella versione online.</p>'; return; }
+  out.innerHTML = '<p>Riprendo le previsioni vecchie…</p>'; const me = place, t = Math.round(Date.now() / 3.6e6) * 3600, LS = [1, 3, 5];
+  const rs = await Promise.allSettled(MODELS.map(async M => { const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${me.lat}&longitude=${me.lon}${num(me.elev) ? '&elevation=' + Math.round(me.elev) : ''}&models=${(ALIAS[M.id] || [M.id])[0]}&hourly=${LS.map(L => 'temperature_2m_previous_day' + L)}&past_days=1&forecast_days=2&timeformat=unixtime&timezone=auto`, { signal: AbortSignal.timeout?.(15000) }), j = await r.json(); if (!r.ok || j.error) throw Error(j.reason); const i = j.hourly.time.indexOf(t); return { M, v: LS.map(L => j.hourly['temperature_2m_previous_day' + L]?.[i]) }; }));
+  const ok = rs.filter(r => r.status === 'fulfilled').map(r => r.value), f = {}; LS.forEach((L, k) => { const p = ok.map(o => [o.v[k], PESI[o.M.id]?.[L] ?? (Object.keys(PESI).length ? .05 : 1)]).filter(q => num(q[0])); if (p.length > 1) f[L] = wMedian(p); });
+  if (me !== place) return; if (!Object.keys(f).length) { out.innerHTML = '<p>L\'archivio delle previsioni non risponde adesso. Riprova tra qualche minuto.</p>'; return; }
+  const l = mem.get('casa') || []; l.push({ p: me.name, t, m, f }); mem.set('casa', l.slice(-400)); $('mis').value = '';
+  out.innerHTML = `<p>Tu misuri <b>${nf(m, 1)}°</b>. Per le ${hh(t)} di oggi era previsto:</p><ul>${LS.filter(L => num(f[L])).map(L => { const d = f[L] - m; return `<li>${L} ${L === 1 ? 'giorno' : 'giorni'} fa: <b>${nf(f[L], 1)}°</b>, ${Math.abs(d) < .25 ? 'giusto' : `sbagliato di ${nf(Math.abs(d), 1)}° ${d > 0 ? 'in più' : 'in meno'}`}</li>`; }).join('')}</ul>` + showCasa();
+};
 // ---------- COMANDI ----------
 $('play').onclick = () => setPlay(!playing); $('fr').oninput = e => { setPlay(false); fi = +e.target.value; drawSky(); };
 let qT = 0; $('q').oninput = e => { alt = +e.target.value; $('qo').textContent = nf(alt) + ' m'; cancelAnimationFrame(qT); qT = requestAnimationFrame(recompute); }; $('q').onchange = () => { if (!PRE) mem.set('alt', alt); };
@@ -564,7 +599,7 @@ let sT = 0; const typed = () => $('s').value.trim();
 $('s').oninput = () => { if (PRE) return; clearTimeout(sT); const v = typed(); if (v.length < 2) { ask++; return home(); } sT = setTimeout(() => find(v), 250); };
 $('sf').onsubmit = e => { e.preventDefault(); $('s').blur(); if (PRE) return; clearTimeout(sT); if (typed().length > 1) find(typed(), true); };
 // posto nuovo: via subito tutti i numeri di quello vecchio
-function wipe() { H = []; models = []; sel = 0; frames = []; track = null; $('msg').textContent = ''; for (const i of ['now', 'hours', 'days', 'col']) $(i).innerHTML = ''; $('eps').innerHTML = '<p class="dim">In attesa dei dati.</p>'; for (const i of ['tL', 'tZ', 'tM']) $(i).hidden = true; $('colh').textContent = "La colonna d'aria"; $('ft').textContent = '--:--'; $('cv').getContext('2d').clearRect(0, 0, 640, 640); $('qo').textContent = nf(alt) + ' m'; if (num(place.elev)) { scaleTo(place.elev); $('q').value = alt; } drawMountain(); }
+function wipe() { $('casar').innerHTML = showCasa(); H = []; models = []; sel = 0; frames = []; track = null; $('msg').textContent = ''; for (const i of ['now', 'hours', 'days', 'col']) $(i).innerHTML = ''; $('eps').innerHTML = '<p class="dim">In attesa dei dati.</p>'; for (const i of ['tL', 'tZ', 'tM']) $(i).hidden = true; $('colh').textContent = "La colonna d'aria"; $('ft').textContent = '--:--'; $('cv').getContext('2d').clearRect(0, 0, 640, 640); $('qo').textContent = nf(alt) + ' m'; if (num(place.elev)) { scaleTo(place.elev); $('q').value = alt; } drawMountain(); }
 const go = p => { place = p; alt = Math.max(0, Math.round(p.elev ?? 1000)); if (p.name !== 'La mia posizione') mem.set('rec', [p, ...(mem.get('rec') || []).filter(r => r.name !== p.name)].slice(0, 5)); open = null; mem.set('place', p); mem.set('alt', alt); $('dlg').close(); scrollTo(0, 0); wipe(); $('head').textContent = 'Leggo i modelli…'; $('sub').textContent = 'Venti, temperature e nuvole in arrivo dai centri meteo.'; load(); loadSky().catch(skyFail); };
 $('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.osm) return wide(typed()); if (b.dataset.tip) { $('s').value = tips[+b.dataset.tip]; return find(typed(), true); } const p = found[+b.dataset.p]; if (PRE) return $('dlg').close(); if (!p.geo) return go(p); b.lastChild.textContent = 'Cerco…'; navigator.geolocation ? navigator.geolocation.getCurrentPosition(g => go({ name: 'La mia posizione', lat: +g.coords.latitude.toFixed(3), lon: +g.coords.longitude.toFixed(3), elev: null }), () => b.lastChild.textContent = 'Permesso negato', { timeout: 15000 }) : b.lastChild.textContent = 'Non disponibile'; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRE && stamp && Date.now() / 1000 - stamp > 1800) { load(); loadSky().catch(skyFail); } });

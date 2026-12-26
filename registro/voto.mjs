@@ -1,0 +1,64 @@
+// Pagella di Quota Neve: ogni giorno confronta cosa era stato previsto 1, 2, 3 e 5 giorni prima
+// con cosa hanno misurato le centraline ufficiali della Valle d'Aosta negli ultimi 70 giorni.
+// Misure: Centro Funzionale Valle d'Aosta (CC BY 4.0). Previsioni archiviate: Open-Meteo (CC BY 4.0).
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+const dir = new URL('.', import.meta.url).pathname, LD = [1, 2, 3, 5];
+const NAME = { italia_meteo_arpae_icon_2i: 'italia_meteo_arpae_icon_2i', meteoswiss_icon_seamless: 'meteoswiss_icon_seamless', dwd_icon_d2: 'icon_d2', meteofrance_arome_france: 'meteofrance_arome_france', dwd_icon_eu: 'icon_eu', meteofrance_arpege_europe: 'meteofrance_arpege_europe', ecmwf_ifs025: 'ecmwf_ifs025', ukmo_seamless: 'ukmo_global_deterministic_10km', ncep_gfs_seamless: 'gfs_global', cmc_gem_seamless: 'gem_global' };
+const FINE = new Set(['italia_meteo_arpae_icon_2i', 'meteoswiss_icon_seamless', 'icon_d2', 'meteofrance_arome_france']);
+const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100, mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+
+export function stations(text) {
+  const txt = text.split('\n'), S = []; let cur = null, cols = null;
+  txt.forEach((l, i) => {
+    const c = l.match(/WGS84: latitudine ([\d.]+); longitudine ([\d.]+)\./);
+    if (c) { cur = { name: txt[i - 2].trim(), elev: +txt[i - 1].match(/(\d+) m/)[1], lat: +c[1], lon: +c[2], d: {} }; S.push(cur); return; }
+    if (/^\s*Data\s+Tmed/.test(l)) { cols = l.trim().split(/\s+/).slice(1); return; }
+    const r = l.match(/^\s*(\d\d)\/(\d\d)\/(\d{4})\s+(.+)$/); if (!r || !cur || !cols) return;
+    const v = r[4].trim().split(/\s+/); if (v.length === cols.length) cur.d[`${r[3]}-${r[2]}-${r[1]}`] = Object.fromEntries(cols.map((k, j) => [k, k === 'Dir' ? v[j] : v[j] === 'NA' ? null : +v[j]]));
+  });
+  return S;
+}
+const fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }), loc = t => { const s = fmt.format(new Date(t * 1000)); return [s.slice(0, 10), +s.slice(11, 13)]; };
+async function past(S) {
+  const vars = [...LD.map(d => 'temperature_2m_previous_day' + d), ...LD.map(d => 'precipitation_previous_day' + d), 'wind_speed_10m_previous_day1', 'wind_gusts_10m_previous_day1'], F = {};
+  for (const m in NAME) {
+    const u = `https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${S.map(s => s.lat)}&longitude=${S.map(s => s.lon)}&elevation=${S.map(s => s.elev)}&models=${m}&hourly=${vars}&past_days=71&forecast_days=1&timeformat=unixtime&timezone=Europe%2FRome`;
+    try {
+      const q = await fetch(u, { signal: AbortSignal.timeout(90000) }), j = await q.json(); if (!q.ok || j.error) throw Error(j.reason || q.status);
+      const time = (Array.isArray(j) ? j[0] : j).hourly.time, now = time.map(loc), prev = time.map(t => loc(t - 1));
+      F[NAME[m]] = (Array.isArray(j) ? j : [j]).map(o => { const D = {}, O = {};
+        for (const v of vars) (o.hourly[v] || []).forEach((x, i) => { if (x == null) return; const k = { t: 'T', p: 'P', w: v.startsWith('wind_s') ? 'W' : 'G' }[v[0]] + v.at(-1), [d, h] = k[0] === 'P' ? prev[i] : now[i]; ((D[d] ??= {})[k] ??= []).push([h, x]); });
+        for (const d in D) { const q = O[d] = {}; for (const k in D[d]) { const a = D[d][k]; if (a.length < 23) continue; const v = a.map(z => z[1]), L = k[1]; if (k[0] === 'T') { q['Tmax' + L] = Math.max(...v); q['Tmin' + L] = Math.min(...v); q['Th14' + L] = a.find(z => z[0] === 14)?.[1]; } else if (k[0] === 'P') q['Prec' + L] = v.reduce((s, z) => s + z, 0); else if (k[0] === 'W') q.Vmed1 = mean(v) / 3.6; else q.Vmax1 = Math.max(...v) / 3.6; } }
+        return O; });
+      console.log(m, 'ok');
+    } catch (e) { console.log(m, 'non disponibile:', e.message); }
+    await new Promise(r => setTimeout(r, 22000)); // sotto il limite di richieste al minuto
+  }
+  return F;
+}
+function wmed(p) { p = p.filter(q => q[0] != null && isFinite(q[0]) && q[1] > 0).sort((a, b) => a[0] - b[0]); if (p.length < 2) return null; const t = p.reduce((s, q) => s + q[1], 0) / 2; let c = 0; for (let k = 0; k < p.length; k++) { c += p[k][1]; if (Math.abs(c - t) < 1e-9 && p[k + 1]) return (p[k][0] + p[k + 1][0]) / 2; if (c > t) return p[k][0]; } return p.at(-1)[0]; }
+
+export function grade(S, F) {
+  const ids = Object.keys(F), days = [...new Set(S.flatMap(s => Object.keys(s.d)))].sort(), half = days[Math.floor(days.length / 2)], TV = ['Tmax', 'Tmin', 'Th14'];
+  const each = (k, L, fn) => S.forEach((s, i) => days.forEach((d, j) => { const o = s.d[d]?.[k]; if (o == null) return; fn(o, m => F[m][i]?.[d]?.[k + L] ?? null, d, s, days[j - L] ? s.d[days[j - L]]?.[k] ?? null : null); }));
+  // peso = 1 / errore^6: chi sbaglia meno conta molto di più
+  const weights = keep => { const P = {}; for (const m of ids) for (const L of LD) { const e = []; for (const k of TV) each(k, L, (o, f, d) => { const x = f(m); if (x != null && keep(d)) e.push(Math.abs(x - o)); }); if (e.length > 200) (P[m] ??= {})[L] = mean(e) ** -6; } for (const L of LD) { const top = Math.max(...ids.map(m => P[m]?.[L] || 0)); for (const m of ids) if (P[m]?.[L]) P[m][L] = Math.max(.001, Math.round(P[m][L] / top * 1000) / 1000); } return P; };
+  const late = weights(d => d >= half), early = weights(d => d < half); // ogni metà è giudicata con pesi imparati sull'altra
+  const T = {}, P = {}, per = {};
+  for (const L of LD) {
+    const e = [], old = [], naive = [];
+    for (const k of TV) each(k, L, (o, f, d, s, y) => { const W = d < half ? late : early, a = wmed(ids.map(m => [f(m), W[m]?.[L] || 0])), b = wmed(ids.map(m => [f(m), FINE.has(m) ? 2 : 1])); if (a == null || b == null) return; e.push(a - o); old.push(Math.abs(b - o)); if (y != null) naive.push(Math.abs(y - o)); if (L === 1) (per[s.name] ??= { q: s.elev, e: [] }).e.push(a - o); });
+    T[L] = { err: r1(mean(e.map(Math.abs))), entro2: Math.round(100 * mean(e.map(x => Math.abs(x) <= 2 ? 1 : 0))), pesiVecchi: r2(mean(old)), pesiNuovi: r2(mean(e.map(Math.abs))), comeOggi: r1(mean(naive)), n: e.length };
+    let h = 0, miss = 0, no = 0, so = 0, sf = 0; each('Prec', L, (o, f) => { const a = wmed(ids.map(m => [f(m), FINE.has(m) ? 2 : 1])); if (a == null) return; if (o >= 1) a >= 1 ? h++ : miss++; else if (a >= 1) no++; if (o >= 5) { so += o; sf += a; } });
+    P[L] = { viste: Math.round(100 * h / (h + miss)), falsi: Math.round(100 * no / (h + no)), quantita: Math.round(100 * sf / so), n: h + miss };
+  }
+  const g = [[], []]; each('Vmax', 1, (o, f) => { const a = wmed(ids.map(m => [f(m), FINE.has(m) ? 2 : 1])); if (a != null && o >= 15) { g[0].push(o * 3.6); g[1].push(a * 3.6); } });
+  return { dal: days[0], al: days.at(-1), giorni: days.length, centraline: S.length, T, P, raffiche: { n: g[0].length, misurate: Math.round(mean(g[0]) || 0), previste: Math.round(mean(g[1]) || 0) }, posti: Object.entries(per).map(([n, o]) => ({ n, q: o.q, err: r1(mean(o.e.map(Math.abs))), verso: r1(mean(o.e)) })).sort((a, b) => a.q - b.q), pesi: weights(() => true) };
+}
+if (process.argv[1]?.endsWith('voto.mjs')) {
+  const S = stations(readFileSync(process.argv[2], 'utf8')); if (S.length < 20) throw Error('bollettino illeggibile: ' + S.length + ' centraline');
+  const F = await past(S); if (Object.keys(F).length < 6) throw Error('troppi modelli mancanti, tengo la pagella precedente');
+  const v = { aggiornato: new Date().toISOString().slice(0, 16) + 'Z', ...grade(S, F) }; writeFileSync(dir + 'voto.json', JSON.stringify(v, null, 1));
+  const c = dir + 'storico.csv'; if (!existsSync(c)) appendFileSync(c, 'giorno,errore_1g,errore_2g,errore_3g,errore_5g,viste_1g,falsi_1g,viste_3g,falsi_3g\n');
+  if (!readFileSync(c, 'utf8').includes('\n' + v.al + ',')) appendFileSync(c, [v.al, ...LD.map(L => v.T[L].pesiNuovi), v.P[1].viste, v.P[1].falsi, v.P[3].viste, v.P[3].falsi].join(',') + '\n');
+}

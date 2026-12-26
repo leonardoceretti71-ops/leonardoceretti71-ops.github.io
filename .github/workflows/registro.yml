@@ -1,0 +1,23 @@
+name: registro
+# Una volta al giorno: misure ufficiali contro previsioni passate, aggiorna la pagella dell'app
+on:
+  schedule: [{ cron: '40 10 * * *' }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ['registro/voto.mjs'] }
+permissions: { contents: write }
+concurrency: registro
+jobs:
+  pagella:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: |
+          curl -fsSL --retry 3 -m 90 -A "QuotaNeve-registro (leonardoceretti71-ops.github.io)" -o /tmp/b.pdf http://cf.regione.vda.it/allegati/bollettini/dettaglio/bollettino_giornalieri.pdf
+          pdftotext -layout /tmp/b.pdf /tmp/b.txt
+          node registro/voto.mjs /tmp/b.txt
+      - run: |
+          git config user.name "registro" && git config user.email "actions@users.noreply.github.com"
+          git add registro/voto.json registro/storico.csv
+          git diff --cached --quiet || { git commit -qm "Pagella aggiornata" && git pull -q --rebase && git push; }
