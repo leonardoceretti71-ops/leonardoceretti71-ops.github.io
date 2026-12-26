@@ -10,7 +10,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: scarica misure ufficiali e previsioni
         run: |
-          cd prova
+          mkdir -p prova && cd prova
           B=http://cf.regione.vda.it/allegati/bollettini/dettaglio
           for f in bollettino_giornalieri temperature_Zona_A temperature_Zona_B temperature_Zona_C temperature_Zona_D nivometri_Zona_A nivometri_Zona_B nivometri_Zona_C nivometri_Zona_D; do
             curl -sSL -m 60 -A "QuotaNeve-registro (leonardoceretti71-ops.github.io)" -o $f.pdf -w "$f %{http_code} %{size_download}\n" $B/$f.pdf >> esito.txt 2>&1 || true
