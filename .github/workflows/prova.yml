@@ -18,7 +18,7 @@ jobs:
             sleep 2
           done
           rm -f *.pdf
-          node esame.mjs
+          node congela.mjs
       - name: salva i file
         run: |
           git config user.name "registro" && git config user.email "actions@users.noreply.github.com"

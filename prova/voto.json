@@ -1,0 +1,323 @@
+{
+ "aggiornato": "2026-12-26T15:47Z",
+ "dal": "2026-10-16",
+ "al": "2026-12-25",
+ "giorni": 71,
+ "centraline": 33,
+ "T": {
+  "1": {
+   "err": 1.6,
+   "entro2": 71,
+   "pesiVecchi": 1.62,
+   "pesiNuovi": 1.62,
+   "comeOggi": 2.3,
+   "n": 6984
+  },
+  "2": {
+   "err": 1.8,
+   "entro2": 67,
+   "pesiVecchi": 1.79,
+   "pesiNuovi": 1.76,
+   "comeOggi": 3,
+   "n": 6984
+  },
+  "3": {
+   "err": 1.9,
+   "entro2": 64,
+   "pesiVecchi": 1.96,
+   "pesiNuovi": 1.87,
+   "comeOggi": 3.2,
+   "n": 6984
+  },
+  "5": {
+   "err": 2.6,
+   "entro2": 50,
+   "pesiVecchi": 2.55,
+   "pesiNuovi": 2.56,
+   "comeOggi": 3.6,
+   "n": 6984
+  }
+ },
+ "P": {
+  "1": {
+   "viste": 91,
+   "falsi": 21,
+   "quantita": 104,
+   "n": 623
+  },
+  "2": {
+   "viste": 90,
+   "falsi": 23,
+   "quantita": 98,
+   "n": 623
+  },
+  "3": {
+   "viste": 88,
+   "falsi": 23,
+   "quantita": 93,
+   "n": 623
+  },
+  "5": {
+   "viste": 80,
+   "falsi": 33,
+   "quantita": 70,
+   "n": 623
+  }
+ },
+ "raffiche": {
+  "n": 100,
+  "misurate": 67,
+  "previste": 50
+ },
+ "posti": [
+  {
+   "n": "Donnas - Clapey",
+   "q": 341,
+   "err": 2.6,
+   "verso": 2.2
+  },
+  {
+   "n": "Verrès - Capoluogo",
+   "q": 375,
+   "err": 1.7,
+   "verso": 1.2
+  },
+  {
+   "n": "Saint-Christophe - Aeroporto",
+   "q": 545,
+   "err": 2.5,
+   "verso": 1.6
+  },
+  {
+   "n": "Aosta - Mont-Fleury",
+   "q": 577,
+   "err": 2.1,
+   "verso": 1.7
+  },
+  {
+   "n": "Aosta - Piazza Plouves",
+   "q": 580,
+   "err": 1.7,
+   "verso": 1.1
+  },
+  {
+   "n": "Saint-Vincent - Terme",
+   "q": 626,
+   "err": 1.6,
+   "verso": 0.2
+  },
+  {
+   "n": "Quart - Ollignan",
+   "q": 650,
+   "err": 1.5,
+   "verso": 0.5
+  },
+  {
+   "n": "Jovençan - Pompiod",
+   "q": 670,
+   "err": 1.5,
+   "verso": 0.4
+  },
+  {
+   "n": "Arvier - Cooperativa Enfer",
+   "q": 738,
+   "err": 1.5,
+   "verso": 0.5
+  },
+  {
+   "n": "Villeneuve - S.R. Saint-Nicolas",
+   "q": 839,
+   "err": 1.2,
+   "verso": -0.3
+  },
+  {
+   "n": "Saint-Denis - Raffort",
+   "q": 840,
+   "err": 1.3,
+   "verso": -0.5
+  },
+  {
+   "n": "Morgex - Capoluogo",
+   "q": 938,
+   "err": 2,
+   "verso": 1.4
+  },
+  {
+   "n": "Valpelline - Chosoz",
+   "q": 1029,
+   "err": 1.5,
+   "verso": 0.4
+  },
+  {
+   "n": "Courmayeur - Dolonne",
+   "q": 1200,
+   "err": 1.5,
+   "verso": 0.4
+  },
+  {
+   "n": "Brusson - Tchampats",
+   "q": 1288,
+   "err": 1.9,
+   "verso": 1.6
+  },
+  {
+   "n": "Valtournenche - Maen",
+   "q": 1310,
+   "err": 1.9,
+   "verso": 1.1
+  },
+  {
+   "n": "Etroubles - Chevrière",
+   "q": 1339,
+   "err": 1.6,
+   "verso": 0.8
+  },
+  {
+   "n": "Gressoney-Saint-Jean - Bieltschocke",
+   "q": 1370,
+   "err": 2.2,
+   "verso": 1.1
+  },
+  {
+   "n": "Ayas - Champoluc",
+   "q": 1566,
+   "err": 1.7,
+   "verso": 0.6
+  },
+  {
+   "n": "La Thuile - Les Granges",
+   "q": 1637,
+   "err": 1.1,
+   "verso": 0
+  },
+  {
+   "n": "Champorcher - Petit-Mont-Blanc",
+   "q": 1640,
+   "err": 1.3,
+   "verso": -1
+  },
+  {
+   "n": "Nus - Saint-Barthélemy - Osservatorio",
+   "q": 1675,
+   "err": 1.1,
+   "verso": -0.4
+  },
+  {
+   "n": "Cogne - Gimillan",
+   "q": 1785,
+   "err": 1.9,
+   "verso": -0.3
+  },
+  {
+   "n": "Rhêmes-Notre-Dame - Chaudanne",
+   "q": 1794,
+   "err": 1.9,
+   "verso": 0.8
+  },
+  {
+   "n": "Gressoney-la-Trinité - D’Ejola",
+   "q": 1837,
+   "err": 1.7,
+   "verso": -0.5
+  },
+  {
+   "n": "Valgrisenche - Menthieu",
+   "q": 1859,
+   "err": 1.4,
+   "verso": -0.4
+  },
+  {
+   "n": "Valsavarenche - Pont",
+   "q": 1951,
+   "err": 1.9,
+   "verso": 0.3
+  },
+  {
+   "n": "Bionaz - Place Moulin",
+   "q": 1979,
+   "err": 1.3,
+   "verso": -0.5
+  },
+  {
+   "n": "Valtournenche - Breuil Cervinia",
+   "q": 1998,
+   "err": 1.7,
+   "verso": 0.2
+  },
+  {
+   "n": "Chamois - Lac de Lou",
+   "q": 2020,
+   "err": 1.2,
+   "verso": -0.3
+  },
+  {
+   "n": "Pré-Saint-Didier - Plan Praz",
+   "q": 2044,
+   "err": 1.3,
+   "verso": -0.2
+  },
+  {
+   "n": "Gressan - Pila-Leissé",
+   "q": 2280,
+   "err": 1.1,
+   "verso": -0.4
+  },
+  {
+   "n": "Valtournenche - Lago Goillet",
+   "q": 2541,
+   "err": 1.3,
+   "verso": -1
+  }
+ ],
+ "pesi": {
+  "italia_meteo_arpae_icon_2i": {
+   "1": 0.806,
+   "2": 1
+  },
+  "meteoswiss_icon_seamless": {
+   "1": 0.767,
+   "2": 0.866,
+   "3": 1
+  },
+  "icon_d2": {
+   "1": 1
+  },
+  "meteofrance_arome_france": {
+   "1": 0.622
+  },
+  "icon_eu": {
+   "1": 0.39,
+   "2": 0.5,
+   "3": 0.737
+  },
+  "meteofrance_arpege_europe": {
+   "1": 0.103,
+   "2": 0.133,
+   "3": 0.192
+  },
+  "ecmwf_ifs025": {
+   "1": 0.071,
+   "2": 0.084,
+   "3": 0.107,
+   "5": 0.318
+  },
+  "ukmo_global_deterministic_10km": {
+   "1": 0.083,
+   "2": 0.093,
+   "3": 0.117,
+   "5": 0.307
+  },
+  "gfs_global": {
+   "1": 0.135,
+   "2": 0.187,
+   "3": 0.237,
+   "5": 1
+  },
+  "gem_global": {
+   "1": 0.115,
+   "2": 0.149,
+   "3": 0.177,
+   "5": 0.744
+  }
+ }
+}
