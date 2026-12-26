@@ -571,7 +571,7 @@ let hold = 0; setInterval(() => { if (!playing || !frames.length || document.hid
 
 // ---------- DOVE C'È NEVE ----------
 // registro/neve.json: nivometri ufficiali, ogni 4 ore. registro/arrivo.json: la nostra previsione per tutti i posti, due volte al giorno
-let NEVE = null, ARR = null, FALSI = {}, vista = null, gio = null, tutti = false, righe = [];
+let NEVE = null, ARR = null, FALSI = {}, vista = null, scelta = false, gio = null, tutti = false, righe = [];
 const roma = o => { const f = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', ...o }); return t => f.format(new Date(t)); }, isoR = t => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date(t)), fra = d => Math.round((Date.parse(d) - Date.parse(isoR(Date.now()))) / 864e5);
 const nomeG = (d, corto) => { const L = fra(d); return L === 0 ? 'oggi' : L === 1 ? 'domani' : L === -1 ? 'ieri' : roma({ weekday: corto ? 'short' : 'long', day: 'numeric' })(d + 'T12:00Z'); };
 const tipo = g => g.pio >= 1 && g.pio > g.cm ? 'mista a pioggia' : g.T === null || g.cm < 1 ? '' : g.raf >= 50 ? 'ventata' : g.T > -1.5 ? 'umida e pesante' : g.T <= -5 ? 'leggera, da polvere' : 'fresca';
@@ -579,7 +579,7 @@ const attesa = L => { const f = FALSI[L > 3 ? 5 : Math.max(1, L)]?.falsi, s = nu
 function dove() {
   const arr = ARR && Date.now() - Date.parse(ARR.calcolata) < 36 * 36e5 ? ARR : null, nev = NEVE && Date.now() - Date.parse(NEVE.aggiornato) < 24 * 36e5 ? NEVE : null; $('dove').hidden = !(arr || nev) || !!PRE; if ($('dove').hidden) return;
   const G = arr ? [...new Set(arr.posti.flatMap(p => Object.keys(p.g)))].filter(d => fra(d) > 0).sort() : [], top = Object.fromEntries(G.map(d => [d, Math.max(...arr.posti.map(p => p.g[d]?.cm ?? 0))]));
-  if (!vista || (vista === 'arrivo' ? !G.length : !nev)) vista = G.length ? 'arrivo' : 'terra'; if (!G.includes(gio)) gio = G.find(d => top[d] >= 3) || G[0];
+  if (!scelta || (vista === 'arrivo' ? !G.length : !nev)) vista = G.length ? 'arrivo' : 'terra'; if (!G.includes(gio)) gio = G.find(d => top[d] >= 3) || G[0];
   for (const b of $('dseg').children) { b.setAttribute('aria-pressed', b.dataset.v === vista); b.disabled = b.dataset.v === 'arrivo' ? !G.length : !nev; }
   $('dgg').innerHTML = vista === 'arrivo' ? G.map(d => `<button data-d="${d}" aria-pressed="${d === gio}">${cap(nomeG(d, 1))}<b class="n">${top[d] < .5 ? '0' : cmT(top[d])} cm</b></button>`).join('') : '';
   let h, t, s; const quando = nev ? `le ${nev.ultima[1]} di ${nomeG(nev.ultima[0])}` : '';
@@ -599,7 +599,7 @@ function dove() {
   $('dovl').innerHTML = vedi.map((r, j) => `<button class="riga" data-j="${j}"><span>${esc(r.p.n)}<small>${esc(r.note)}</small></span><span><b class="n">${r.big} cm</b><small>${r.sm}</small></span><i style="--w:${Math.round(100 * r.v / m)}%"></i></button>`).join('');
   $('dovp').hidden = righe.length <= 6; $('dovp').textContent = tutti ? 'Mostra solo i primi 6' : `Mostra tutti e ${righe.length}`;
 }
-$('dseg').onclick = e => { const b = e.target.closest('button'); if (b) { vista = b.dataset.v; tutti = false; dove(); } };
+$('dseg').onclick = e => { const b = e.target.closest('button'); if (b) { vista = b.dataset.v; scelta = true; tutti = false; dove(); } };
 $('dgg').onclick = e => { const b = e.target.closest('button'); if (b) { const x = $('dgg').scrollLeft; gio = b.dataset.d; tutti = false; dove(); $('dgg').scrollLeft = x; } };
 $('dovp').onclick = () => { tutti = !tutti; dove(); }; $('dovl').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { p } = righe[+b.dataset.j]; go({ name: p.n, lat: p.lat, lon: p.lon, elev: p.elev ?? p.q, alt: p.q, tz: 'Europe/Rome' }); };
 // ---------- DOVE VADO? ----------
