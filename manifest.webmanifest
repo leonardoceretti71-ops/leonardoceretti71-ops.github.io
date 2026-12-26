@@ -1,0 +1,16 @@
+{
+ "name": "Quota Neve",
+ "short_name": "Quota Neve",
+ "lang": "it",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#1b57b0",
+ "theme_color": "#1b57b0",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

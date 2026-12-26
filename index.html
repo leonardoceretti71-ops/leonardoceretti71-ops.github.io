@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Quota Neve</title>
+<meta name="claude:search" content="App meteo per la montagna, in italiano. Dice quando nevica, quanti centimetri e a che quota, confrontando più modelli e seguendo le nuvole vere dal satellite. Si cerca qualsiasi località e l'altitudine; in alto c'è una montagna disegnata con la linea della neve, sotto le ore, i giorni e il filmato delle nuvole. Simile a una comune app del meteo o bollettino neve.">
+<meta name="referrer" content="origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Quota Neve"><meta name="theme-color" content="#1b57b0">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1626);--ink:light-dark(#0d1c30,#eef4fb);--dim:light-dark(#51637a,#a3b5ca);--line:light-dark(#d9e2ec,#22344c);--blue:light-dark(#1b57b0,#8bbcff);--soft:light-dark(#e6f0fb,#152943);--red:#e2332d;--redt:light-dark(#c4211c,#ff8079)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+h1,h2,h3,.n{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;text-wrap:balance}
+h2{font-size:27px;line-height:1.1;margin:0 0 14px;font-weight:700}p{margin:0 0 12px;max-width:66ch}
+.band{padding:34px max(18px,env(safe-area-inset-right),calc((100% - 860px)/2)) 34px max(18px,env(safe-area-inset-left),calc((100% - 860px)/2))}
+.band+.band{border-top:1px solid var(--line)}.dim{color:var(--dim)}small{font-size:14px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+svg.i{width:30px;height:30px;display:block;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#msg{background:#ffd94a;color:#1c1500;padding:10px 18px;font-weight:500;font-size:15px;line-height:1.35}#msg:empty{display:none}
+#hero{position:relative;height:min(720px,max(600px,88svh));color:#fff;overflow:hidden;background:#1b57b0;isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.top{display:flex;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 18px 0;max-width:900px;margin:auto}
+.top button{background:#0a1f4240;border:1px solid #ffffff66;border-radius:24px;min-height:44px;padding:0 16px;color:#fff;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.top button span{overflow:hidden;text-overflow:ellipsis}
+.say{padding:18px 18px 0;max-width:900px;margin:auto;text-shadow:0 1px 10px #0a1f4266}
+.say h1{font-size:clamp(34px,9.6vw,52px);line-height:1.03;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.top #place{flex:1;background:#fff;color:#33475f;border-color:#fff;font-weight:500;font-size:17px;min-height:48px}#place svg{flex:none;color:#1b57b0}.top #reload{width:48px;min-height:48px;padding:0;justify-content:center;flex:none}#reload.go svg{animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.say p{font-size:18px;line-height:1.35;margin:0;max-width:34ch;font-weight:500}
+.say #pname{font-size:20px;font-weight:600;margin-bottom:4px;max-width:none}
+.now{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:16px;font-weight:500}.now .n{font-size:34px;font-weight:600;line-height:1}
+.tag{position:absolute;font-size:14px;font-weight:600;line-height:1.2;padding:4px 9px;border-radius:6px;white-space:nowrap;transform:translateY(-50%)}
+#tL{left:12px;background:var(--red);color:#fff}#tZ{right:12px;background:#fff;color:#0d1c30}#tM{background:#0d1c30;color:#fff;transform:translate(14px,-50%)}
+#alt{background:#0d1c30;color:#fff;padding:14px 18px 16px}#alt>div{max-width:864px;margin:auto}
+#alt label{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}#alt output{font-size:24px;font-weight:700}
+#q{width:100%;height:44px;margin:0;accent-color:var(--red);appearance:none;-webkit-appearance:none;background:none}
+#q::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#4f7f63,#8b97a8 45%,#fff 80%)}#q::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#4f7f63,#8b97a8 45%,#fff 80%)}
+#q::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--red);border:3px solid #fff;margin-top:-11px}#q::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--red);border:3px solid #fff}
+</style>
+<div id="msg" role="status"></div>
+<header id="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="top"><button id="place" aria-haspopup="dialog" aria-label="Cerca un posto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Cerca un posto nel mondo</span></button><button id="reload" aria-label="Aggiorna i dati"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.200M20 4.500V11h-6.500"/></svg></button></div>
+  <div class="say"><p id="pname">Sestriere</p><h1 id="head">Leggo i modelli…</h1><p id="sub">Venti, temperature e nuvole in arrivo dai centri meteo.</p><div class="now" id="now"></div></div>
+  <div class="tag" id="tZ" hidden></div><div class="tag" id="tL" hidden></div><div class="tag" id="tM" hidden></div>
+</header>
+<div id="alt"><div><label for="q"><span>A che quota vai?</span><output id="qo" class="n" for="q">2.035 m</output></label><input id="q" type="range" min="200" max="3800" step="25" value="2035"></div></div>
+
+<style>
+#hours{display:flex;overflow-x:auto;gap:0;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 8px;-webkit-overflow-scrolling:touch}
+#hours button{flex:0 0 66px;scroll-snap-align:start;background:none;border:0;border-radius:12px;padding:10px 2px;display:grid;justify-items:center;gap:5px;font-size:15px;line-height:1.2}
+#hours button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--blue)}
+#hours b{font-size:20px;font-weight:600}#hours .d{font-weight:600;min-height:18px;font-size:14px}#hours .s{color:var(--blue);font-weight:600;min-height:18px;font-size:14px}#hours .r{color:var(--dim)}
+#eps{display:grid;gap:22px}.ep h3{font-size:22px;line-height:1.15;margin:0 0 4px}.ep .cm{font-size:40px;line-height:1;font-weight:700;color:var(--blue);white-space:nowrap}.ep .cm small{font-size:18px}
+.ep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}.ep p{margin:0;grid-column:1/-1}.ep .rng{text-align:right;font-size:14px}
+</style>
+<section class="band"><h2>Quando nevica</h2><div id="eps"><p class="dim">In attesa dei dati.</p></div></section>
+<section class="band"><h2>Ora per ora</h2><div id="hours"></div><small class="dim">Tocca un'ora: la montagna in alto e la colonna d'aria più sotto si spostano su quell'ora.</small></section>
+
+<style>
+#sky{background:#0f2747;color:#fff;border:0}#sky .dim{color:#b4c8e2}#sky h2{margin-bottom:6px}
+.sat{display:grid;gap:18px;margin-top:16px}@media(min-width:760px){.sat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+.pic{position:relative;aspect-ratio:1;background:#0a1c36;border-radius:14px;overflow:hidden}#cv{width:100%;height:100%;display:block}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:8px}.ctl button{width:48px;height:44px;border-radius:10px;border:1px solid #ffffff55;background:none;font-size:15px;display:grid;place-items:center}.ctl input{flex:1;height:44px;accent-color:var(--red)}
+.big{display:flex;align-items:center;gap:14px;margin-bottom:12px}.big .n{font-size:44px;font-weight:700;line-height:1}.big svg{width:64px;height:64px;flex:none}
+#skyt p{margin-bottom:10px}
+</style>
+<section class="band" id="sky"><h2>Dove vanno le nuvole</h2><p class="dim">Foto del satellite europeo Meteosat, una ogni 10 minuti, e radar della pioggia.</p>
+<div class="sat"><div><div class="pic"><canvas id="cv" width="640" height="640" role="img" aria-label="Filmato satellitare delle nuvole attorno alla località"></canvas></div>
+<div class="ctl"><button id="play" aria-label="Ferma o avvia il filmato"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path id="pp" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><input id="fr" type="range" min="0" max="0" value="0" aria-label="Momento del filmato"><span id="ft" class="n" style="min-width:3.2em;text-align:right;font-weight:600">--:--</span></div></div>
+<div id="skyt" aria-live="polite"><p>Scarico le foto…</p></div></div></section>
+
+<style>
+.day{width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:3.6em 30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left}
+.day b{font-weight:600}.bar{position:relative;height:10px;border-radius:5px;background:var(--soft)}.bar i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--blue);opacity:.45}.bar u{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--red)}
+.day .t{white-space:nowrap}.day .c{grid-column:3/-1;font-size:14px;color:var(--dim)}
+.mods{padding:4px 0 16px;display:grid;gap:7px}.mods div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px}.mods s{display:block;height:12px;border-radius:3px;background:var(--blue);text-decoration:none}.mods em{font-style:normal;text-align:right;white-space:nowrap}
+</style>
+<section class="band"><h2>I prossimi giorni</h2><p class="dim">Barra: dal modello che vede meno neve a quello che ne vede di più. Segno rosso: valore centrale. Tocca un giorno per vedere i singoli modelli.</p><div id="days"></div></section>
+
+<style>
+.col{width:100%;border-collapse:collapse;font-size:15px}.col th{font-weight:500;color:var(--dim);font-size:14px;text-align:right;padding:4px 0 8px}.col td{border-top:1px solid var(--line);padding:9px 0;text-align:right;white-space:nowrap}.col :is(th,td):first-child{text-align:left}.col .sn td:first-child::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-left:7px}.col svg{width:15px;height:15px;vertical-align:-2px;margin-left:5px}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:600;font-size:18px;cursor:pointer}details ul{padding-left:20px;margin:0 0 14px}details li{margin-bottom:8px;max-width:64ch}a{color:var(--blue)}
+</style>
+<section class="band"><h2 id="colh">La colonna d'aria</h2><p>Un fiocco attraversa tutti questi strati. Il punto blu segna dove arriverebbe come neve: conta il <b>bulbo umido</b>, cioè la temperatura dell'aria raffreddata dal fiocco che evapora.</p>
+<table class="col"><thead><tr><th>Quota</th><th>Aria</th><th>Bulbo um.</th><th>Umid.</th><th>Vento km/h</th></tr></thead><tbody id="col"></tbody></table><p id="nocol" hidden>La fonte di riserva dà solo i valori al suolo, non gli strati in quota. La quota neve qui è stimata con un gradiente medio: è meno precisa del solito.</p></section>
+
+<section class="band"><h2>Quanto fidarsi</h2>
+<details><summary>Come nasce la previsione</summary><ul>
+<li>L'app scarica i calcoli grezzi di più centri meteo indipendenti: temperatura, umidità, vento e nuvole a otto altezze, dalla pianura a 5.500 m.</li>
+<li>Per ogni ora calcola da sola il bulbo umido a ogni altezza e trova la quota neve: dove vale +1 °C metà di ciò che cade è neve, a 0 °C circa il 90%.</li>
+<li>Trasforma l'acqua in centimetri secondo il freddo: circa 0,8 cm per mm a 0 °C, 1,4 a −10 °C.</li>
+<li>Ripete il conto per ogni modello. "7 su 9" è un conteggio vero, non una percentuale stimata. I modelli con maglia da 1 a 3 km pesano il doppio nel valore centrale.</li>
+<li>L'affidabilità combina quanti modelli vedono la neve e quanto manca: oltre i 4 giorni non è mai alta. Questa scala è una scelta dell'app, non uno standard.</li></ul></details>
+<details><summary>Come segue le nuvole</summary><ul>
+<li>Confronta le foto del satellite, toglie il terreno fermo e cerca lo spostamento che fa combaciare meglio il disegno delle nuvole. Se il disegno non combacia, lo dice.</li>
+<li>Poi cerca a che altezza il vento dei modelli va allo stesso modo: così si capisce se sono velature alte o nubi da neve, e se i modelli stanno seguendo la realtà.</li>
+<li>L'infrarosso vede male nebbia e nubi basse. Il radar è in parte coperto dalle montagne nelle valli strette.</li></ul></details>
+<details><summary>I limiti</summary><ul>
+<li>Nessuna app indovina sempre. Entro 2 giorni la previsione è solida; i centimetri possono comunque sbagliare di molto da una valle all'altra. Oltre i 5 giorni è una tendenza.</li>
+<li>Se il servizio principale non risponde, l'app passa alla fonte di riserva (MET Norvegia): è vera ma è una sola, quindi manca il confronto e l'affidabilità è sempre bassa.</li>
+<li>Il satellite copre Europa, Africa e Medio Oriente. I modelli più dettagliati coprono le Alpi e l'Europa; altrove restano quelli mondiali.</li>
+<li>Alcuni modelli sono parenti (la famiglia ICON): se sbagliano, possono sbagliare insieme.</li>
+<li>Non è un bollettino valanghe. Prima di uscire in fuoripista o scialpinismo guarda <a href="https://bollettini.aineva.it">bollettini.aineva.it</a>.</li></ul></details>
+<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer.</small></p></section>
+
+<style>
+dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;margin:0 auto auto;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:0 0 18px 18px}dialog::backdrop{background:#081428b3}
+dialog>div{padding:max(16px,env(safe-area-inset-top)) 18px 20px}.srch{display:flex;gap:10px}.srch input{flex:1;font-size:17px;height:48px;border-radius:12px;border:1.5px solid var(--dim);background:var(--bg);padding:0 14px}.srch button{background:none;border:0;min-width:60px;font-weight:600;color:var(--blue)}
+#res button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:50px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font-size:17px}#res span{color:var(--dim);font-size:15px;white-space:nowrap}#res .osm{color:var(--blue);font-weight:600}#res p{margin:14px 0 4px;color:var(--dim)}
+</style>
+<dialog id="dlg" aria-label="Scegli la località"><div><form class="srch" id="sf"><input id="s" type="search" placeholder="Paese, montagna, rifugio" autocomplete="off" enterkeyhint="search" aria-label="Cerca un posto nel mondo"><button type="button" id="close">Chiudi</button></form><div id="res"></div></div></dialog>
+<script>
+// ---------- FISICA: da temperatura, umidità, vento e nuvole in quota a "neve o pioggia" ----------
+const LEV = [1000, 925, 900, 850, 800, 700, 600, 500]; // piani di pressione letti, in hPa
+const es = T => 6.112 * Math.exp(17.62 * T / (243.12 + T)); // pressione di vapore saturo (Magnus), hPa
+// Temperatura di bulbo umido: quella a cui l'aria si raffredda mentre il fiocco evapora e si scioglie
+function wetBulb(T, rh, p) {
+  const e = es(T) * Math.max(1, Math.min(100, rh)) / 100; let a = T - 40, b = T;
+  for (let k = 0; k < 22; k++) { const m = (a + b) / 2; es(m) - 0.000662 * p * (T - m) > e ? b = m : a = m; }
+  return (a + b) / 2;
+}
+// Quota di neve sulla precipitazione: 50% a bulbo umido +1 °C, circa 90% a 0 °C, circa 10% a +2 °C
+const snowFrac = tw => 1 / (1 + Math.exp(2.2 * (tw - 1)));
+// cm di neve fresca per ogni mm d'acqua: più fa freddo più è leggera (densità di Hedstrom e Pomeroy, 1998)
+const cmPerMm = T => 100 / (67.92 + 51.25 * Math.exp(Math.min(T, 1.5) / 2.59));
+// Valore di una grandezza a una quota qualsiasi, tra un piano e l'altro
+function atZ(prof, key, z) {
+  if (!prof.length) return null;
+  const lapse = key === 'T' ? .0065 : key === 'Tw' ? .0055 : 0;
+  if (z <= prof[0].z) return prof[0][key] + (prof[0].z - z) * lapse;
+  for (let k = 1; k < prof.length; k++) if (z <= prof[k].z) {
+    const a = prof[k - 1], b = prof[k], f = (z - a.z) / (b.z - a.z); return a[key] + (b[key] - a[key]) * f;
+  }
+  const top = prof[prof.length - 1]; return top[key] - (z - top.z) * lapse;
+}
+// Quota più alta in cui la grandezza supera la soglia scendendo dall'alto (zero termico, quota neve)
+function crossing(prof, key, thr) {
+  if (!prof.length) return null;
+  for (let k = prof.length - 1; k > 0; k--) {
+    const up = prof[k], lo = prof[k - 1];
+    if (up[key] > thr) return up.z;
+    if (lo[key] > thr) return lo.z + (up.z - lo.z) * (lo[key] - thr) / (lo[key] - up[key]);
+  }
+  return prof[0][key] > thr ? prof[0].z : Math.max(0, prof[0].z - (thr - prof[0][key]) / (key === 'T' ? .0065 : .0055));
+}
+const num = v => typeof v === 'number' && isFinite(v);
+function wMedian(pairs) { // [valore, peso]
+  const p = pairs.filter(q => num(q[0])).sort((a, b) => a[0] - b[0]); if (!p.length) return null;
+  const tot = p.reduce((s, q) => s + q[1], 0); let c = 0;
+  for (let k = 0; k < p.length; k++) { c += p[k][1]; if (Math.abs(c - tot / 2) < 1e-9 && p[k + 1]) return (p[k][0] + p[k + 1][0]) / 2; if (c > tot / 2) return p[k][0]; }
+  return p[p.length - 1][0];
+}
+const wMean = pairs => { const p = pairs.filter(q => num(q[0])); const t = p.reduce((s, q) => s + q[1], 0); return t ? p.reduce((s, q) => s + q[0] * q[1], 0) / t : null; };
+
+// Legge la risposta di un modello e ne ricava il profilo dell'aria ora per ora
+function readModel(meta, js) {
+  const h = js.hourly, n = h.time.length, prof = [];
+  for (let i = 0; i < n; i++) {
+    const p = [];
+    if (meta.prof) for (const L of LEV) {
+      const g = k => h[k + '_' + L + 'hPa']?.[i], z = g('geopotential_height'), T = g('temperature'), rh = g('relative_humidity');
+      if (num(z) && num(T) && num(rh)) p.push({ L, z, T, rh, Tw: wetBulb(T, rh, L), ws: g('wind_speed'), wd: g('wind_direction'), cc: g('cloud_cover') });
+    }
+    prof.push(p.sort((a, b) => a.z - b.z));
+  }
+  return { ...meta, t0: h.time[0], n, h, prof, w: meta.km <= 3 ? 2 : 1 };
+}
+// Profilo medio fra i modelli
+function blendProfile(list) {
+  const out = [];
+  for (const L of LEV) {
+    const r = list.map(p => p.find(q => q.L === L)).filter(Boolean); if (!r.length) continue;
+    const m = k => wMedian(r.map(q => [q[k], 1])); let u = 0, v = 0, c = 0;
+    for (const q of r) if (num(q.ws) && num(q.wd)) { const a = q.wd * Math.PI / 180; u -= q.ws * Math.sin(a); v -= q.ws * Math.cos(a); c++; }
+    if (c) { u /= c; v /= c; }
+    out.push({ L, z: m('z'), T: m('T'), rh: m('rh'), Tw: m('Tw'), cc: wMean(r.map(q => [q.cc, 1])), u, v, ws: c ? Math.hypot(u, v) : null, wd: c ? (Math.atan2(-u, -v) * 180 / Math.PI + 360) % 360 : null });
+  }
+  return out.sort((a, b) => a.z - b.z);
+}
+// Il cuore: per ogni ora e ogni modello decide quanta neve cade alla quota scelta
+function compute(models, elev, alt, now, hours = 168) {
+  const H = [], k2 = Math.max(0, 1 - Math.abs(alt - elev) / 300), start = Math.floor(now / 3600) * 3600;
+  for (let j = 0; j < hours; j++) {
+    const t = start + j * 3600, live = models.map(m => ({ m, i: (t - m.t0) / 3600 })).filter(o => o.i >= 0 && o.i < o.m.n);
+    const P = blendProfile(live.map(o => o.m.prof[o.i]).filter(p => p.length)), R = [];
+    for (const { m, i } of live) {
+      const g = k => m.h[k]?.[i], mm = m.h.precipitation?.[i + 1] ?? null, T2 = g('temperature_2m'), rh2 = g('relative_humidity_2m');
+      if (!num(mm) || !num(T2)) continue; // la pioggia di un'ora è scritta alla fine di quell'ora
+      const own = m.prof[i].length > 3, p = own ? m.prof[i] : P; let T = T2, Tw = num(rh2) ? wetBulb(T2, rh2, 1013 * Math.exp(-elev / 8000)) : T2 - 1;
+      if (p.length > 3 && k2 < 1) { T = T * k2 + atZ(p, 'T', alt) * (1 - k2); Tw = Tw * k2 + atZ(p, 'Tw', alt) * (1 - k2); }
+      // senza dati in quota (sola fonte di riserva): gradiente medio, 6,5 °C ogni 1.000 m
+      let line = p.length ? crossing(p, 'Tw', 1) : null, zero = p.length ? crossing(p, 'T', 0) : g('freezing_level_height');
+      if (!p.length) { line = Math.max(0, elev + (Tw - 1) / .0055); zero ??= Math.max(0, elev + T / .0065); T += (elev - alt) * .0065; Tw += (elev - alt) * .0055; }
+      const f = snowFrac(Tw);
+      R.push({ id: m.id, w: m.w, mm, T, Tw, f, cm: mm * f * cmPerMm(T), rain: mm * (1 - f), line, zero,
+        low: g('cloud_cover_low'), mid: g('cloud_cover_mid'), high: g('cloud_cover_high'), wind: g('wind_speed_10m'), dir: g('wind_direction_10m'), gust: g('wind_gusts_10m'), day: g('is_day') });
+    }
+    if (!R.length) continue;
+    const med = k => wMedian(R.map(r => [r[k], r.w])), avg = k => wMean(R.map(r => [r[k], r.w]));
+    const o = { t, R, P, n: R.length, snowN: R.filter(r => r.cm >= .1).length, wetN: R.filter(r => r.mm >= .1).length };
+    for (const k of ['T', 'Tw', 'line', 'zero', 'low', 'mid', 'high', 'wind', 'gust']) o[k] = med(k);
+    for (const k of ['cm', 'rain', 'mm']) o[k] = avg(k);
+    o.day = (R.find(r => num(r.day))?.day ?? 1) === 1; o.icon = sky(o); H.push(o);
+  }
+  return H;
+}
+// Sole sopra l'orizzonte? (declinazione e angolo orario)
+function sunUp(lat, lon, t) { const d = new Date(t * 1000), n = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5, r = Math.PI / 180, dec = -23.44 * r * Math.cos(2 * Math.PI * (n + 10) / 365), h = (d.getUTCHours() + d.getUTCMinutes() / 60 + lon / 15 - 12) * 15 * r; return Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(h) > -.01; }
+// Fonte di riserva: MET Norvegia. Un valore all'ora per circa 2 giorni e mezzo, poi uno ogni 6 ore (le ore in mezzo sono interpolate)
+function readMet(js, lat, lon) {
+  const S = js.properties.timeseries.map(s => ({ t: Date.parse(s.time) / 1000, d: s.data.instant.details, p1: s.data.next_1_hours?.details?.precipitation_amount, p6: s.data.next_6_hours?.details?.precipitation_amount }));
+  const K = { temperature_2m: 'air_temperature', relative_humidity_2m: 'relative_humidity', cloud_cover_low: 'cloud_area_fraction_low', cloud_cover_mid: 'cloud_area_fraction_medium', cloud_cover_high: 'cloud_area_fraction_high', wind_speed_10m: 'wind_speed' }, h = { time: [], precipitation: [null], wind_direction_10m: [], is_day: [] };
+  for (const k in K) h[k] = [];
+  S.forEach((a, j) => { const b = S[j + 1], n = b ? Math.round((b.t - a.t) / 3600) : 1; if (n < 1 || n > 12) return;
+    for (let i = 0; i < n; i++) { const t = a.t + i * 3600, f = i / n; h.time.push(t); for (const k in K) { const x = a.d[K[k]], y = b ? b.d[K[k]] : x; h[k].push(num(x) ? (num(y) ? x + (y - x) * f : x) * (k === 'wind_speed_10m' ? 3.6 : 1) : null); } h.wind_direction_10m.push(a.d.wind_from_direction ?? null); h.is_day.push(sunUp(lat, lon, t) ? 1 : 0); h.precipitation.push(num(a.p1) && n === 1 ? a.p1 : num(a.p6) ? a.p6 / 6 : null); } });
+  return { elevation: js.geometry.coordinates[2], hourly: h };
+}
+function sky(o) {
+  if (o.mm >= .1 && o.wetN / o.n >= .4) { const f = o.mm - o.rain, q = f / o.mm; return q > .7 ? 'neve' : q < .3 ? 'pioggia' : 'mista'; }
+  const c = Math.max(o.low ?? 0, o.mid ?? 0, (o.high ?? 0) * .5); return c < 20 ? 'sereno' : c < 55 ? 'poco' : c < 88 ? 'nuvoloso' : 'coperto';
+}
+// Somma i centimetri di ogni modello su un gruppo di ore
+function totals(hrs) {
+  const by = {}; for (const o of hrs) for (const r of o.R) { const b = by[r.id] ??= { id: r.id, w: r.w, cm: 0, rain: 0, k: 0 }; b.cm += r.cm; b.rain += r.rain; b.k++; }
+  const v = Object.values(by).filter(b => b.k >= hrs.length * .8), cm = v.map(b => b.cm);
+  return { v, n: v.length, yes: v.filter(b => b.cm >= 1).length, med: wMedian(v.map(b => [b.cm, b.w])) ?? 0, min: v.length ? Math.min(...cm) : 0, max: v.length ? Math.max(...cm) : 0, rain: wMedian(v.map(b => [b.rain, b.w])) ?? 0 };
+}
+// Nevicate: ore in cui almeno metà dei modelli vede neve, unendo le pause fino a 3 ore
+function episodes(H) {
+  const E = []; let c = null;
+  H.forEach((o, j) => { if (o.snowN / o.n >= .5) { if (c && j - c.b <= 4) c.b = j; else E.push(c = { a: j, b: j }); } });
+  return E.map(e => {
+    const s = totals(H.slice(e.a, e.b + 1)), starts = [];
+    for (const b of s.v) for (let j = Math.max(0, e.a - 6); j <= e.b; j++) if (H[j].R.find(r => r.id === b.id && r.cm >= .1)) { starts.push(H[j].t); break; }
+    const lead = (H[e.a].t - H[0].t) / 3600, yes = s.v.filter(b => b.cm >= .5).length, q = s.n ? yes / s.n * (lead <= 48 ? 1 : lead <= 96 ? .75 : .5) : 0;
+    return { ...e, ...s, yes, from: H[e.a].t, to: H[e.b].t + 3600, first: Math.min(...starts), last: Math.max(...starts), lead, conf: s.n < 3 ? 'bassa' : q >= .75 ? 'alta' : q >= .45 ? 'media' : 'bassa', line: wMedian(H.slice(e.a, e.b + 1).map(o => [o.line, 1])) };
+  }).filter(e => e.med >= .5);
+}
+
+// Inseguimento delle nuvole: confronta le foto satellitari e misura di quanto si è spostato il disegno.
+// frames: [{t:secondi, g:Float32Array(n*n)}] in ordine di tempo; km = lato reale dell'immagine in km.
+function trackClouds(frames, n, km) {
+  if (frames.length < 3) return null;
+  const N = n * n, F = frames.length, mean = new Float32Array(N);
+  for (const f of frames) for (let i = 0; i < N; i++) mean[i] += f.g[i] / F;
+  // via il terreno fermo (montagne innevate comprese): resta solo ciò che cambia
+  const d = frames.map(f => { const o = new Float32Array(N); for (let i = 0; i < N; i++) o[i] = f.g[i] - mean[i]; return o; });
+  let act = 0; for (const o of d) for (let i = 0; i < N; i++) act += o[i] * o[i];
+  act = Math.sqrt(act / (N * F));
+  const px = km / n, c = (n - 1) / 2, sig = n * 0.33, sum = new Map();
+  // il peso è maggiore vicino alla località
+  const w = new Float32Array(N);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) w[y * n + x] = Math.exp(-((x - c) ** 2 + (y - c) ** 2) / (2 * sig * sig));
+  // velocità provate: da -140 a +140 km/h, passo 5
+  const S = 28, step = 5, W = 2 * S + 1, score = new Float32Array(W * W), cnt = new Float32Array(W * W);
+  for (let a = 0; a < F; a++) for (let b = a + 1; b < F; b++) {
+    const h = (frames[b].t - frames[a].t) / 3600; if (h < 0.3 || h > 0.75) continue;
+    const A = d[a], B = d[b];
+    for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+      const vx = (i - S) * step, vy = (j - S) * step; if (vx * vx + vy * vy > 19600) continue;
+      const sx = Math.round(vx * h / px), sy = Math.round(vy * h / px);
+      let ab = 0, aa = 0, bb = 0;
+      for (let y = Math.max(0, -sy); y < Math.min(n, n - sy); y += 2) for (let x = Math.max(0, -sx); x < Math.min(n, n - sx); x += 2) {
+        const p = y * n + x, q = (y + sy) * n + x + sx, k = w[p], u = A[p], v = B[q];
+        ab += k * u * v; aa += k * u * u; bb += k * v * v;
+      }
+      if (aa > 0 && bb > 0) { score[j * W + i] += ab / Math.sqrt(aa * bb); cnt[j * W + i]++; }
+    }
+  }
+  let best = -9, bi = 0, bj = 0;
+  for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (!cnt[k]) { score[k] = -1; continue; } score[k] /= cnt[k]; if (score[k] > best) { best = score[k]; bi = i; bj = j; } }
+  const sub = (l, m, r) => { const q = l - 2 * m + r; return q < 0 ? Math.max(-.5, Math.min(.5, (l - r) / (2 * q))) : 0; };
+  const at = (i, j) => i < 0 || j < 0 || i >= W || j >= W ? best : score[j * W + i];
+  const vx = (bi - S + sub(at(bi - 1, bj), best, at(bi + 1, bj))) * step, vy = (bj - S + sub(at(bi, bj - 1), best, at(bi, bj + 1))) * step;
+  const speed = Math.hypot(vx, vy);
+  return { speed, to: (Math.atan2(vx, -vy) * 180 / Math.PI + 360) % 360, vx, vy, quality: best, activity: act };
+}
+
+{
+// ---------- DATI ----------
+const MODELS = [
+  { id: 'italia_meteo_arpae_icon_2i', name: 'ICON-2I Italia', km: 2, hours: 72, prof: 1 },
+  { id: 'meteoswiss_icon_seamless', name: 'ICON-CH Svizzera', km: 1, hours: 120, prof: 0 },
+  { id: 'icon_d2', name: 'ICON-D2 Germania', km: 2, hours: 48, prof: 1 },
+  { id: 'meteofrance_arome_france', name: 'AROME Francia', km: 2.5, hours: 48, prof: 1 },
+  { id: 'icon_eu', name: 'ICON-EU Germania', km: 7, hours: 120, prof: 1 },
+  { id: 'meteofrance_arpege_europe', name: 'ARPEGE Francia', km: 11, hours: 96, prof: 1 },
+  { id: 'ecmwf_ifs025', name: 'ECMWF Europa', km: 25, hours: 192, prof: 1 },
+  { id: 'ukmo_global_deterministic_10km', name: 'UKMO Regno Unito', km: 10, hours: 168, prof: 1 },
+  { id: 'gfs_global', name: 'GFS Stati Uniti', km: 13, hours: 192, prof: 1 },
+  { id: 'gem_global', name: 'GEM Canada', km: 15, hours: 192, prof: 1 }];
+const PLACES = [['Sestriere', 44.958, 6.879, 2035], ['Bardonecchia', 45.078, 6.703, 1312], ["Sauze d'Oulx", 45.027, 6.859, 1509], ['Claviere', 44.939, 6.749, 1760], ['Prali', 44.889, 7.049, 1455], ['Balme', 45.302, 7.217, 1432], ['Ceresole Reale', 45.433, 7.232, 1620], ['Limone Piemonte', 44.201, 7.577, 1009], ['Prato Nevoso', 44.252, 7.782, 1480], ['Alagna Valsesia', 45.853, 7.937, 1191], ['Gressoney-La-Trinité', 45.829, 7.824, 1624], ['Breuil-Cervinia', 45.934, 7.631, 2050], ['Cogne', 45.608, 7.355, 1534], ['Courmayeur', 45.797, 6.969, 1224], ['La Thuile', 45.716, 6.951, 1441], ['Livigno', 46.538, 10.135, 1816], ["Cortina d'Ampezzo", 46.54, 12.136, 1224]].map(([name, lat, lon, elev]) => ({ name, lat, lon, elev }));
+// Open-Meteo sta rinominando i modelli: se un nome non è accettato si prova il successivo
+const ALIAS = { icon_d2: ['dwd_icon_d2', 'icon_d2'], icon_eu: ['dwd_icon_eu', 'icon_eu'], meteofrance_arome_france: ['meteofrance_arome_france', 'meteofrance_arome_france0025'], ukmo_global_deterministic_10km: ['ukmo_seamless', 'ukmo_global_deterministic_10km'], gfs_global: ['ncep_gfs_seamless', 'gfs_seamless', 'gfs_global'], gem_global: ['cmc_gem_seamless', 'gem_seamless', 'gem_global'], ecmwf_ifs025: ['ecmwf_ifs025', 'ecmwf_ifs'] };
+const SURF = ['temperature_2m', 'relative_humidity_2m', 'precipitation', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'freezing_level_height', 'is_day'];
+const PV = ['temperature', 'relative_humidity', 'geopotential_height', 'wind_speed', 'wind_direction', 'cloud_cover'];
+const PRE = window.PREVIEW || null, $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const nowS = () => PRE ? PRE.now : Date.now() / 1000;
+const mem = { get(k) { try { return JSON.parse(localStorage.getItem('qn.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('qn.' + k, JSON.stringify(v)); } catch {} } };
+let place = (!PRE && mem.get('place')) || PLACES[0], alt = (!PRE && mem.get('alt')) || place.elev, tz = 'Europe/Rome', models = [], H = [], sel = 0, open = null, spare = false, job = 0, stamp = 0, track = null, S = null, frames = [], fi = 0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, echo = null;
+
+// ---------- FORMATI ----------
+const nf = (v, d = 0) => (v ?? 0).toLocaleString('it-IT', { maximumFractionDigits: d, minimumFractionDigits: d, useGrouping: 'always' });
+const F = o => { const f = new Intl.DateTimeFormat('it-IT', { timeZone: tz, ...o }); return t => f.format(new Date(t * 1000)); };
+const hh = t => F({ hour: '2-digit', hourCycle: 'h23' })(t).replace(/\D/g, ''), hm = t => F({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })(t), key = t => F({ year: 'numeric', month: '2-digit', day: '2-digit' })(t);
+const hr = t => +hh(t), alle = t => hr(t) === 0 ? 'alle 00:00' : hr(t) === 1 ? "all'una" : 'alle ' + hr(t), le = t => hr(t) === 0 ? 'le 00:00' : hr(t) === 1 ? "l'una" : 'le ' + hr(t);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const dayName = (t, long) => { const n = nowS(); if (key(t) === key(n)) return 'oggi'; if (key(t) === key(n + 86400)) return 'domani'; return F({ weekday: long ? 'long' : 'short', ...(long ? {} : { day: 'numeric' }) })(t); };
+const deg = v => nf(Math.abs(v) < .5 ? 0 : v) + '°', cmT = v => v < 1 ? '<1' : nf(v), mt = v => nf(Math.round(v / 50) * 50) + ' m';
+const range = (a, b) => cmT(a) === cmT(b) ? cmT(b) : (a < .5 ? '0' : cmT(a)) + '–' + cmT(b);
+const DIR = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'], dir = d => DIR[Math.round(d / 45) % 8], towards = d => (/^[eo]/.test(dir(d)) ? "verso " : 'verso ') + dir(d), fromD = d => { const x = dir(d); return (/^[eo]/.test(x) ? "dall'" : 'da ') + x; };
+const arrow = to => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${Math.round(to)}deg)" aria-hidden="true"><path d="M12 21V4M5.500 10.500 12 4l6.500 6.500"/></svg>`;
+const CL = '<path d="M7.500 21a5 5 0 0 1-.6-9.960A7 7 0 0 1 20.300 12 4.600 4.600 0 0 1 23 21z" ';
+const ICON = (k, day) => { const sun = day ? '<circle cx="15" cy="15" r="6" fill="#f5a800"/><path d="M15 3v3M15 24v3M3 15h3M24 15h3M6.500 6.500l2.100 2.100M21.400 21.400l2.100 2.100M6.500 23.500l2.100-2.100M21.400 8.600l2.100-2.100" stroke="#f5a800" stroke-width="2.200" stroke-linecap="round"/>' : '<path d="M20 18.500A9 9 0 0 1 11.500 6a9 9 0 1 0 12 11.500 9 9 0 0 1-3.500 1z" fill="#8fb1e0"/>', cl = c => CL + `fill="${c}"/>`;
+  const fl = (x, y) => `<path d="M${x} ${y - 2.6}v5.200M${x - 2.2} ${y - 1.3}l4.400 2.600M${x + 2.2} ${y - 1.3}l-4.400 2.600" stroke="#3f8fe8" stroke-width="1.500" stroke-linecap="round"/>`, dr = (x, y) => `<path d="M${x + 1} ${y - 2.5}l-2 5" stroke="#3f8fe8" stroke-width="2" stroke-linecap="round"/>`;
+  const b = { sereno: sun, poco: `<g transform="translate(6 -3) scale(.8)">${sun}</g>` + `<g transform="translate(-2 5)">${cl('#b9c6d6')}</g>`, nuvoloso: `<g transform="translate(9 -4) scale(.7)">${sun}</g>` + `<g transform="translate(0 4)">${cl('#a4b3c5')}</g>`, coperto: `<g transform="translate(5 -1) scale(.85)">${cl('#c3cedb')}</g><g transform="translate(-1 4)">${cl('#8c9db1')}</g>`, neve: `<g transform="translate(0 -3)">${cl('#a4b3c5')}</g>` + fl(9, 24) + fl(16, 26) + fl(22, 23), pioggia: `<g transform="translate(0 -3)">${cl('#8c9db1')}</g>` + dr(9, 24) + dr(15, 25) + dr(21, 24), mista: `<g transform="translate(0 -3)">${cl('#98a8bb')}</g>` + dr(9, 24) + fl(16, 25) + dr(22, 24) }[k];
+  return `<svg class="i" viewBox="0 0 30 30" fill="none" role="img" aria-label="${LAB[k]}">${b}</svg>`; };
+const LAB = { sereno: 'sereno', poco: 'poco nuvoloso', nuvoloso: 'nuvoloso', coperto: 'coperto', neve: 'neve', pioggia: 'pioggia', mista: 'pioggia mista a neve' };
+
+// ---------- SCARICO ----------
+async function getModel(M) {
+  const hourly = SURF.concat(M.prof ? LEV.flatMap(L => PV.map(v => `${v}_${L}hPa`)) : []).join(',');
+  const known = mem.get('ids') || {}, names = known[M.id] ? [known[M.id]] : ALIAS[M.id] || [M.id]; let last;
+  for (const id of names) {
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}${num(place.elev) ? '&elevation=' + Math.round(place.elev) : ''}&models=${id}&hourly=${hourly}&forecast_days=8&timeformat=unixtime&timezone=auto`;
+    const r = await fetch(u), j = await r.json(); if (r.ok && !j.error) { if (names.length > 1) mem.set('ids', { ...mem.get('ids'), [M.id]: id }); return j; }
+    last = Error(j.reason || 'errore ' + r.status); if (r.status === 429) break;
+  }
+  if (known[M.id]) { const k = mem.get('ids') || {}; delete k[M.id]; mem.set('ids', k); } throw last;
+}
+async function load(force) {
+  const me = ++job, ck = 'd.' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3); let raw = {}, err = [];
+  const label = () => $('pname').textContent = place.name + (num(place.elev) ? ', ' + nf(place.elev) + ' m' : ''); label(); $('reload').classList.add('go'); spare = false;
+  if (PRE) { raw = { met: readMet(PRE.met, place.lat, place.lon) }; stamp = PRE.now; }
+  else {
+    const c = mem.get('cache'); // una sola località in memoria, valida 20 minuti; più vecchia serve solo senza rete
+    if (c && c.k === ck && !force && Date.now() / 1000 - c.t < 1200) { raw = c.raw; stamp = c.t; }
+    else {
+      const rs = await Promise.allSettled(MODELS.map(getModel)); if (me !== job) return;
+      rs.forEach((r, i) => r.status === 'fulfilled' ? raw[MODELS[i].id] = r.value : err.push(r.reason?.message || 'rete assente')); stamp = Date.now() / 1000;
+      if (Object.keys(raw).length) mem.set('cache', { k: ck, t: stamp, raw });
+      else if (c && c.k === ck) { raw = c.raw; stamp = c.t; }
+    }
+  }
+  // servizio principale muto: fonte di riserva ufficiale, dichiarata a schermo
+  if (!PRE && !Object.keys(raw).length) try { const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${(+place.lat).toFixed(3)}&lon=${(+place.lon).toFixed(3)}${num(place.elev) ? '&altitude=' + Math.round(place.elev) : ''}`); if (me !== job) return; if (r.ok) { raw = { met: readMet(await r.json(), place.lat, place.lon) }; stamp = Date.now() / 1000; } } catch {}
+  $('reload').classList.remove('go');
+  const ids = Object.keys(raw);
+  if (!ids.length) { $('msg').textContent = /limit/i.test(err[0]) ? 'Il servizio gratuito dei dati ha raggiunto il limite per la tua rete. Passa dal Wi-Fi alla rete mobile (o viceversa) o riprova più tardi.' : 'Non riesco a scaricare i dati. Controlla la connessione e riprova.'; $('head').textContent = 'Nessun dato'; $('sub').textContent = 'Senza dati veri non mostro numeri.'; return; }
+  spare = !!raw.met; tz = raw[ids[0]].timezone || place.tz || (PRE ? 'Europe/Rome' : Intl.DateTimeFormat().resolvedOptions().timeZone);
+  if (!num(place.elev)) { place.elev = raw[ids[0]].elevation ?? 1000; alt = Math.max(0, Math.round(place.elev)); if (!PRE) { mem.set('place', place); mem.set('alt', alt); } label(); }
+  scaleTo(place.elev);
+  models = [...MODELS, { id: 'met', name: 'MET Norvegia', km: 9, prof: 0 }].filter(m => raw[m.id]?.hourly?.time).map(m => readModel(m, raw[m.id])).filter(m => m.h.precipitation?.some(num) && m.h.temperature_2m?.some(num));
+  const old = nowS() - stamp > 7200;
+  $('msg').textContent = PRE ? PRE.note : spare ? 'Servizio principale non disponibile: dati veri, ma di una sola fonte (MET Norvegia), senza confronto fra modelli.' : old ? `Sei senza rete: dati delle ${hm(stamp)} di ${dayName(stamp, 1)}.` : '';
+  sel = 0; $('q').value = alt; recompute(); if (track) skyText();
+}
+
+// ---------- SCHERMATA ----------
+function recompute() {
+  if (!models.length) return;
+  H = compute(models, place.elev, alt, nowS()); if (!H.length) return; if (sel >= H.length) sel = 0;
+  $('qo').textContent = nf(alt) + ' m'; const E = episodes(H); headline(E); listEpisodes(E); hours(); days(); showHour();
+}
+const when = t => dayName(t, 1) + ' ' + alle(t);
+const who = (y, n) => n === 1 ? 'una sola fonte' : `${y} ${y === 1 ? 'modello' : 'modelli'} su ${n}`, until = () => dayName(groups().at(-1).h[0].t, 1);
+function headline(E) {
+  const e = E[0]; let a, b;
+  if (e && e.a === 0) { a = `Nevica fino ${key(e.to) === key(nowS()) ? alle(e.to) : 'a ' + when(e.to)}`; }
+  else if (e) a = `Neve ${when(e.from)}`;
+  if (e) b = `${range(e.min, e.max)} cm a ${nf(alt)} m. Lo ${e.n === 1 ? 'dice una sola fonte' : e.yes === 1 ? `dice 1 modello su ${e.n}` : `dicono ${e.yes} modelli su ${e.n}`}, affidabilità ${e.conf}.`;
+  else {
+    const g = groups().map(d => ({ d, s: totals(d.h) })).filter(x => x.s.n && x.s.yes).sort((p, q) => q.s.yes / q.s.n - p.s.yes / p.s.n)[0], wet = H.find(o => o.wetN / o.n >= .5);
+    if (g) { a = 'Neve poco probabile'; b = `Solo ${g.s.yes} ${g.s.yes === 1 ? 'modello' : 'modelli'} su ${g.s.n} ne ${g.s.yes === 1 ? 'vede' : 'vedono'} a ${nf(alt)} m, ${dayName(g.d.h[0].t, 1)}.`; }
+    else { a = 'Niente neve in vista'; b = `Fino a ${until()} ${H[0].n === 1 ? 'la fonte disponibile non vede neve' : 'nessun modello vede neve'} a ${nf(alt)} m.`; }
+    if (wet && wet.line > alt) b += ` Quando piove, la neve resta sopra ${mt(wet.line)}.`;
+  }
+  $('head').textContent = a; $('sub').textContent = b;
+}
+function listEpisodes(E) {
+  $('eps').innerHTML = E.length ? E.map(e => {
+    const spread = e.max > Math.max(3, e.min * 2.5), st = e.last - e.first >= 7200 && e.a > 0;
+    return `<div class="ep"><div><h3>${cap(e.a ? when(e.from) : 'adesso')} → ${key(e.to) === key(e.from) ? alle(e.to) : when(e.to)}</h3><span class="dim">Affidabilità ${e.conf}: ${who(e.yes, e.n)}</span></div><div class="rng"><div class="cm n">${cmT(e.med)} <small>cm</small></div><span class="dim">${e.n === 1 ? "una sola fonte" : range(e.min, e.max) + " cm fra i modelli"}</span></div>
+    <p>${st ? `Inizio incerto: tra ${when(e.first)} e ${key(e.last) === key(e.first) ? le(e.last) : when(e.last)}. ` : ''}Quota neve attorno a ${num(e.line) ? e.line < 150 ? 'zero: può nevicare fino in pianura' : mt(e.line) : 'un valore non disponibile'}.${spread ? ' Sui centimetri i modelli non sono d\'accordo: tieniti largo.' : ''}</p></div>`;
+  }).join('') : `<p>${H[0].n === 1 ? `Nessuna nevicata a ${nf(alt)} m fino a ${until()}, secondo la fonte disponibile.` : `Nessuna nevicata a ${nf(alt)} m su cui sia d'accordo almeno metà dei modelli, fino a ${until()}.`}${H.some(o => o.wetN / o.n >= .5 && o.line > alt) ? ' Più in alto invece nevica: alza la quota qui sopra.' : ''}</p>`;
+}
+function hours() {
+  let d = ''; $('hours').innerHTML = H.slice(0, 72).map((o, j) => { const k = dayName(o.t), nd = k !== d; d = k; const sn = o.cm >= .1 && o.snowN / o.n >= .3, rn = o.rain >= .1 && o.wetN / o.n >= .3;
+    return `<button data-j="${j}" aria-pressed="${j === sel}"><span class="d">${nd ? cap(k) : ''}</span><span>${j ? hh(o.t) : 'Ora'}</span>${ICON(o.icon, o.day)}<b class="n">${deg(o.T)}</b><span class="s">${sn ? nf(o.cm, 1) + ' cm' : rn ? nf(o.rain, 1) + ' mm' : ''}</span></button>`; }).join('');
+}
+const groups = () => { const G = []; for (const o of H) { const k = key(o.t); if (G.at(-1)?.k !== k) G.push({ k, h: [] }); G.at(-1).h.push(o); } return G.slice(0, 7); };
+function days() {
+  const G = groups().map(g => ({ ...g, s: totals(g.h) })), top = Math.max(10, ...G.map(g => g.s.max)), x = v => (100 * v / top).toFixed(1);
+  $('days').innerHTML = G.map((g, j) => {
+    const T = g.h.map(o => o.T), s = g.s, mid = g.h.filter(o => o.day), pool = mid.length ? mid : g.h, cnt = {}; for (const o of pool) cnt[o.icon] = (cnt[o.icon] || 0) + (/neve|mista|pioggia/.test(o.icon) ? 2 : 1);
+    const ic = s.med >= 1 ? 'neve' : Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0];
+    return `<button class="day" data-d="${j}" aria-expanded="${open === j}"><b>${cap(dayName(g.h[0].t))}</b>${ICON(ic, true)}<span class="bar">${s.max >= .5 ? `<i style="left:${x(s.min)}%;right:${100 - x(s.max)}%"></i><u style="left:${x(s.med)}%"></u>` : ''}</span><span class="t n">${deg(Math.min(...T))} / <b>${deg(Math.max(...T))}</b></span><span class="c">${s.max >= .5 ? `${range(s.min, s.max)} cm${s.n === 1 ? '' : ', centrale ' + (s.med < .5 ? '0' : cmT(s.med))}. ${s.n === 1 ? 'Una sola fonte' : `Neve per ${who(s.yes, s.n)}`}` : `${s.n === 1 ? 'Niente neve' : `Niente neve per ${s.n} modelli`}${s.rain >= 1 ? `, pioggia ${nf(s.rain)} mm` : ''}`}</span></button>` +
+      (open === j ? `<div class="mods">${s.v.sort((a, b) => b.cm - a.cm).map(v => `<div><span>${models.find(m => m.id === v.id).name}</span><s style="width:${Math.max(.5, x(v.cm))}%"></s><em class="n">${v.cm < .1 ? '0' : nf(v.cm, 1)} cm</em></div>`).join('')}</div>` : '');
+  }).join('');
+}
+function showHour() {
+  const o = H[sel]; $('now').innerHTML = `<span class="n">${deg(o.T)}</span><span>${sel ? cap(dayName(o.t)) + ' ore ' + hh(o.t) : 'Adesso'}, ${LAB[o.icon]}<br>vento ${nf(o.wind)} km/h${num(o.gust) ? ', raffiche ' + nf(o.gust) : ''}</span>`;
+  $('colh').textContent = `La colonna d'aria, ${sel ? when(o.t) : 'adesso'}`;
+  $('col').parentNode.hidden = !o.P.length; $('nocol').hidden = !!o.P.length;
+  $('col').innerHTML = o.P.slice().reverse().filter(p => p.L < 1000).map(p => `<tr class="${p.Tw <= 1 ? 'sn' : ''}"><td>${nf(Math.round(p.z / 10) * 10)} m</td><td>${nf(p.T, 1)}°</td><td>${nf(p.Tw, 1)}°</td><td>${nf(p.rh)}%</td><td>${num(p.ws) ? nf(p.ws) + arrow(p.wd + 180) : '–'}</td></tr>`).join('');
+  drawMountain();
+}
+
+// ---------- LA MONTAGNA ----------
+const cv = $('scene'), cx = cv.getContext('2d'); let MZ = 4600, K = 1, W = 0, HH = 0, layer = null, puffs = [], flakes = [], vis = true;
+const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+const BACK = [[0, 1500], [.08, 2150], [.15, 1850], [.25, 2750], [.33, 2350], [.44, 2900], [.6, 2500], [.72, 3050], [.82, 2600], [.92, 2950], [1, 2300]], FRONT = [[0, 420], [.09, 900], [.17, 1250], [.25, 1850], [.31, 2050], [.38, 2750], [.44, 3050], [.52, 3800], [.57, 3520], [.63, 2900], [.69, 2780], [.75, 2350], [.83, 2050], [.91, 1350], [1, 1050]];
+function rough(P, seed, amp) { const R = rnd(seed); let p = P; for (let k = 0; k < 4; k++) { const o = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; o.push(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (R() - .5) * amp]); } o.push(p.at(-1)); p = o; amp *= .5; } return p; }
+const RB = rough(BACK, 11, 260), RF = rough(FRONT, 29, 230), yz = z => HH - 6 - z / MZ * HH * .62, scaleTo = e => { K = Math.max(1, (e + 250) / 3800); MZ = 4600 * K; $('q').max = Math.max(3800, Math.ceil((e + 600) / 100) * 100); $('q').min = Math.min(200, Math.max(0, Math.floor(e / 25) * 25)); }, ridge = x => { let k = 1; while (k < RF.length - 1 && RF[k][0] < x) k++; const a = RF[k - 1], b = RF[k]; return K * (a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); };
+const mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - f) + parseInt(b.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
+function skyCols(o) { const c = Math.min(1, Math.max(o.low ?? 0, o.mid ?? 0, (o.high ?? 0) * .4) / 100), d = o.day; return [mix(d ? '#174fa8' : '#081634', d ? '#48688f' : '#16233a', c), mix(d ? '#8cc3ee' : '#2d5288', d ? '#a9bdd2' : '#3b4d68', c)]; }
+function drawMountain() {
+  const r = cv.getBoundingClientRect(), dp = Math.min(2, devicePixelRatio || 1); W = r.width; HH = r.height; if (!W) return; cv.width = W * dp; cv.height = HH * dp; cx.setTransform(dp, 0, 0, dp, 0, 0);
+  const o = H[sel]; layer = document.createElement('canvas'); layer.width = cv.width; layer.height = cv.height; const g = layer.getContext('2d'); g.scale(dp, dp);
+  const line = o ? o.line ?? 1500 : 1500, zero = o ? o.zero ?? line + 300 : 1800, day = !o || o.day, dark = day ? 0 : .5, path = P => { g.beginPath(); g.moveTo(-5, HH + 5); P.forEach(p => g.lineTo(p[0] * W, yz(p[1] * K))); g.lineTo(W + 5, HH + 5); g.closePath(); };
+  const paint = (snow, rock, low, base) => { const G = g.createLinearGradient(0, yz(MZ), 0, HH), at = z => Math.min(1, Math.max(0, (yz(Math.max(0, z)) - yz(MZ)) / (HH - yz(MZ)))); G.addColorStop(0, snow); if (line < 60) G.addColorStop(1, snow); else { G.addColorStop(at(line + 130), snow); G.addColorStop(at(line - 130), line > 2200 ? rock : low); if (line > 2200) G.addColorStop(at(1900), low); G.addColorStop(1, base); } return G; };
+  const d = (c, f = dark) => mix(c, '#0a1838', f), sk = o ? skyCols(o) : ['#174fa8', '#8cc3ee'];
+  path(RB); g.fillStyle = paint(mix(d('#ffffff'), sk[1], .45), mix(d('#77869a'), sk[1], .5), mix(d('#5d7f86'), sk[1], .5), mix(d('#4d7577'), sk[1], .45)); g.fill();
+  path(RF); g.fillStyle = paint(d('#ffffff', dark * .7), d('#6d7787'), d('#3d6655'), d('#24493d')); g.fill();
+  // lato in ombra, con la luce che arriva da sinistra
+  g.save(); path(RF); g.clip(); g.fillStyle = day ? '#1c418052' : '#05102a66';
+  for (const [px, pts] of [[.52, [[.505, 3300], [.535, 2900], [.5, 2450], [.54, 1900], [.51, 1300], [.57, 700], [.55, -50], [1.02, -50], [1.02, 1300], [.75, 2500], [.69, 2900], [.57, 3700]]], [.25, [[.262, 1500], [.245, 1200], [.275, 850], [.26, 400], [.29, -50], [.4, -50], [.365, 700], [.39, 1300], [.35, 1900], [.31, 2150]]]]) { g.beginPath(); g.moveTo(px * W, yz(ridge(px)) - 3); pts.forEach(p => g.lineTo(p[0] * W, yz(p[1] * K))); g.closePath(); g.fill(); }
+  g.restore();
+  const R = rnd(77); const tr = []; for (let k = 0; k < Math.round(W / 5); k++) { const x = R(), top = Math.min(1950, ridge(x) - 60); if (top > 0) tr.push([x, R() * top]); } tr.sort((a, b) => b[1] - a[1]);
+  for (const [x, z] of tr) { const X = x * W, Y = yz(z), s = 7 + (1 - z / 2000) * 9; g.fillStyle = d('#1c4236'); g.beginPath(); g.moveTo(X, Y - s * 1.7); g.lineTo(X + s * .5, Y); g.lineTo(X - s * .5, Y); g.fill(); if (z > line) { g.fillStyle = d('#f2f8ff', dark * .7); g.beginPath(); g.moveTo(X, Y - s * 1.7); g.lineTo(X + s * .16, Y - s * .7); g.lineTo(X - s * .42, Y - s * .3); g.fill(); } }
+  const seg = (z, c, dash) => { g.setLineDash(dash); g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.moveTo(0, yz(z)); g.lineTo(W, yz(z)); g.stroke(); g.setLineDash([]); };
+  const inS = z => z > 0 && z < MZ; if (o) { if (inS(zero)) seg(zero, '#ffffffb0', [2, 6]); if (inS(line)) seg(line, '#e2332d', []); }
+  // la tua quota: palina da pista sul versante
+  let mx = .1; for (let x = .06; x < .52; x += .004) if (ridge(x) >= alt) { mx = x; break; } else mx = x; const X = mx * W, Y = yz(alt); g.fillStyle = '#e2332d'; g.fillRect(X - 2.5, Y - 30, 5, 30); g.fillStyle = '#fff'; g.fillRect(X - 2.5, Y - 30, 5, 6); g.fillStyle = '#0d1c30'; g.beginPath(); g.arc(X, Y, 4.5, 0, 7); g.fill();
+  const tag = (id, z, txt, show) => { const e = $(id); e.hidden = !show; if (show) { e.textContent = cap(txt); e.style.top = Math.max(16, Math.min(HH - 16, yz(z))) + 'px'; } };
+  if (o) { tag('tL', Math.min(line, MZ - 300), (o.mm >= .1 && o.wetN / o.n >= .4 ? '' : 'Se cade: ') + (line < 60 ? 'neve fino in pianura' : `neve sopra ${mt(line)}`), num(o.line)); tag('tZ', Math.min(zero, MZ), `Zero termico ${zero < 60 ? 'al suolo' : mt(zero)}`, num(o.zero)); tag('tM', alt, `Tu, ${nf(alt)} m`, true); $('tM').style.left = X + 'px';
+    const tl = $('tL').offsetTop, tm = $('tM'); if (Math.abs(yz(alt) - tl) < 30) { tm.style.top = Math.min(HH - 16, tl + (yz(alt) <= tl ? -32 : 32)) + 'px'; } }
+  weather(o); frame(0, true);
+}
+let puffImg = null;
+function puff() { if (puffImg) return puffImg; const c = document.createElement('canvas'); c.width = 260; c.height = 130; const g = c.getContext('2d'), R = rnd(5); for (let k = 0; k < 26; k++) { const x = 45 + R() * 170, y = 78 - Math.sin((x - 45) / 170 * Math.PI) * 34 * R(), r = 18 + R() * 24, q = g.createRadialGradient(x, y - r * .2, 0, x, y, r); q.addColorStop(0, '#ffffffc0'); q.addColorStop(1, '#ffffff00'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); } return puffImg = c; }
+function weather(o) {
+  puffs = []; flakes = []; if (!o) return; const R = rnd(3);
+  // una fila di nuvole per ogni strato che ne ha, alla sua altezza, spinta dal suo vento
+  for (const p of o.P) { if (p.L >= 925 || !num(p.cc) || p.cc < 25) continue; const n = Math.ceil(p.cc / 100 * W / 85); for (let k = 0; k < n; k++) puffs.push({ x: R() * (W + 260) - 130, y: yz(Math.min(p.z, 5200)) + (R() - .5) * 26, s: (.6 + R() * .7) * (p.z > 4500 ? .8 : 1), v: (p.u ?? 0) * .35, a: Math.min(.8, p.cc / 115) * (o.day ? 1 : .45), f: p.z < 2600 && R() < .5 }); }
+  const mm = o.wetN / o.n >= .3 ? o.mm : 0, N = Math.min(150, Math.round(mm * 60)); for (let k = 0; k < N; k++) flakes.push({ x: R() * W, y: yz(MZ * .93) + R() * (HH - yz(MZ * .93)), r: 1.2 + R() * 2, p: R() * 6 });
+}
+let lastT = 0;
+function frame(t, once) {
+  const dt = once ? 0 : Math.min(.06, (t - lastT) / 1000); lastT = t; if (!W || !layer) return; const o = H[sel], c = o ? skyCols(o) : ['#174fa8', '#8cc3ee'], g = cx.createLinearGradient(0, 0, 0, HH * .8); g.addColorStop(0, c[0]); g.addColorStop(1, c[1]); cx.fillStyle = g; cx.fillRect(0, 0, W, HH);
+  const im = puff(), put = f => { for (const p of puffs) if (p.f === f) { if (!once) { p.x += p.v * dt; if (p.x > W + 130) p.x = -200; if (p.x < -200) p.x = W + 130; } cx.globalAlpha = p.a; cx.drawImage(im, p.x - 65, p.y - 40, 200 * p.s, 100 * p.s); } cx.globalAlpha = 1; };
+  put(false); cx.drawImage(layer, 0, 0, W, HH); put(true);
+  if (flakes.length && o) { const w = Math.max(-60, Math.min(60, (o.P.find(p => p.L === 850)?.u ?? 0))), yl = yz(o.line ?? 0); cx.fillStyle = '#fff'; cx.strokeStyle = '#cfe4ff'; cx.lineWidth = 1.4; for (const f of flakes) { const s = f.y < yl; f.y += dt * (s ? 38 + f.r * 9 : 330); f.x += dt * (w * .8 + (s ? Math.sin(t / 700 + f.p) * 14 : 0)); if (f.y > HH) { f.y = yz(MZ * .93); f.x = Math.random() * W; } f.x = (f.x + W) % W; if (s) { cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); } else { cx.beginPath(); cx.moveTo(f.x, f.y); cx.lineTo(f.x - w * .05, f.y - 11); cx.stroke(); } } }
+}
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+(function loop(t) { if (vis && !calm.matches && !document.hidden) frame(t || 0); requestAnimationFrame(loop); })();
+const heroSeen = new IntersectionObserver(e => vis = e[0].isIntersecting); heroSeen.observe(cv); const heroSize = new ResizeObserver(() => { if (Math.abs(cv.clientWidth - W) > 1 || Math.abs(cv.clientHeight - HH) > 90) drawMountain(); }); heroSize.observe(cv);
+
+// ---------- SATELLITE E RADAR ----------
+const RE = 6378137, HALF = Math.PI * RE / 64; // mezza finestra: una mattonella di mappa a zoom 6
+const merc = p => [p.lon * Math.PI / 180 * RE, RE * Math.log(Math.tan(Math.PI / 4 + p.lat * Math.PI / 360))], kmSide = () => 2 * HALF * Math.cos(place.lat * Math.PI / 180) / 1000;
+const pic = u => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = u; setTimeout(no, 20000); });
+async function loadSky() {
+  const me = S = {}, [X, Y] = merc(place), bb = [X - HALF, Y - HALF, X + HALF, Y + HALF].map(Math.round).join(','), wms = (l, t, f) => `https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=${l}&styles=&format=image/${f}&crs=EPSG:3857&bbox=${bb}&width=512&height=512${t ? '&time=' + new Date(t * 1000).toISOString().slice(0, 19) + 'Z' : '&transparent=true'}`;
+  frames = []; track = null; echo = null; if (Math.abs(place.lon) > 62 || Math.abs(place.lat) > 65) { $('cv').getContext('2d').clearRect(0, 0, 640, 640); $('skyt').innerHTML = '<p>Qui il satellite europeo non arriva. La previsione resta valida: usa i modelli mondiali.</p>'; return; } $('skyt').innerHTML = '<p>Scarico le foto…</p>'; let list = [], radar = null, border = [];
+  if (PRE) { list = await Promise.all(PRE.sat.map(async s => ({ t: s.t, im: await pic(s.src) }))); border = [await pic(PRE.border)]; }
+  else {
+    const end = Math.floor((nowS() - 1500) / 600) * 600, T = [...Array(13)].map((_, k) => end - (12 - k) * 600);
+    radar = await fetch('https://api.rainviewer.com/public/weather-maps.json').then(r => r.json()).catch(() => null);
+    const one = async t => { const im = await pic(wms('mtg_fd:ir105_hrfi', t, 'jpeg')); let ra = null; const f = radar?.radar?.past?.reduce((a, b) => Math.abs(b.time - t) < Math.abs(a.time - t) ? b : a); if (f && Math.abs(f.time - t) <= 420) ra = await pic(`${radar.host}${f.path}/512/6/${place.lat}/${place.lon}/2/1_1.png`).catch(() => null); list.push({ t, im, ra }); };
+    for (let k = 0; k < 13; k += 4) { await Promise.allSettled(T.slice(k, k + 4).map(one)); if (S !== me) return; }
+    border = (await Promise.allSettled(['backgrounds:ne_boundary_lines_land', 'backgrounds:ne_10m_coastline'].map(l => pic(wms(l, 0, 'png'))))).filter(r => r.value).map(r => r.value);
+  }
+  if (S !== me) return; list.sort((a, b) => a.t - b.t);
+  const n = 128, c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d', { willReadFrequently: true }), ok = [];
+  for (const f of list) { g.clearRect(0, 0, 512, 512); g.drawImage(f.im, 0, 0, 512, 512); const d = g.getImageData(0, 0, 512, 512).data; f.v = new Uint8ClampedArray(512 * 512); let s = 0; for (let i = 0; i < f.v.length; i++) s += f.v[i] = d[i * 4]; if (s / f.v.length < 4) continue; f.g = new Float32Array(n * n); for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) f.g[(y >> 2) * n + (x >> 2)] += f.v[y * 512 + x] / 16; ok.push(f); }
+  if (ok.length < 3) { $('skyt').innerHTML = '<p>Le foto del satellite non arrivano in questo momento. La previsione qui sopra non ne dipende: riprova tra qualche minuto.</p>'; return; }
+  const h = new Uint32Array(256); for (const f of ok) for (const v of f.v) h[v]++; const pc = q => { let s = 0, t = q * ok.length * 262144; for (let i = 0; i < 256; i++) if ((s += h[i]) >= t) return i; return 255; }, lo = pc(.06), hi = Math.max(lo + 55, pc(.997));
+  for (const f of ok) { const o = document.createElement('canvas'); o.width = o.height = 512; const q = o.getContext('2d'), D = q.createImageData(512, 512); for (let i = 0; i < f.v.length; i++) { const k = Math.min(1, Math.max(0, (f.v[i] - lo) / (hi - lo))), s = k * k * (3 - 2 * k); D.data[i * 4] = 16 + 232 * s; D.data[i * 4 + 1] = 44 + 206 * s; D.data[i * 4 + 2] = 84 + 170 * s; D.data[i * 4 + 3] = 255; } q.putImageData(D, 0, 0); if (f.ra) { q.globalAlpha = .8; q.drawImage(f.ra, 0, 0, 512, 512); q.globalAlpha = 1; } q.globalAlpha = .75; border.forEach(b => q.drawImage(b, 0, 0, 512, 512)); f.c = o; delete f.im; }
+  frames = ok; fi = ok.length - 1; $('fr').max = fi; drawSky(); $('skyt').innerHTML = '<p>Misuro lo spostamento…</p>';
+  const use = []; for (const f of ok) if (!use.length || f.t - use.at(-1).t >= 1150) use.push({ t: f.t, g: f.g });
+  const res = await new Promise(done => { try { const w = new Worker(URL.createObjectURL(new Blob([trackClouds.toString() + ';onmessage=e=>postMessage(trackClouds(...e.data))'], { type: 'text/javascript' }))); w.onmessage = e => { done(e.data); w.terminate(); }; w.onerror = () => done(trackClouds(use, n, kmSide())); w.postMessage([use, n, kmSide()]); } catch { setTimeout(() => done(trackClouds(use, n, kmSide())), 60); } });
+  if (S !== me) return; track = res; const lastRa = ok.findLast?.(f => f.ra); echo = track && lastRa ? upstream(lastRa.ra) : null; skyText(); drawSky();
+}
+// Risale la rotta delle nuvole e cerca sul radar la prima precipitazione in arrivo
+function upstream(im) {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 512, 512); const d = g.getImageData(0, 0, 512, 512).data, px = kmSide() / 512, wet = (x, y) => { let k = 0; for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { const X = Math.round(x + i), Y = Math.round(y + j); if (X >= 0 && Y >= 0 && X < 512 && Y < 512 && d[(Y * 512 + X) * 4 + 3] > 60) k++; } return k >= 12; };
+  for (let km = 0; km < kmSide() / 2; km += 4) if (wet(256 - track.vx / track.speed * km / px, 256 - track.vy / track.speed * km / px)) return { km };
+  return { km: null };
+}
+const good = () => track && track.quality >= .35 && track.activity >= 1.2 && track.speed >= 4;
+function skyText() {
+  if (!track) return; const o = H[0]; let s = '';
+  if (!good()) s = track.activity < 1.2 ? '<p><b>Quasi niente si muove.</b> Nelle ultime ore il cielo qui intorno è rimasto fermo: non c\'è uno spostamento da misurare.</p>' : '<p><b>Movimento confuso.</b> Le nuvole nascono e spariscono sul posto o vanno in direzioni diverse a quote diverse: non do una velocità perché sarebbe inventata.</p>';
+  else {
+    s = `<div class="big">${arrow(track.to)}<div><div class="n">${nf(track.speed)} km/h</div>${towards(track.to)}, misurati dalle foto</div></div>`;
+    const L = (o?.P || []).filter(p => p.L <= 850 && num(p.u)).map(p => ({ p, d: Math.hypot(p.u - track.vx, -p.v - track.vy) })).sort((a, b) => a.d - b.d)[0];
+    if (L) s += L.d < 25 ? `<p>Si muovono come il vento a circa ${nf(Math.round(L.p.z / 100) * 100)} m (${nf(L.p.ws)} km/h ${fromD(L.p.wd)}): ${L.p.z > 4000 ? 'sono soprattutto nubi alte, che da sole di solito non portano neve' : 'sono nubi alla quota giusta per portare precipitazioni'}. Qui i modelli stanno seguendo la realtà.</p>` : '<p>Non combaciano con il vento previsto a nessuna quota: oggi i modelli vanno presi con più prudenza.</p>';
+    if (echo) s += echo.km === null ? '<p>Sulla loro rotta il radar non vede precipitazioni entro 200 km.</p>' : echo.km < 10 ? '<p>Il radar vede precipitazioni già sopra la zona.</p>' : `<p>Prima precipitazione sulla rotta a ${nf(echo.km)} km: a questa velocità arriva tra circa ${echo.km / track.speed < 1 ? nf(echo.km / track.speed * 60) + ' minuti' : nf(echo.km / track.speed, 1) + ' ore'}, se non si spegne prima.</p>`;
+  }
+  $('skyt').innerHTML = s + '<p class="dim"><small>Bianco: superfici fredde, cioè nubi alte ma anche cime innevate. Queste restano ferme, le nuvole no.</small></p>';
+}
+function drawSky() {
+  const f = frames[fi]; if (!f) return; const g = $('cv').getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(f.c, 0, 0, 640, 640); const C = 320, r = 640 / kmSide() * 100;
+  g.strokeStyle = '#ffffff70'; g.lineWidth = 1.5; g.setLineDash([4, 6]); g.beginPath(); g.arc(C, C, r, 0, 7); g.stroke(); g.setLineDash([]); g.font = '600 20px "Barlow Semi Condensed",sans-serif'; g.textAlign = 'center'; const tx = (s, x, y) => { g.strokeStyle = '#0a1c36'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText(s, x, y); g.fillStyle = '#fff'; g.fillText(s, x, y); }; tx('100 km', C, C + r + 22);
+  if (good()) { const a = Math.atan2(track.vy, track.vx), l = 46 + track.speed * .8, x = C + Math.cos(a) * 16, y = C + Math.sin(a) * 16, X = C + Math.cos(a) * l, Y = C + Math.sin(a) * l; g.lineCap = 'round'; for (const [c, w] of [['#0a1c36', 11], ['#ffd94a', 6]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.moveTo(X - Math.cos(a - .6) * 18, Y - Math.sin(a - .6) * 18); g.lineTo(X, Y); g.lineTo(X - Math.cos(a + .6) * 18, Y - Math.sin(a + .6) * 18); g.stroke(); } }
+  g.fillStyle = '#e2332d'; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(C, C, 8, 0, 7); g.fill(); g.stroke(); tx(place.name, C, C - 18); $('fr').value = fi; $('ft').textContent = hm(f.t);
+}
+const setPlay = v => { playing = v; $('pp').setAttribute('d', v ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1.500 14 8 3 14.500z'); }; setPlay(playing);
+let hold = 0; setInterval(() => { if (!playing || !frames.length || document.hidden) return; if (fi === frames.length - 1 && hold++ < 4) return; hold = 0; fi = (fi + 1) % frames.length; drawSky(); }, PRE ? 420 : 260);
+
+// ---------- COMANDI ----------
+$('play').onclick = () => setPlay(!playing); $('fr').oninput = e => { setPlay(false); fi = +e.target.value; drawSky(); };
+let qT = 0; $('q').oninput = e => { alt = +e.target.value; $('qo').textContent = nf(alt) + ' m'; cancelAnimationFrame(qT); qT = requestAnimationFrame(recompute); }; $('q').onchange = () => { if (!PRE) mem.set('alt', alt); };
+$('hours').onclick = e => { const b = e.target.closest('button'); if (!b) return; sel = +b.dataset.j; for (const x of $('hours').children) x.setAttribute('aria-pressed', x === b); showHour(); };
+$('days').onclick = e => { const b = e.target.closest('.day'); if (!b) return; const j = +b.dataset.d; open = open === j ? null : j; days(); $('days').querySelector(`[data-d="${j}"]`)?.focus({ preventScroll: true }); };
+$('reload').onclick = () => { load(true); loadSky().catch(skyFail); };
+const skyFail = () => { $('skyt').innerHTML = '<p>Le foto del satellite non arrivano in questo momento. Riprova tra qualche minuto.</p>'; };
+let found = PLACES; const showRes = (l, t, more) => { found = l; $('res').innerHTML = (t ? `<p>${esc(t)}</p>` : '') + l.map((p, j) => `<button data-p="${j}"><b style="font-weight:500">${esc(p.name)}</b><span>${p.geo ? '' : esc(p.reg ? p.reg + ', ' : '') + (num(p.elev) ? nf(p.elev) + ' m' : '')}</span></button>`).join('') + (more ? '<button data-osm="1" class="osm">Cerca anche rifugi, colli e sentieri</button>' : ''); };
+const home = () => { const rec = mem.get('rec') || []; showRes([GEO, ...rec, ...PLACES.filter(p => !rec.some(r => r.name === p.name))]); };
+// OpenStreetMap: solo quando lo chiedi tu, come vuole il loro regolamento
+async function osm() { const v = $('s').value.trim(); if (PRE || v.length < 2) return; $('res').innerHTML = '<p>Cerco…</p>'; try { const j = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(v)}&format=jsonv2&limit=10&accept-language=it`).then(r => r.json()); const l = j.map(r => ({ name: r.name || r.display_name.split(',')[0], lat: +(+r.lat).toFixed(4), lon: +(+r.lon).toFixed(4), elev: null, reg: r.display_name.split(', ').slice(1).filter(s => !/^\d/.test(s)).slice(-3, -1).join(', ') })); showRes(l, l.length ? '' : 'Nessun posto trovato con questo nome.'); } catch { showRes([], 'La ricerca estesa non risponde. Riprova tra poco.'); } }
+const GEO = { name: 'Usa la mia posizione', geo: 1 };
+$('place').onclick = () => { $('s').value = ''; PRE ? showRes([PLACES[0]], "Dentro Claude l'app non può collegarsi a internet, quindi qui c'è solo Sestriere. Online cerchi qualsiasi posto del mondo.") : home(); $('dlg').showModal(); if (!PRE) $('s').focus(); };
+$('close').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); }; $('sf').onsubmit = e => { e.preventDefault(); $('s').blur(); if (!found.length || found[0] === GEO) osm(); };
+let sT = 0; $('s').oninput = e => { if (PRE) return; clearTimeout(sT); const v = e.target.value.trim(); if (v.length < 2) return home(); sT = setTimeout(async () => { try { const j = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=12&language=it`).then(r => r.json()); if ($('s').value.trim() !== v) return; const l = (j.results || []).map(r => ({ name: r.name, lat: r.latitude, lon: r.longitude, elev: r.elevation, tz: r.timezone, reg: r.admin1 ? r.admin1 + (r.country_code === 'IT' ? '' : ', ' + r.country) : r.country })); showRes(l, l.length ? '' : 'Nessun paese o montagna con questo nome.', true); } catch { showRes(PLACES, 'Ricerca non disponibile senza rete.'); } }, 300); };
+const go = p => { place = p; alt = Math.max(0, Math.round(p.elev ?? 1000)); if (p.name !== 'La mia posizione') mem.set('rec', [p, ...(mem.get('rec') || []).filter(r => r.name !== p.name)].slice(0, 5)); open = null; mem.set('place', p); mem.set('alt', alt); $('dlg').close(); scrollTo(0, 0); $('head').textContent = 'Leggo i modelli…'; $('sub').textContent = p.name; load(); loadSky().catch(skyFail); };
+$('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.osm) return osm(); const p = found[+b.dataset.p]; if (PRE) return $('dlg').close(); if (!p.geo) return go(p); b.lastChild.textContent = 'Cerco…'; navigator.geolocation ? navigator.geolocation.getCurrentPosition(g => go({ name: 'La mia posizione', lat: +g.coords.latitude.toFixed(3), lon: +g.coords.longitude.toFixed(3), elev: null }), () => b.lastChild.textContent = 'Permesso negato', { timeout: 15000 }) : b.lastChild.textContent = 'Non disponibile'; };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRE && stamp && Date.now() / 1000 - stamp > 1800) { load(); loadSky().catch(skyFail); } });
+drawMountain(); load().catch(e => { $('msg').textContent = 'Qualcosa è andato storto nella lettura dei dati: ' + e.message; }); loadSky().catch(skyFail);
+}
+
+</script>
+</body></html>
