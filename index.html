@@ -39,6 +39,7 @@ svg.i{width:30px;height:30px;display:block;flex:none}
 #tL{left:12px;background:var(--red);color:#fff}#tZ{right:12px;background:#fff;color:#0d1c30}#tM{background:#0d1c30;color:#fff;transform:translate(14px,-50%)}
 #alt{background:#0d1c30;color:#fff;padding:14px 18px 16px}#alt>div{max-width:864px;margin:auto}
 #alt label{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}#alt output{font-size:24px;font-weight:700}
+.lim{display:block;color:#b4c8e2;font-size:14px;line-height:1.35}
 #q{width:100%;height:44px;margin:0;accent-color:var(--red);appearance:none;-webkit-appearance:none;background:none}
 #q::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#4f7f63,#8b97a8 45%,#fff 80%)}#q::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#4f7f63,#8b97a8 45%,#fff 80%)}
 #q::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--red);border:3px solid #fff;margin-top:-11px}#q::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--red);border:3px solid #fff}
@@ -50,7 +51,7 @@ svg.i{width:30px;height:30px;display:block;flex:none}
   <div class="say"><p id="pname">Sestriere</p><h1 id="head">Leggo i modelli…</h1><p id="sub">Venti, temperature e nuvole in arrivo dai centri meteo.</p><div class="now" id="now"></div></div>
   <div class="tag" id="tZ" hidden></div><div class="tag" id="tL" hidden></div><div class="tag" id="tM" hidden></div>
 </header>
-<div id="alt"><div><label for="q"><span>A che quota vai?</span><output id="qo" class="n" for="q">2.035 m</output></label><input id="q" type="range" min="200" max="3800" step="5" value="2035"></div></div>
+<div id="alt"><div><label for="q"><span>A che quota vai?</span><output id="qo" class="n" for="q">2.035 m</output></label><input id="q" type="range" min="1635" max="3800" step="5" value="2035"><small id="lim" class="lim"></small></div></div>
 
 <style>
 #hours{display:flex;overflow-x:auto;gap:0;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 8px;-webkit-overflow-scrolling:touch}
@@ -92,6 +93,7 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 <table class="col"><thead><tr><th>Quota</th><th>Aria</th><th>Bulbo um.</th><th>Umid.</th><th>Vento km/h</th></tr></thead><tbody id="col"></tbody></table><p id="nocol" hidden>La fonte di riserva dà solo i valori al suolo, non gli strati in quota. La quota neve qui è stimata con un gradiente medio: è meno precisa del solito.</p></section>
 
 <section class="band"><h2>Quanto fidarsi</h2>
+<p>Una temperatura ti sembra strana? Confrontala con i termometri ufficiali in montagna: <a href="https://www.arpa.piemonte.it/temi/meteo">Arpa Piemonte</a>, <a href="https://cf.regione.vda.it/it/mappa-dati-stazioni-periferiche">Valle d'Aosta</a>. L'app calcola la temperatura dell'aria: al sole o in una conca il termometro può segnare qualche grado in più o in meno.</p>
 <details><summary>Come nasce la previsione</summary><ul>
 <li>L'app scarica i calcoli grezzi di più centri meteo indipendenti: temperatura, umidità, vento e nuvole a otto altezze, dalla pianura a 5.500 m.</li>
 <li>Per ogni ora calcola da sola il bulbo umido a ogni altezza e trova la quota neve: dove vale +1 °C metà di ciò che cade è neve, a 0 °C circa il 90%.</li>
@@ -108,14 +110,14 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{bord
 <li>Il satellite copre Europa, Africa e Medio Oriente. I modelli più dettagliati coprono le Alpi e l'Europa; altrove restano quelli mondiali.</li>
 <li>Alcuni modelli sono parenti (la famiglia ICON): se sbagliano, possono sbagliare insieme.</li>
 <li>Non è un bollettino valanghe. Prima di uscire in fuoripista o scialpinismo guarda <a href="https://bollettini.aineva.it">bollettini.aineva.it</a>.</li></ul></details>
-<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer.</small></p></section>
+<p style="margin-top:18px" class="dim"><small id="src">Dati: Open-Meteo (CC BY 4.0). Riserva: MET Norway (CC BY 4.0). Luoghi: GeoNames e © OpenStreetMap. Modelli: ItaliaMeteo-ARPAE, DWD, MeteoSwiss, Météo-France, ECMWF, UK Met Office, NOAA, ECCC. Satellite: EUMETSAT. Radar: RainViewer. Versione 3, 26 dicembre 2026.</small></p></section>
 
 <style>
 dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;margin:0 auto auto;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:0 0 18px 18px}dialog::backdrop{background:#081428b3}
 dialog>div{padding:max(16px,env(safe-area-inset-top)) 18px 20px}.srch{display:flex;gap:10px}.srch input{flex:1;font-size:17px;height:48px;border-radius:12px;border:1.5px solid var(--dim);background:var(--bg);padding:0 14px}.srch button{background:none;border:0;min-width:60px;font-weight:600;color:var(--blue)}
 #res button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:50px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font-size:17px}#res span{color:var(--dim);font-size:15px;white-space:nowrap}#res .osm{color:var(--blue);font-weight:600}#res p{margin:14px 0 4px;color:var(--dim)}
 </style>
-<dialog id="dlg" aria-label="Scegli la località"><div><form class="srch" id="sf"><input id="s" type="search" placeholder="Paese, montagna, rifugio" autocomplete="off" enterkeyhint="search" aria-label="Cerca un posto nel mondo"><button type="button" id="close">Chiudi</button></form><div id="res"></div></div></dialog>
+<dialog id="dlg" aria-label="Scegli la località"><div><form class="srch" id="sf"><input id="s" type="search" placeholder="Paese, montagna, rifugio" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Cerca un posto nel mondo"><button type="button" id="close">Chiudi</button></form><div id="res"></div></div></dialog>
 <script>
 // ---------- FISICA: da temperatura, umidità, vento e nuvole in quota a "neve o pioggia" ----------
 const LEV = [1000, 925, 900, 850, 800, 700, 600, 500]; // piani di pressione letti, in hPa
@@ -186,7 +188,8 @@ function blendProfile(list) {
 }
 // Il cuore: per ogni ora e ogni modello decide quanta neve cade alla quota scelta
 function compute(models, elev, alt, now, hours = 168) {
-  const H = [], k2 = Math.max(0, 1 - Math.abs(alt - elev) / 300), start = Math.floor(now / 3600) * 3600;
+  // i piani di pressione sotto il terreno non sono aria vera: i modelli li riempiono con una formula
+  const H = [], air = p => { const q = p.filter(l => l.z > elev - 250); return q.length > 2 ? q : p; }, k2 = Math.max(0, 1 - Math.abs(alt - elev) / 300), start = Math.floor(now / 3600) * 3600;
   for (let j = 0; j < hours; j++) {
     const t = start + j * 3600, live = models.map(m => ({ m, i: (t - m.t0) / 3600 })).filter(o => o.i >= 0 && o.i < o.m.n);
     const P = blendProfile(live.map(o => o.m.prof[o.i]).filter(p => p.length)), R = [];
@@ -194,7 +197,7 @@ function compute(models, elev, alt, now, hours = 168) {
       const g = k => m.h[k]?.[i], mm = m.h.precipitation?.[i + 1] ?? null, T2 = g('temperature_2m'), rh2 = g('relative_humidity_2m');
       if (!num(mm) || !num(T2)) continue; // la pioggia di un'ora è scritta alla fine di quell'ora
       const own = m.prof[i].length > 3, p = own ? m.prof[i] : P; let T = T2, Tw = num(rh2) ? wetBulb(T2, rh2, 1013 * Math.exp(-elev / 8000)) : T2 - 1;
-      if (p.length > 3 && k2 < 1) { T = T * k2 + atZ(p, 'T', alt) * (1 - k2); Tw = Tw * k2 + atZ(p, 'Tw', alt) * (1 - k2); }
+      if (p.length && k2 < 1) { const a = air(p); T = T * k2 + atZ(a, 'T', alt) * (1 - k2); Tw = Tw * k2 + atZ(a, 'Tw', alt) * (1 - k2); }
       // senza dati in quota (sola fonte di riserva): gradiente medio, 6,5 °C ogni 1.000 m
       let line = p.length ? crossing(p, 'Tw', 1) : null, zero = p.length ? crossing(p, 'T', 0) : g('freezing_level_height');
       if (!p.length) { line = Math.max(0, elev + (Tw - 1) / .0055); zero ??= Math.max(0, elev + T / .0065); T += (elev - alt) * .0065; Tw += (elev - alt) * .0055; }
@@ -207,6 +210,7 @@ function compute(models, elev, alt, now, hours = 168) {
     const o = { t, R, P, n: R.length, snowN: R.filter(r => r.cm >= .1).length, wetN: R.filter(r => r.mm >= .1).length };
     for (const k of ['T', 'Tw', 'line', 'zero', 'low', 'mid', 'high', 'wind', 'gust']) o[k] = med(k);
     for (const k of ['cm', 'rain', 'mm']) o[k] = avg(k);
+    o.Tlo = Math.min(...R.map(r => r.T)); o.Thi = Math.max(...R.map(r => r.T));
     o.day = (R.find(r => num(r.day))?.day ?? 1) === 1; o.icon = sky(o); H.push(o);
   }
   return H;
@@ -388,7 +392,7 @@ function listEpisodes(E) {
   $('eps').innerHTML = E.length ? E.map(e => {
     const spread = e.max > Math.max(3, e.min * 2.5), st = e.last - e.first >= 7200 && e.a > 0;
     return `<div class="ep"><div><h3>${cap(e.a ? when(e.from) : 'adesso')} → ${key(e.to) === key(e.from) ? alle(e.to) : when(e.to)}</h3><span class="dim">Affidabilità ${e.conf}: ${who(e.yes, e.n)}</span></div><div class="rng"><div class="cm n">${cmT(e.med)} <small>cm</small></div><span class="dim">${e.n === 1 ? "una sola fonte" : range(e.min, e.max) + " cm fra i modelli"}</span></div>
-    <p>${st ? `Inizio incerto: tra ${when(e.first)} e ${key(e.last) === key(e.first) ? le(e.last) : when(e.last)}. ` : ''}Quota neve attorno a ${num(e.line) ? e.line < 150 ? 'zero: può nevicare fino in pianura' : mt(e.line) : 'un valore non disponibile'}.${spread ? ' Sui centimetri i modelli non sono d\'accordo: tieniti largo.' : ''}</p></div>`;
+    <p>${st ? `Inizio incerto: tra ${when(e.first)} e ${key(e.last) === key(e.first) ? le(e.last) : when(e.last)}. ` : ''}Quota neve ${num(e.line) ? e.line < Math.max(150, floorZ()) ? 'sotto i ' + mt(Math.max(150, floorZ())) + ': può nevicare anche a valle' : 'attorno a ' + mt(e.line) : 'un valore non disponibile'}.${spread ? ' Sui centimetri i modelli non sono d\'accordo: tieniti largo.' : ''}</p></div>`;
   }).join('') : `<p>${H[0].n === 1 ? `Nessuna nevicata a ${nf(alt)} m fino a ${until()}, secondo la fonte disponibile.` : `Nessuna nevicata a ${nf(alt)} m su cui sia d'accordo almeno metà dei modelli, fino a ${until()}.`}${H.some(o => o.wetN / o.n >= .5 && o.line > alt) ? ' Più in alto invece nevica: alza la quota qui sopra.' : ''}</p>`;
 }
 function hours() {
@@ -406,10 +410,10 @@ function days() {
   }).join('');
 }
 function showHour() {
-  const o = H[sel]; $('now').innerHTML = `<span class="n">${deg(o.T)}</span><span>${sel ? cap(dayName(o.t)) + ' ore ' + hh(o.t) : 'Adesso'}, ${LAB[o.icon]}<br>vento ${nf(o.wind)} km/h${num(o.gust) ? ', raffiche ' + nf(o.gust) : ''}</span>`;
+  const o = H[sel]; $('now').innerHTML = `<span class="n">${deg(o.T)}</span><span>${sel ? cap(dayName(o.t)) + ' ore ' + hh(o.t) : 'Adesso'}, ${LAB[o.icon]}${o.n > 1 && Math.round(o.Tlo) !== Math.round(o.Thi) ? `<br>i modelli dicono da ${deg(o.Tlo)} a ${deg(o.Thi)}` : ''}<br>vento ${nf(o.wind)} km/h${num(o.gust) ? ', raffiche ' + nf(o.gust) : ''}</span>`;
   $('colh').textContent = `La colonna d'aria, ${sel ? when(o.t) : 'adesso'}`;
   $('col').parentNode.hidden = !o.P.length; $('nocol').hidden = !!o.P.length;
-  $('col').innerHTML = o.P.slice().reverse().filter(p => p.L < 1000).map(p => `<tr class="${p.Tw <= 1 ? 'sn' : ''}"><td>${nf(Math.round(p.z / 10) * 10)} m</td><td>${nf(p.T, 1)}°</td><td>${nf(p.Tw, 1)}°</td><td>${nf(p.rh)}%</td><td>${num(p.ws) ? nf(p.ws) + arrow(p.wd + 180) : '–'}</td></tr>`).join('');
+  $('col').innerHTML = o.P.slice().reverse().filter(p => p.z > place.elev - 250).map(p => `<tr class="${p.Tw <= 1 ? 'sn' : ''}"><td>${nf(Math.round(p.z / 10) * 10)} m</td><td>${nf(p.T, 1)}°</td><td>${nf(p.Tw, 1)}°</td><td>${nf(p.rh)}%</td><td>${num(p.ws) ? nf(p.ws) + arrow(p.wd + 180) : '–'}</td></tr>`).join('');
   drawMountain();
 }
 
@@ -418,7 +422,7 @@ const cv = $('scene'), cx = cv.getContext('2d'); let MZ = 4600, K = 1, W = 0, HH
 const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 const BACK = [[0, 1500], [.08, 2150], [.15, 1850], [.25, 2750], [.33, 2350], [.44, 2900], [.6, 2500], [.72, 3050], [.82, 2600], [.92, 2950], [1, 2300]], FRONT = [[0, 420], [.09, 900], [.17, 1250], [.25, 1850], [.31, 2050], [.38, 2750], [.44, 3050], [.52, 3800], [.57, 3520], [.63, 2900], [.69, 2780], [.75, 2350], [.83, 2050], [.91, 1350], [1, 1050]];
 function rough(P, seed, amp) { const R = rnd(seed); let p = P; for (let k = 0; k < 4; k++) { const o = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; o.push(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (R() - .5) * amp]); } o.push(p.at(-1)); p = o; amp *= .5; } return p; }
-const RB = rough(BACK, 11, 260), RF = rough(FRONT, 29, 230), yz = z => HH - 6 - z / MZ * HH * .62, scaleTo = e => { K = Math.max(1, (e + 250) / 3800); MZ = 4600 * K; $('q').max = Math.max(3800, Math.ceil((e + 600) / 100) * 100); $('q').min = Math.min(200, Math.max(0, Math.floor(e / 25) * 25)); }, ridge = x => { let k = 1; while (k < RF.length - 1 && RF[k][0] < x) k++; const a = RF[k - 1], b = RF[k]; return K * (a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); };
+const RB = rough(BACK, 11, 260), RF = rough(FRONT, 29, 230), yz = z => HH - 6 - z / MZ * HH * .62, floorZ = () => Math.max(0, Math.round((place.elev - 400) / 5) * 5), scaleTo = e => { K = Math.max(1, (e + 250) / 3800); MZ = 4600 * K; $('q').max = Math.ceil((e + 1800) / 100) * 100; $('q').min = floorZ(); $('lim').textContent = `Da ${nf(floorZ())} m in su. Più in basso i dati di questo posto non valgono: cerca il paese a valle.`; alt = Math.max(floorZ(), Math.min(+$('q').max, alt)); }, ridge = x => { let k = 1; while (k < RF.length - 1 && RF[k][0] < x) k++; const a = RF[k - 1], b = RF[k]; return K * (a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); };
 const mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - f) + parseInt(b.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
 function skyCols(o) { const c = Math.min(1, Math.max(o.low ?? 0, o.mid ?? 0, (o.high ?? 0) * .4) / 100), d = o.day; return [mix(d ? '#174fa8' : '#081634', d ? '#48688f' : '#16233a', c), mix(d ? '#8cc3ee' : '#2d5288', d ? '#a9bdd2' : '#3b4d68', c)]; }
 function drawMountain() {
@@ -440,7 +444,7 @@ function drawMountain() {
   // la tua quota: palina da pista sul versante
   let mx = .1; for (let x = .06; x < .52; x += .004) if (ridge(x) >= alt) { mx = x; break; } else mx = x; const X = mx * W, Y = yz(alt); g.fillStyle = '#e2332d'; g.fillRect(X - 2.5, Y - 30, 5, 30); g.fillStyle = '#fff'; g.fillRect(X - 2.5, Y - 30, 5, 6); g.fillStyle = '#0d1c30'; g.beginPath(); g.arc(X, Y, 4.5, 0, 7); g.fill();
   const tag = (id, z, txt, show) => { const e = $(id); e.hidden = !show; if (show) { e.textContent = cap(txt); e.style.top = Math.max(16, Math.min(HH - 16, yz(z))) + 'px'; } };
-  if (o) { tag('tL', Math.min(line, MZ - 300), (o.mm >= .1 && o.wetN / o.n >= .4 ? '' : 'Se cade: ') + (line < 60 ? 'neve fino in pianura' : `neve sopra ${mt(line)}`), num(o.line)); tag('tZ', Math.min(zero, MZ), `Zero termico ${zero < 60 ? 'al suolo' : mt(zero)}`, num(o.zero)); tag('tM', alt, `Tu, ${nf(alt)} m`, true); $('tM').style.left = X + 'px';
+  if (o) { tag('tL', Math.min(line, MZ - 300), (o.mm >= .1 && o.wetN / o.n >= .4 ? '' : 'Se cade: ') + (line < Math.max(60, floorZ()) ? 'neve anche a valle' : `neve sopra ${mt(line)}`), num(o.line)); tag('tZ', Math.min(zero, MZ), `Zero termico ${zero < 60 ? 'al suolo' : mt(zero)}`, num(o.zero)); tag('tM', alt, `Tu, ${nf(alt)} m`, true); $('tM').style.left = X + 'px';
     const tl = $('tL').offsetTop, tm = $('tM'); if (Math.abs(yz(alt) - tl) < 30) { tm.style.top = Math.min(HH - 16, tl + (yz(alt) <= tl ? -32 : 32)) + 'px'; } }
   weather(o); frame(0, true);
 }
@@ -523,16 +527,44 @@ $('hours').onclick = e => { const b = e.target.closest('button'); if (!b) return
 $('days').onclick = e => { const b = e.target.closest('.day'); if (!b) return; const j = +b.dataset.d; open = open === j ? null : j; days(); $('days').querySelector(`[data-d="${j}"]`)?.focus({ preventScroll: true }); };
 $('reload').onclick = () => { load(true); loadSky().catch(skyFail); };
 const skyFail = () => { $('skyt').innerHTML = '<p>Le foto del satellite non arrivano in questo momento. Riprova tra qualche minuto.</p>'; };
-let found = PLACES; const showRes = (l, t, more) => { found = l; $('res').innerHTML = (t ? `<p>${esc(t)}</p>` : '') + l.map((p, j) => `<button data-p="${j}"><b style="font-weight:500">${esc(p.name)}</b><span>${p.geo ? '' : esc(p.reg ? p.reg + ', ' : '') + (num(p.elev) ? nf(p.elev) + ' m' : '')}</span></button>`).join('') + (more ? '<button data-osm="1" class="osm">Cerca anche rifugi, colli e sentieri</button>' : ''); };
-const home = () => { const rec = mem.get('rec') || []; showRes([GEO, ...rec, ...PLACES.filter(p => !rec.some(r => r.name === p.name))]); };
-// OpenStreetMap: solo quando lo chiedi tu, come vuole il loro regolamento
-async function osm() { const v = $('s').value.trim(); if (PRE || v.length < 2) return; $('res').innerHTML = '<p>Cerco…</p>'; try { const j = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(v)}&format=jsonv2&limit=10&accept-language=it`).then(r => r.json()); const l = j.map(r => ({ name: r.name || r.display_name.split(',')[0], lat: +(+r.lat).toFixed(4), lon: +(+r.lon).toFixed(4), elev: null, reg: r.display_name.split(', ').slice(1).filter(s => !/^\d/.test(s)).slice(-3, -1).join(', ') })); showRes(l, l.length ? '' : 'Nessun posto trovato con questo nome.'); } catch { showRes([], 'La ricerca estesa non risponde. Riprova tra poco.'); } }
+// ---------- RICERCA ----------
+// Nomi noti di montagna: servono solo a correggere gli errori di battitura, la posizione arriva sempre dal database
+const KNOWN = 'Abetone,Alagna Valsesia,Ala di Stura,Alleghe,Alpe Devero,Andalo,Antagnod,Aosta,Aprica,Arabba,Argentera,Arvier,Ayas,Balme,Bardonecchia,Bielmonte,Bobbio Pellice,Bognanco,Bormio,Breuil-Cervinia,Brusson,Campitello di Fassa,Canazei,Ceresole Reale,Cesana Torinese,Champoluc,Champorcher,Chamois,Chiesa in Valmalenco,Claviere,Cogne,Colle di Tenda,Cortina d\'Ampezzo,Corvara,Courmayeur,Crissolo,Entracque,Etroubles,Falcade,Folgaria,Foppolo,Formazza,Frabosa Soprana,Gressoney-La-Trinité,Gressoney-Saint-Jean,Groscavallo,La Magdeleine,La Thuile,Limone Piemonte,Livigno,Locana,Lurisia,Macugnaga,Madesimo,Madonna di Campiglio,Marmolada,Moena,Monte Bianco,Monte Rosa,Monviso,Mottarone,Noasca,Ollomont,Oropa,Ortisei,Oulx,Passo del Tonale,Piamprato,Pian Munè,Piancavallo,Pila,Pinzolo,Pontechianale,Ponte di Legno,Pragelato,Prali,Prato Nevoso,Pré-Saint-Didier,Rhêmes-Notre-Dame,Rhêmes-Saint-Georges,Rimasco,Roccaraso,Rocciamelone,Saint-Barthélemy,San Domenico di Varzo,San Martino di Castrozza,Santa Caterina Valfurva,Sauze d\'Oulx,Sauze di Cesana,Selva di Val Gardena,Sestola,Sestriere,Sordevolo,Susa,Torgnon,Usseglio,Valdieri,Valgrisenche,Valsavarenche,Valtournenche,Varallo,Vigo di Fassa,Vinadio,Viù'.split(',');
+const flat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function dist(a, b) { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length]; }
+const similar = v => { const f = flat(v); return f.length < 3 ? [] : KNOWN.map(n => ({ n, d: Math.min(dist(f, flat(n)), f.length > 3 && flat(n).startsWith(f) ? 0 : 9) })).filter(o => o.d <= (f.length > 6 ? 3 : f.length > 4 ? 2 : 1)).sort((a, b) => a.d - b.d).slice(0, 3).map(o => o.n); };
+let found = PLACES, ask = 0, tips = [];
+const showRes = (l, t, more) => {
+  found = l; tips = more ? similar($('s').value).filter(n => !l.some(p => flat(p.name) === flat(n))) : [];
+  $('res').innerHTML = (t ? `<p>${esc(t)}</p>` : '') + l.map((p, j) => `<button data-p="${j}"><b style="font-weight:500">${esc(p.name)}</b><span>${p.geo ? '' : esc(p.reg ? p.reg + (num(p.elev) ? ', ' : '') : '') + (num(p.elev) ? nf(p.elev) + ' m' : '')}</span></button>`).join('') + (tips.length ? '<p>Forse cercavi</p>' + tips.map((n, j) => `<button data-tip="${j}"><b style="font-weight:500">${esc(n)}</b><span></span></button>`).join('') : '') + (more ? '<button data-osm="1" class="osm">Cerca anche rifugi, colli e sentieri</button>' : '');
+};
 const GEO = { name: 'Usa la mia posizione', geo: 1 };
-$('place').onclick = () => { $('s').value = ''; PRE ? showRes([PLACES[0]], "Dentro Claude l'app non può collegarsi a internet, quindi qui c'è solo Sestriere. Online cerchi qualsiasi posto del mondo.") : home(); $('dlg').showModal(); if (!PRE) $('s').focus(); };
-$('close').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); }; $('sf').onsubmit = e => { e.preventDefault(); $('s').blur(); if (!found.length || found[0] === GEO) osm(); };
-let sT = 0; $('s').oninput = e => { if (PRE) return; clearTimeout(sT); const v = e.target.value.trim(); if (v.length < 2) return home(); sT = setTimeout(async () => { try { const j = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=12&language=it`).then(r => r.json()); if ($('s').value.trim() !== v) return; const l = (j.results || []).map(r => ({ name: r.name, lat: r.latitude, lon: r.longitude, elev: r.elevation, tz: r.timezone, reg: r.admin1 ? r.admin1 + (r.country_code === 'IT' ? '' : ', ' + r.country) : r.country })); showRes(l, l.length ? '' : 'Nessun paese o montagna con questo nome.', true); } catch { showRes(PLACES, 'Ricerca non disponibile senza rete.'); } }, 300); };
+const home = () => { const rec = mem.get('rec') || []; showRes([GEO, ...rec, ...PLACES.filter(p => !rec.some(r => r.name === p.name))]); };
+$('place').onclick = () => { $('s').value = ''; ask++; PRE ? showRes([PLACES[0]], "Dentro Claude l'app non può collegarsi a internet, quindi qui c'è solo Sestriere. Online cerchi qualsiasi posto del mondo.") : home(); $('dlg').showModal(); if (!PRE) $('s').focus(); };
+$('close').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+async function names(v) {
+  const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=20&language=it`); if (!r.ok) throw Error('ricerca ' + r.status);
+  const l = ((await r.json()).results || []).map(r => ({ name: r.name, lat: r.latitude, lon: r.longitude, elev: r.elevation, tz: r.timezone, it: r.country_code === 'IT', reg: r.admin1 ? r.admin1 + (r.country_code === 'IT' ? '' : ', ' + r.country) : r.country || '' }));
+  return [...l.filter(p => p.it), ...l.filter(p => !p.it)].slice(0, 12);
+}
+// OpenStreetMap: solo quando lo chiedi tu, come vuole il loro regolamento
+async function places(v) {
+  try { const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(v)}&format=jsonv2&limit=12&accept-language=it`); if (!r.ok) throw 0; return (await r.json()).map(r => ({ name: r.name || r.display_name.split(',')[0], lat: +(+r.lat).toFixed(4), lon: +(+r.lon).toFixed(4), elev: null, reg: r.display_name.split(', ').slice(1).filter(s => !/^\d/.test(s)).slice(-3, -1).join(', ') })); }
+  catch { const j = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=12`).then(r => { if (!r.ok) throw Error('ricerca'); return r.json(); }); return j.features.filter(f => f.properties.name).map(f => ({ name: f.properties.name, lat: +f.geometry.coordinates[1].toFixed(4), lon: +f.geometry.coordinates[0].toFixed(4), elev: null, reg: [f.properties.county, f.properties.state].filter(Boolean).join(', ') })); }
+}
+async function find(v, enter) { // una ricerca alla volta: le risposte vecchie non sovrascrivono le nuove
+  const me = ++ask; if (enter) $('res').innerHTML = '<p>Cerco…</p>';
+  let l = [], bad = false; try { l = await names(v); } catch { bad = true; } if (me !== ask) return;
+  const same = l.filter(p => flat(p.name) === flat(v)); if (enter && (same.length === 1 || l.length === 1)) return go(same[0] || l[0]);
+  if (!l.length && enter) return wide(v);
+  showRes(l, l.length ? '' : bad ? 'La ricerca non risponde: controlla la rete e riprova.' : 'Nessun paese o montagna con questo nome.', true);
+}
+async function wide(v) { const me = ++ask; $('res').innerHTML = '<p>Cerco…</p>'; let l = [], bad = false; try { l = await places(v); } catch { bad = true; } if (me !== ask) return; showRes(l, l.length ? '' : bad ? 'La ricerca estesa non risponde. Riprova tra poco.' : 'Nessun posto trovato con questo nome.', !l.length); }
+let sT = 0; const typed = () => $('s').value.trim();
+$('s').oninput = () => { if (PRE) return; clearTimeout(sT); const v = typed(); if (v.length < 2) { ask++; return home(); } sT = setTimeout(() => find(v), 250); };
+$('sf').onsubmit = e => { e.preventDefault(); $('s').blur(); if (PRE) return; clearTimeout(sT); if (typed().length > 1) find(typed(), true); };
 const go = p => { place = p; alt = Math.max(0, Math.round(p.elev ?? 1000)); if (p.name !== 'La mia posizione') mem.set('rec', [p, ...(mem.get('rec') || []).filter(r => r.name !== p.name)].slice(0, 5)); open = null; mem.set('place', p); mem.set('alt', alt); $('dlg').close(); scrollTo(0, 0); $('head').textContent = 'Leggo i modelli…'; $('sub').textContent = p.name; load(); loadSky().catch(skyFail); };
-$('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.osm) return osm(); const p = found[+b.dataset.p]; if (PRE) return $('dlg').close(); if (!p.geo) return go(p); b.lastChild.textContent = 'Cerco…'; navigator.geolocation ? navigator.geolocation.getCurrentPosition(g => go({ name: 'La mia posizione', lat: +g.coords.latitude.toFixed(3), lon: +g.coords.longitude.toFixed(3), elev: null }), () => b.lastChild.textContent = 'Permesso negato', { timeout: 15000 }) : b.lastChild.textContent = 'Non disponibile'; };
+$('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.osm) return wide(typed()); if (b.dataset.tip) { $('s').value = tips[+b.dataset.tip]; return find(typed(), true); } const p = found[+b.dataset.p]; if (PRE) return $('dlg').close(); if (!p.geo) return go(p); b.lastChild.textContent = 'Cerco…'; navigator.geolocation ? navigator.geolocation.getCurrentPosition(g => go({ name: 'La mia posizione', lat: +g.coords.latitude.toFixed(3), lon: +g.coords.longitude.toFixed(3), elev: null }), () => b.lastChild.textContent = 'Permesso negato', { timeout: 15000 }) : b.lastChild.textContent = 'Non disponibile'; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !PRE && stamp && Date.now() / 1000 - stamp > 1800) { load(); loadSky().catch(skyFail); } });
 drawMountain(); load().catch(e => { $('msg').textContent = 'Qualcosa è andato storto nella lettura dei dati: ' + e.message; }); loadSky().catch(skyFail);
 }
